@@ -1,0 +1,86 @@
+"""End-to-end tests of app/pipeline.py with a FAKE AI (no network, no key needed).
+
+The fake labeller below uses simple keywords. It exists only to test the
+plumbing offline; the real app uses the Groq model.
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from app import ai_extractor, config, note_writer
+from app.models import Application
+from app.pipeline import analyse
+
+D01 = Path(__file__).resolve().parents[2] / "data" / "dev" / "D01"
+
+
+def load_d01():
+    return (Application.model_validate(json.loads((D01 / "application.json").read_text())),
+            (D01 / "salary_slip.pdf").read_bytes(), (D01 / "bank_statement.pdf").read_bytes())
+
+
+def fake_chat(slip_net_pay: str):
+    """Build a fake chat_json that answers each of the three prompts."""
+    def chat(system, user, schema, schema_name, max_tokens=4000):
+        if schema_name == "salary_slip":
+            return {"employee_name": "x", "employer": "x", "pay_month": "November 2026",
+                    "net_pay": slip_net_pay, "has_one_off_items": False}, 10
+        if schema_name == "statement_labels":
+            labels = []
+            for line in user.splitlines():
+                parts = line.split(" | ")
+                if len(parts) < 5:
+                    continue
+                i, kind, narration = int(parts[0]), parts[2], parts[4]
+                if kind == "CR" and "SALARY" in narration:
+                    labels.append({"i": i, "label": "salary", "lender": None})
+                elif kind == "DR" and narration.startswith("NACH DR") and "MUTUAL FUND" not in narration:
+                    labels.append({"i": i, "label": "emi", "lender": narration.split("-")[1]})
+            return {"labels": labels}, 20
+        return {"note": "not checked here"}, 5
+    return chat
+
+
+@pytest.fixture
+def with_fake_ai(monkeypatch):
+    def install(slip_net_pay="58,400.00"):
+        monkeypatch.setattr(ai_extractor, "chat_json", fake_chat(slip_net_pay))
+        monkeypatch.setattr(note_writer, "chat_json", fake_chat(slip_net_pay))
+    return install
+
+
+def test_d01_end_to_end_with_fake_ai_approves(with_fake_ai):
+    with_fake_ai()
+    result = analyse(*load_d01())
+    assert result.decision == "APPROVE"
+    assert [r.status for r in result.rules] == ["PASS"] * 8
+    income = next(f for f in result.facts if f.name.startswith("Net monthly income"))
+    assert income.value == "Rs 58,400.00" and len(income.sources) == 6
+    assert result.note.written_by == "template"   # the fake note fails the checks, so the template is used
+    assert result.tokens > 0
+
+
+def test_invented_slip_amount_is_not_used(with_fake_ai):
+    with_fake_ai(slip_net_pay="99,999.00")      # not printed on the slip
+    result = analyse(*load_d01())
+    assert next(r for r in result.rules if r.rule_id == "R5").status == "UNKNOWN"
+    assert result.decision == "REFER"
+    assert any("not printed on the slip" in w for w in result.warnings)
+
+
+def test_no_api_key_gives_clear_error_and_refer(monkeypatch):
+    monkeypatch.setattr(config, "GROQ_API_KEY", "")
+    result = analyse(*load_d01())
+    assert result.decision == "REFER"
+    assert any("GROQ_API_KEY" in w for w in result.warnings)
+    assert result.note.written_by == "template"
+
+
+def test_bad_statement_pdf_gives_clear_error_and_refer(with_fake_ai):
+    with_fake_ai()
+    application, slip, _ = load_d01()
+    result = analyse(application, slip, b"not a pdf")
+    assert result.decision == "REFER"
+    assert any("not a PDF" in w for w in result.warnings)

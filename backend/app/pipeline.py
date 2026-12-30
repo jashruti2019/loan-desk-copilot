@@ -1,0 +1,145 @@
+"""Run one loan file from documents to draft note, in this order:
+
+  1. read PDFs              (pdf_reader)        -> text lines and tables
+  2. parse the statement    (statement_parser)  -> transactions, period, opening balance
+  3. AI reading             (ai_extractor)      -> slip net pay, transaction labels
+  4. calculate              (calculations)      -> income, EMIs, FOIR, average balance, bounces
+  5. check the policy       (rules)             -> R1-R8 results and the recommendation
+  6. write the note         (note_writer)       -> AI wording checked by code, or a template
+
+A failure in any step becomes a warning and the affected facts become
+unknown, which leads to REFER. Nothing is guessed.
+"""
+
+import time
+from decimal import Decimal
+
+from app import calculations as calc
+from app.ai_extractor import label_transactions, read_salary_slip
+from app.llm_client import AIError
+from app.models import AnalysisResult, Application, Fact, SlipFacts, Source, Statement
+from app.note_writer import write_note
+from app.pdf_reader import PdfReadError, read_pdf
+from app.rules import RuleInputs, check_rules, decide
+from app.statement_parser import UnknownLayoutError, parse_statement
+
+
+def money(x: Decimal | None) -> str | None:
+    return None if x is None else f"Rs {x:,.2f}"
+
+
+def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> AnalysisResult:
+    started = time.perf_counter()
+    warnings: list[str] = []
+    tokens = 0
+
+    # 1-2. Bank statement: Python only
+    statement: Statement | None = None
+    try:
+        statement = parse_statement(read_pdf(statement_pdf, "The bank statement"))
+    except (PdfReadError, UnknownLayoutError) as exc:
+        warnings.append(str(exc))
+
+    # 3a. Salary slip: AI reads it, code verifies the amount is printed on it
+    slip = SlipFacts()
+    try:
+        slip, slip_warnings, used = read_salary_slip(read_pdf(slip_pdf, "The salary slip"))
+        warnings += slip_warnings
+        tokens += used
+    except PdfReadError as exc:
+        warnings.append(str(exc))
+    except AIError as exc:
+        warnings.append(f"Salary slip not read: {exc}")
+
+    # 3b. Transaction labels: AI labels, code checks
+    labelled = False
+    if statement:
+        try:
+            label_warnings, used = label_transactions(statement.transactions)
+            warnings += label_warnings
+            tokens += used
+            labelled = True
+        except AIError as exc:
+            warnings.append(f"Statement lines not labelled: {exc}")
+
+    # 4. Calculations (each fact stays None when it cannot be known)
+    new_emi = calc.calculate_emi(application.loan_amount, application.tenure_months)
+    months_required = calc.required_months(application.application_date)
+    txns = statement.transactions if statement else []
+    months_with_lines = {f"{t.date.year}-{t.date.month:02d}" for t in txns}
+    months_covered = [m for m in calc.months_covered(statement.period_start, statement.period_end)
+                      if m in months_with_lines] if statement else []
+
+    income, salary_by_month = (calc.monthly_income(txns, months_covered) if labelled else (None, {}))
+    found_emis, undeclared, declared_missing, existing_total, bounces = [], None, [], None, None
+    if labelled:
+        found_emis = calc.find_existing_emis(txns)
+        undeclared, declared_missing = calc.compare_with_declared(found_emis, application.declared_emis)
+        existing_total = calc.existing_emi_total(found_emis, declared_missing)
+        bounces = calc.group_bounces(txns)
+    foir = calc.calculate_foir(existing_total, new_emi, income) if existing_total is not None else None
+
+    average = breaks = None
+    if statement and statement.opening_balance is not None:
+        breaks = calc.balance_breaks(statement.opening_balance, txns)
+        if statement.period_start and statement.period_end:
+            average = calc.average_daily_balance(statement.opening_balance, txns,
+                                                 statement.period_start, statement.period_end)
+    elif statement:
+        warnings.append("The opening balance was not found, so balances and the average cannot be checked.")
+
+    # 5. Rules and recommendation
+    rules = check_rules(RuleInputs(
+        income=income, foir=foir, bounce_count=len(bounces) if bounces is not None else None,
+        average_balance=average, new_emi=new_emi, slip_net_pay=slip.net_pay,
+        months_covered=months_covered, months_required=months_required,
+        balance_break_count=len(breaks) if breaks is not None else None,
+        undeclared_emis=[e["lender"] for e in undeclared] if undeclared is not None else None,
+    ))
+    decision = decide(rules)
+
+    # Facts shown to the officer, each with its sources
+    def lines_of(items):
+        return [t.source for t in items]
+
+    facts = [
+        Fact(name="Net monthly income (median salary credit)", value=money(income),
+             status="ok" if income is not None else "missing",
+             sources=lines_of(t for t in txns if t.label == "salary"),
+             note="Salary by month: " + ", ".join(f"{m}: {v:,.2f}" for m, v in salary_by_month.items())),
+        Fact(name="Salary slip net pay", value=money(slip.net_pay),
+             status="ok" if slip.net_pay is not None else "missing",
+             sources=[slip.net_pay_source] if slip.net_pay_source else []),
+        Fact(name="Existing EMIs (statement + declared elsewhere)", value=money(existing_total),
+             status="ok" if existing_total is not None else "missing",
+             sources=[s for e in found_emis for s in lines_of(e["lines"])],
+             note="; ".join([f"{e['lender']}: {e['monthly_amount']:,.2f}" for e in found_emis] +
+                            [f"{d.lender} (declared, not in statement): {d.monthly_amount:,.2f}" for d in declared_missing])),
+        Fact(name="New EMI (16% a year)", value=money(new_emi),
+             sources=[Source(document="application", line_text=
+                             f"Loan {application.loan_amount:,.2f} over {application.tenure_months} months")]),
+        Fact(name="FOIR", value=f"{foir * 100:.2f}%" if foir is not None else None,
+             status="ok" if foir is not None else "missing"),
+        Fact(name="Average daily balance", value=money(average), status="ok" if average is not None else "missing",
+             sources=[statement.opening_source] if statement and statement.opening_source else []),
+        Fact(name="Bounces", value=str(len(bounces)) if bounces is not None else None,
+             status="ok" if bounces is not None else "missing",
+             sources=[s for g in (bounces or []) for s in lines_of(g)]),
+        Fact(name="Months covered", value=", ".join(months_covered) or None,
+             status="ok" if months_covered else "missing"),
+        Fact(name="Running-balance breaks", value=str(len(breaks)) if breaks is not None else None,
+             status="ok" if breaks is not None else "missing", sources=lines_of(breaks or [])),
+    ]
+
+    # 6. Note: facts text is the ONLY thing the AI may use
+    facts_text = "\n".join(
+        [f"Applicant: {application.name}. Loan {money(application.loan_amount)} over {application.tenure_months} months."]
+        + [f"- {f.name}: {f.value if f.value is not None else 'not available'}" for f in facts]
+        + [f"- {r.rule_id} {r.status}: {r.title}. {r.detail}" for r in rules])
+    note, used = write_note(facts_text, decision, rules)
+    tokens += used
+
+    return AnalysisResult(
+        applicant_id=application.applicant_id, applicant_name=application.name, decision=decision,
+        facts=facts, rules=rules, note=note, warnings=warnings,
+        seconds=round(time.perf_counter() - started, 2), tokens=tokens)
