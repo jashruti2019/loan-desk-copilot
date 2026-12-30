@@ -1,0 +1,10 @@
+# Backend dependencies (pinned). Install: pip install -r backend/requirements.txt
+fastapi==0.138.1          # web API
+uvicorn==0.49.0           # runs the API
+pydantic==2.12.5          # validates data shapes and AI JSON
+python-multipart==0.0.32  # file uploads in FastAPI
+python-dotenv==1.2.2      # reads .env (GROQ_API_KEY)
+httpx==0.28.1             # calls the Groq API
+pdfplumber==0.11.10       # reads PDF text and tables
+pdfminer.six==20260107    # pdfplumber's text engine
+pytest==9.0.2             # tests

@@ -1,0 +1,158 @@
+"""All arithmetic, in plain Python with Decimal. The LLM never calculates.
+
+Each function is small and pure (same input -> same output), so it is easy to test.
+Definitions follow docs/policy.md section 2.
+"""
+
+import statistics
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from decimal import Decimal, ROUND_HALF_UP
+
+from app import config
+from app.models import DeclaredEmi, Transaction
+
+
+def calculate_emi(principal: Decimal, months: int, annual_rate: Decimal = config.ANNUAL_INTEREST_RATE) -> Decimal:
+    """EMI = P x r x (1+r)^n / ((1+r)^n - 1), rounded to the nearest rupee."""
+    r = annual_rate / Decimal(1200)          # monthly rate, e.g. 16% -> 0.013333...
+    if r == 0:
+        return (principal / months).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+    growth = (1 + r) ** months
+    emi = principal * r * growth / (growth - 1)
+    return emi.quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+
+
+def calculate_foir(existing_emis: Decimal, new_emi: Decimal, income: Decimal | None) -> Decimal | None:
+    """FOIR = (existing EMIs + new EMI) / income. None if income is unknown or zero."""
+    if not income:
+        return None
+    return (existing_emis + new_emi) / income
+
+
+def required_months(application_date: date, count: int = config.REQUIRED_MONTHS) -> list[str]:
+    """The `count` full calendar months before the application month, as 'YYYY-MM'."""
+    months = []
+    y, m = application_date.year, application_date.month
+    for _ in range(count):
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+        months.append(f"{y}-{m:02d}")
+    return sorted(months)
+
+
+def months_covered(period_start: date | None, period_end: date | None) -> list[str]:
+    """Calendar months fully inside the statement period, as 'YYYY-MM'."""
+    if not period_start or not period_end:
+        return []
+    months = []
+    d = date(period_start.year, period_start.month, 1)
+    while d <= period_end:
+        next_month = date(d.year + (d.month == 12), d.month % 12 + 1, 1)
+        if period_start <= d and next_month - timedelta(days=1) <= period_end:
+            months.append(f"{d.year}-{d.month:02d}")
+        d = next_month
+    return months
+
+
+def monthly_income(transactions: list[Transaction], months: list[str]) -> tuple[Decimal | None, dict[str, Decimal]]:
+    """Median of monthly salary totals. Bonuses are labelled 'other', so they are left out.
+
+    A month with no salary counts as 0, so missing salaries pull income down (cautious).
+    Returns (income, totals_by_month). Income is None if no salary was found at all.
+    """
+    totals = {m: Decimal("0") for m in months}
+    for t in transactions:
+        month = f"{t.date.year}-{t.date.month:02d}"
+        if t.label == "salary" and month in totals:
+            totals[month] += t.credit
+    if not months or not any(totals.values()):
+        return None, totals
+    income = Decimal(statistics.median(totals.values()))
+    return income.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), totals
+
+
+def average_daily_balance(opening: Decimal, transactions: list[Transaction], start: date, end: date) -> Decimal:
+    """Average of closing balances for every calendar day from start to end.
+
+    A day with no transaction keeps the previous closing balance; days before the
+    first transaction use the opening balance.
+    """
+    closing = {}
+    for t in transactions:          # in statement order, so the day's last line wins
+        closing[t.date] = t.balance
+    balance, total, days = opening, Decimal("0"), 0
+    day = start
+    while day <= end:
+        balance = closing.get(day, balance)
+        total += balance
+        days += 1
+        day += timedelta(days=1)
+    return (total / days).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def group_bounces(transactions: list[Transaction], gap_days: int = config.BOUNCE_GROUP_DAYS) -> list[list[Transaction]]:
+    """Bounce lines close together (a return and its penalty) form ONE bounce."""
+    groups: list[list[Transaction]] = []
+    for t in transactions:
+        if t.label != "bounce":
+            continue
+        if groups and (t.date - groups[-1][-1].date).days <= gap_days:
+            groups[-1].append(t)
+        else:
+            groups.append([t])
+    return groups
+
+
+def find_existing_emis(transactions: list[Transaction]) -> list[dict]:
+    """Group EMI debits by lender. The usual monthly amount is the most common amount."""
+    by_lender: dict[str, list[Transaction]] = defaultdict(list)
+    for t in transactions:
+        if t.label == "emi" and t.debit > 0:
+            by_lender[(t.lender or t.narration).strip().upper()].append(t)
+    emis = []
+    for lender, lines in by_lender.items():
+        counts = Counter(t.debit for t in lines)
+        top = max(counts.values())
+        amount = max(a for a, c in counts.items() if c == top)  # tie: take the larger (cautious)
+        emis.append({"lender": lender, "monthly_amount": amount, "lines": lines})
+    return emis
+
+
+def amounts_match(a: Decimal, b: Decimal, tolerance: Decimal = config.EMI_MATCH_TOLERANCE) -> bool:
+    """True if a and b differ by at most `tolerance` (1%) of b."""
+    return abs(a - b) <= tolerance * b
+
+
+def compare_with_declared(found: list[dict], declared: list[DeclaredEmi]) -> tuple[list[dict], list[DeclaredEmi]]:
+    """Return (EMIs in the statement that were not declared, declared EMIs not seen in the statement).
+
+    Each declared EMI can match only one statement EMI, by amount within 1%.
+    """
+    unmatched_declared = list(declared)
+    undeclared = []
+    for emi in found:
+        match = next((d for d in unmatched_declared if amounts_match(emi["monthly_amount"], d.monthly_amount)), None)
+        if match:
+            unmatched_declared.remove(match)
+        else:
+            undeclared.append(emi)
+    return undeclared, unmatched_declared
+
+
+def existing_emi_total(found: list[dict], declared_not_found: list[DeclaredEmi]) -> Decimal:
+    """All EMIs in the statement, plus declared EMIs paid elsewhere (not in the statement)."""
+    return sum((e["monthly_amount"] for e in found), Decimal("0")) + \
+        sum((d.monthly_amount for d in declared_not_found), Decimal("0"))
+
+
+def balance_breaks(opening: Decimal, transactions: list[Transaction]) -> list[Transaction]:
+    """Lines where previous balance - debit + credit does not equal the printed balance."""
+    breaks = []
+    previous = opening
+    for t in transactions:
+        if previous - t.debit + t.credit != t.balance:
+            breaks.append(t)
+        previous = t.balance
+    return breaks
