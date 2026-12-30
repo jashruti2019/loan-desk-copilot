@@ -860,7 +860,7 @@ def render_slip(path, case):
     info = [["Employee Name", case["name"], "Employee Code", emp_code],
             ["Designation", "Senior Associate", "Department", "Operations"],
             ["Date of Joining", "01-04-2022", "Days Paid", "30"],
-            ["Bank A/c", "XXXXXXXX" + case["id"][1:] + "21", "PAN", "XXXXX" + case["id"][1:] + "99X"]]
+            ["Bank A/c", "XXXXXX" + ACCOUNT_NUMBERS[case["id"]][-4:], "PAN", "XXXXX" + case["id"][1:] + "99X"]]
 
     if case["slip_layout"] == 1:  # side-by-side earnings and deductions table
         t1 = Table(info, colWidths=[35 * mm, 55 * mm, 35 * mm, 55 * mm])
