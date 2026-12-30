@@ -1,0 +1,7041 @@
+[
+  {
+    "id": "D01",
+    "decision": "APPROVE",
+    "expected_decision": "APPROVE",
+    "facts": {
+      "monthly_income": {
+        "got": "58400.00",
+        "want": "58400.00",
+        "ok": true
+      },
+      "slip_net_pay": {
+        "got": "58400.00",
+        "want": "58400.00",
+        "ok": true
+      },
+      "existing_emis_total": {
+        "got": "3200.00",
+        "want": "3200.00",
+        "ok": true
+      },
+      "new_emi": {
+        "got": "10547",
+        "want": "10547.00",
+        "ok": true
+      },
+      "foir_percent": {
+        "got": "23.54",
+        "want": "23.54",
+        "ok": true
+      },
+      "average_balance": {
+        "got": "133097.51",
+        "want": "133097.51",
+        "ok": true
+      },
+      "bounce_count": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "months_covered": {
+        "got": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "want": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "ok": true
+      },
+      "balance_breaks": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "undeclared_emis": {
+        "got": [],
+        "want": 0,
+        "ok": true
+      }
+    },
+    "rules": {
+      "R1": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R2": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R3": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R4": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R5": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R6": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R7": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R8": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      }
+    },
+    "labels": {
+      "lines_read": 152,
+      "lines_expected": 152,
+      "correct": 152,
+      "pairs": [
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ]
+      ],
+      "wrong": []
+    },
+    "seconds": 1.99,
+    "tokens": 0,
+    "note_by": "ai",
+    "note_problems": [],
+    "warnings": [],
+    "checks": [
+      "Recurring debit not counted as an EMI, please check: NACH DR ASHOKA MUTUAL FUND SIP UMRN (Rs 2,500.00 in 6 months)"
+    ]
+  },
+  {
+    "id": "D02",
+    "decision": "REFER",
+    "expected_decision": "REJECT",
+    "facts": {
+      "monthly_income": {
+        "got": null,
+        "want": "21500.00",
+        "ok": false
+      },
+      "slip_net_pay": {
+        "got": "21500.00",
+        "want": "21500.00",
+        "ok": true
+      },
+      "existing_emis_total": {
+        "got": "0",
+        "want": "0.00",
+        "ok": true
+      },
+      "new_emi": {
+        "got": "4896",
+        "want": "4896.00",
+        "ok": true
+      },
+      "foir_percent": {
+        "got": null,
+        "want": "22.77",
+        "ok": false
+      },
+      "average_balance": {
+        "got": "2319.57",
+        "want": "2319.57",
+        "ok": true
+      },
+      "bounce_count": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "months_covered": {
+        "got": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "want": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "ok": true
+      },
+      "balance_breaks": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "undeclared_emis": {
+        "got": [],
+        "want": 0,
+        "ok": true
+      }
+    },
+    "rules": {
+      "R1": {
+        "got": "UNKNOWN",
+        "want": "FAIL",
+        "ok": false
+      },
+      "R2": {
+        "got": "UNKNOWN",
+        "want": "PASS",
+        "ok": false
+      },
+      "R3": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R4": {
+        "got": "FAIL",
+        "want": "FAIL",
+        "ok": true
+      },
+      "R5": {
+        "got": "UNKNOWN",
+        "want": "PASS",
+        "ok": false
+      },
+      "R6": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R7": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R8": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      }
+    },
+    "labels": {
+      "lines_read": 147,
+      "lines_expected": 147,
+      "correct": 141,
+      "pairs": [
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ]
+      ],
+      "wrong": [
+        {
+          "line": 0,
+          "narration": "NEFT/ZZHD871444324325/NILGIRI FOODS PVT LTD/SAL FOR JUN 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 28,
+          "narration": "NEFT/ZZHD318076758619/NILGIRI FOODS PVT LTD/SAL FOR JUL 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 53,
+          "narration": "NEFT/ZZHD224128715072/NILGIRI FOODS PVT LTD/SAL FOR AUG 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 76,
+          "narration": "NEFT/ZZHD546027600088/NILGIRI FOODS PVT LTD/SAL FOR SEP 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 105,
+          "narration": "NEFT/ZZHD364395405154/NILGIRI FOODS PVT LTD/SAL FOR OCT 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 129,
+          "narration": "NEFT/ZZHD787264907683/NILGIRI FOODS PVT LTD/SAL FOR NOV 2026",
+          "got": "other",
+          "want": "salary"
+        }
+      ]
+    },
+    "seconds": 1.78,
+    "tokens": 0,
+    "note_by": "ai",
+    "note_problems": [],
+    "warnings": [],
+    "checks": []
+  },
+  {
+    "id": "D03",
+    "decision": "REJECT",
+    "expected_decision": "REJECT",
+    "facts": {
+      "monthly_income": {
+        "got": "45000.00",
+        "want": "45000.00",
+        "ok": true
+      },
+      "slip_net_pay": {
+        "got": "45000.00",
+        "want": "45000.00",
+        "ok": true
+      },
+      "existing_emis_total": {
+        "got": "19300.00",
+        "want": "19300.00",
+        "ok": true
+      },
+      "new_emi": {
+        "got": "7031",
+        "want": "7031.00",
+        "ok": true
+      },
+      "foir_percent": {
+        "got": "58.51",
+        "want": "58.51",
+        "ok": true
+      },
+      "average_balance": {
+        "got": "63051.68",
+        "want": "63051.68",
+        "ok": true
+      },
+      "bounce_count": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "months_covered": {
+        "got": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "want": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "ok": true
+      },
+      "balance_breaks": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "undeclared_emis": {
+        "got": [],
+        "want": 0,
+        "ok": true
+      }
+    },
+    "rules": {
+      "R1": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R2": {
+        "got": "FAIL",
+        "want": "FAIL",
+        "ok": true
+      },
+      "R3": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R4": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R5": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R6": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R7": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R8": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      }
+    },
+    "labels": {
+      "lines_read": 144,
+      "lines_expected": 144,
+      "correct": 144,
+      "pairs": [
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ]
+      ],
+      "wrong": []
+    },
+    "seconds": 0.92,
+    "tokens": 0,
+    "note_by": "ai",
+    "note_problems": [],
+    "warnings": [],
+    "checks": []
+  },
+  {
+    "id": "D04",
+    "decision": "APPROVE",
+    "expected_decision": "APPROVE",
+    "facts": {
+      "monthly_income": {
+        "got": "35578.00",
+        "want": "35578.00",
+        "ok": true
+      },
+      "slip_net_pay": {
+        "got": "35578.00",
+        "want": "35578.00",
+        "ok": true
+      },
+      "existing_emis_total": {
+        "got": "9000.00",
+        "want": "9000.00",
+        "ok": true
+      },
+      "new_emi": {
+        "got": "8789",
+        "want": "8789.00",
+        "ok": true
+      },
+      "foir_percent": {
+        "got": "50.00",
+        "want": "50.00",
+        "ok": true
+      },
+      "average_balance": {
+        "got": "59373.77",
+        "want": "59373.77",
+        "ok": true
+      },
+      "bounce_count": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "months_covered": {
+        "got": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "want": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "ok": true
+      },
+      "balance_breaks": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "undeclared_emis": {
+        "got": [],
+        "want": 0,
+        "ok": true
+      }
+    },
+    "rules": {
+      "R1": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R2": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R3": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R4": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R5": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R6": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R7": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R8": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      }
+    },
+    "labels": {
+      "lines_read": 144,
+      "lines_expected": 144,
+      "correct": 144,
+      "pairs": [
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ]
+      ],
+      "wrong": []
+    },
+    "seconds": 1.69,
+    "tokens": 0,
+    "note_by": "ai",
+    "note_problems": [],
+    "warnings": [],
+    "checks": []
+  },
+  {
+    "id": "D05",
+    "decision": "REFER",
+    "expected_decision": "REJECT",
+    "facts": {
+      "monthly_income": {
+        "got": null,
+        "want": "52000.00",
+        "ok": false
+      },
+      "slip_net_pay": {
+        "got": "52000.00",
+        "want": "52000.00",
+        "ok": true
+      },
+      "existing_emis_total": {
+        "got": "8400.00",
+        "want": "8400.00",
+        "ok": true
+      },
+      "new_emi": {
+        "got": "7344",
+        "want": "7344.00",
+        "ok": true
+      },
+      "foir_percent": {
+        "got": null,
+        "want": "30.28",
+        "ok": false
+      },
+      "average_balance": {
+        "got": "16183.41",
+        "want": "16183.41",
+        "ok": true
+      },
+      "bounce_count": {
+        "got": 3,
+        "want": 3,
+        "ok": true
+      },
+      "months_covered": {
+        "got": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "want": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "ok": true
+      },
+      "balance_breaks": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "undeclared_emis": {
+        "got": [],
+        "want": 0,
+        "ok": true
+      }
+    },
+    "rules": {
+      "R1": {
+        "got": "UNKNOWN",
+        "want": "PASS",
+        "ok": false
+      },
+      "R2": {
+        "got": "UNKNOWN",
+        "want": "PASS",
+        "ok": false
+      },
+      "R3": {
+        "got": "FAIL",
+        "want": "FAIL",
+        "ok": true
+      },
+      "R4": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R5": {
+        "got": "UNKNOWN",
+        "want": "PASS",
+        "ok": false
+      },
+      "R6": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R7": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R8": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      }
+    },
+    "labels": {
+      "lines_read": 140,
+      "lines_expected": 140,
+      "correct": 128,
+      "pairs": [
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "bounce",
+          "bounce"
+        ],
+        [
+          "bounce",
+          "bounce"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "bounce",
+          "bounce"
+        ],
+        [
+          "bounce",
+          "bounce"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "bounce",
+          "bounce"
+        ],
+        [
+          "bounce",
+          "bounce"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ]
+      ],
+      "wrong": [
+        {
+          "line": 0,
+          "narration": "NEFT/ZZHD926074123151/DECCAN RETAIL VENTURES PVT LTD/SAL FOR JUN 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 3,
+          "narration": "ACH D- SWIFTCASH CONSUMER FIN-SW4410298",
+          "got": "other",
+          "want": "emi"
+        },
+        {
+          "line": 29,
+          "narration": "NEFT/ZZHD159319859702/DECCAN RETAIL VENTURES PVT LTD/SAL FOR JUL 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 31,
+          "narration": "ACH D- SWIFTCASH CONSUMER FIN-SW4410298",
+          "got": "other",
+          "want": "emi"
+        },
+        {
+          "line": 52,
+          "narration": "NEFT/ZZHD482351884961/DECCAN RETAIL VENTURES PVT LTD/SAL FOR AUG 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 54,
+          "narration": "ACH D- SWIFTCASH CONSUMER FIN-SW4410298",
+          "got": "other",
+          "want": "emi"
+        },
+        {
+          "line": 78,
+          "narration": "NEFT/ZZHD642370608069/DECCAN RETAIL VENTURES PVT LTD/SAL FOR SEP 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 82,
+          "narration": "ACH D- SWIFTCASH CONSUMER FIN-SW4410298",
+          "got": "other",
+          "want": "emi"
+        },
+        {
+          "line": 98,
+          "narration": "NEFT/ZZHD708175865310/DECCAN RETAIL VENTURES PVT LTD/SAL FOR OCT 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 103,
+          "narration": "ACH D- SWIFTCASH CONSUMER FIN-SW4410298",
+          "got": "other",
+          "want": "emi"
+        },
+        {
+          "line": 123,
+          "narration": "NEFT/ZZHD891206270610/DECCAN RETAIL VENTURES PVT LTD/SAL FOR NOV 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 126,
+          "narration": "ACH D- SWIFTCASH CONSUMER FIN-SW4410298",
+          "got": "other",
+          "want": "emi"
+        }
+      ]
+    },
+    "seconds": 1.88,
+    "tokens": 0,
+    "note_by": "ai",
+    "note_problems": [],
+    "warnings": [],
+    "checks": [
+      "Recurring debit not counted as an EMI, please check: ACH D SWIFTCASH CONSUMER FIN (Rs 8,400.00 in 6 months)"
+    ]
+  },
+  {
+    "id": "D06",
+    "decision": "REJECT",
+    "expected_decision": "REJECT",
+    "facts": {
+      "monthly_income": {
+        "got": "40000.00",
+        "want": "40000.00",
+        "ok": true
+      },
+      "slip_net_pay": {
+        "got": "40000.00",
+        "want": "40000.00",
+        "ok": true
+      },
+      "existing_emis_total": {
+        "got": "14500.00",
+        "want": "14500.00",
+        "ok": true
+      },
+      "new_emi": {
+        "got": "7031",
+        "want": "7031.00",
+        "ok": true
+      },
+      "foir_percent": {
+        "got": "53.83",
+        "want": "53.83",
+        "ok": true
+      },
+      "average_balance": {
+        "got": "59779.33",
+        "want": "59779.33",
+        "ok": true
+      },
+      "bounce_count": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "months_covered": {
+        "got": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "want": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "ok": true
+      },
+      "balance_breaks": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "undeclared_emis": {
+        "got": [
+          "TO NACH QUICKRUPEE FINTECH PVT"
+        ],
+        "want": 1,
+        "ok": true
+      }
+    },
+    "rules": {
+      "R1": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R2": {
+        "got": "FAIL",
+        "want": "FAIL",
+        "ok": true
+      },
+      "R3": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R4": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R5": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R6": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R7": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R8": {
+        "got": "FAIL",
+        "want": "FAIL",
+        "ok": true
+      }
+    },
+    "labels": {
+      "lines_read": 153,
+      "lines_expected": 153,
+      "correct": 153,
+      "pairs": [
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ]
+      ],
+      "wrong": []
+    },
+    "seconds": 0.97,
+    "tokens": 0,
+    "note_by": "ai",
+    "note_problems": [],
+    "warnings": [],
+    "checks": []
+  },
+  {
+    "id": "D07",
+    "decision": "REFER",
+    "expected_decision": "REFER",
+    "facts": {
+      "monthly_income": {
+        "got": "67000.00",
+        "want": "67000.00",
+        "ok": true
+      },
+      "slip_net_pay": {
+        "got": "67000.00",
+        "want": "67000.00",
+        "ok": true
+      },
+      "existing_emis_total": {
+        "got": "0",
+        "want": "0.00",
+        "ok": true
+      },
+      "new_emi": {
+        "got": "11336",
+        "want": "11336.00",
+        "ok": true
+      },
+      "foir_percent": {
+        "got": "16.92",
+        "want": "16.92",
+        "ok": true
+      },
+      "average_balance": {
+        "got": "127108.84",
+        "want": "127108.84",
+        "ok": true
+      },
+      "bounce_count": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "months_covered": {
+        "got": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "want": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "ok": true
+      },
+      "balance_breaks": {
+        "got": 2,
+        "want": 2,
+        "ok": true
+      },
+      "undeclared_emis": {
+        "got": [],
+        "want": 0,
+        "ok": true
+      }
+    },
+    "rules": {
+      "R1": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R2": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R3": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R4": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R5": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R6": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R7": {
+        "got": "FAIL",
+        "want": "FAIL",
+        "ok": true
+      },
+      "R8": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      }
+    },
+    "labels": {
+      "lines_read": 145,
+      "lines_expected": 145,
+      "correct": 145,
+      "pairs": [
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ]
+      ],
+      "wrong": []
+    },
+    "seconds": 1.77,
+    "tokens": 0,
+    "note_by": "ai",
+    "note_problems": [],
+    "warnings": [],
+    "checks": []
+  },
+  {
+    "id": "D08",
+    "decision": "REFER",
+    "expected_decision": "REFER",
+    "facts": {
+      "monthly_income": {
+        "got": null,
+        "want": "49500.00",
+        "ok": false
+      },
+      "slip_net_pay": {
+        "got": "49500.00",
+        "want": "49500.00",
+        "ok": true
+      },
+      "existing_emis_total": {
+        "got": "4000.00",
+        "want": "4000.00",
+        "ok": true
+      },
+      "new_emi": {
+        "got": "9793",
+        "want": "9793.00",
+        "ok": true
+      },
+      "foir_percent": {
+        "got": null,
+        "want": "27.86",
+        "ok": false
+      },
+      "average_balance": {
+        "got": "67479.85",
+        "want": "67479.85",
+        "ok": true
+      },
+      "bounce_count": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "months_covered": {
+        "got": [
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "want": [
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "ok": true
+      },
+      "balance_breaks": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "undeclared_emis": {
+        "got": [],
+        "want": 0,
+        "ok": true
+      }
+    },
+    "rules": {
+      "R1": {
+        "got": "UNKNOWN",
+        "want": "PASS",
+        "ok": false
+      },
+      "R2": {
+        "got": "UNKNOWN",
+        "want": "PASS",
+        "ok": false
+      },
+      "R3": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R4": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R5": {
+        "got": "UNKNOWN",
+        "want": "PASS",
+        "ok": false
+      },
+      "R6": {
+        "got": "FAIL",
+        "want": "FAIL",
+        "ok": true
+      },
+      "R7": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R8": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      }
+    },
+    "labels": {
+      "lines_read": 117,
+      "lines_expected": 117,
+      "correct": 112,
+      "pairs": [
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "emi",
+          "emi"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ]
+      ],
+      "wrong": [
+        {
+          "line": 2,
+          "narration": "NEFT/ZZHD619740419389/CORALBAY HOSPITALITY PVT LTD/SAL FOR JUL 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 24,
+          "narration": "NEFT/ZZHD863021324058/CORALBAY HOSPITALITY PVT LTD/SAL FOR AUG 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 43,
+          "narration": "NEFT/ZZHD598075950498/CORALBAY HOSPITALITY PVT LTD/SAL FOR SEP 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 69,
+          "narration": "NEFT/ZZHD263068749919/CORALBAY HOSPITALITY PVT LTD/SAL FOR OCT 2026",
+          "got": "other",
+          "want": "salary"
+        },
+        {
+          "line": 94,
+          "narration": "NEFT/ZZHD659131755105/CORALBAY HOSPITALITY PVT LTD/SAL FOR NOV 2026",
+          "got": "other",
+          "want": "salary"
+        }
+      ]
+    },
+    "seconds": 1.59,
+    "tokens": 0,
+    "note_by": "ai",
+    "note_problems": [],
+    "warnings": [],
+    "checks": []
+  },
+  {
+    "id": "D09",
+    "decision": "REFER",
+    "expected_decision": "REFER",
+    "facts": {
+      "monthly_income": {
+        "got": "51200.00",
+        "want": "51200.00",
+        "ok": true
+      },
+      "slip_net_pay": {
+        "got": "62000.00",
+        "want": "62000.00",
+        "ok": true
+      },
+      "existing_emis_total": {
+        "got": "0",
+        "want": "0.00",
+        "ok": true
+      },
+      "new_emi": {
+        "got": "8789",
+        "want": "8789.00",
+        "ok": true
+      },
+      "foir_percent": {
+        "got": "17.17",
+        "want": "17.17",
+        "ok": true
+      },
+      "average_balance": {
+        "got": "97359.40",
+        "want": "97359.40",
+        "ok": true
+      },
+      "bounce_count": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "months_covered": {
+        "got": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "want": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "ok": true
+      },
+      "balance_breaks": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "undeclared_emis": {
+        "got": [],
+        "want": 0,
+        "ok": true
+      }
+    },
+    "rules": {
+      "R1": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R2": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R3": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R4": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R5": {
+        "got": "FAIL",
+        "want": "FAIL",
+        "ok": true
+      },
+      "R6": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R7": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R8": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      }
+    },
+    "labels": {
+      "lines_read": 134,
+      "lines_expected": 134,
+      "correct": 134,
+      "pairs": [
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ]
+      ],
+      "wrong": []
+    },
+    "seconds": 0.8,
+    "tokens": 0,
+    "note_by": "ai",
+    "note_problems": [],
+    "warnings": [],
+    "checks": []
+  },
+  {
+    "id": "D10",
+    "decision": "REJECT",
+    "expected_decision": "REJECT",
+    "facts": {
+      "monthly_income": {
+        "got": "23800.00",
+        "want": "23800.00",
+        "ok": true
+      },
+      "slip_net_pay": {
+        "got": "23800.00",
+        "want": "23800.00",
+        "ok": true
+      },
+      "existing_emis_total": {
+        "got": "0",
+        "want": "0.00",
+        "ok": true
+      },
+      "new_emi": {
+        "got": "3516",
+        "want": "3516.00",
+        "ok": true
+      },
+      "foir_percent": {
+        "got": "14.77",
+        "want": "14.77",
+        "ok": true
+      },
+      "average_balance": {
+        "got": "55770.04",
+        "want": "55770.04",
+        "ok": true
+      },
+      "bounce_count": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "months_covered": {
+        "got": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "want": [
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "ok": true
+      },
+      "balance_breaks": {
+        "got": 0,
+        "want": 0,
+        "ok": true
+      },
+      "undeclared_emis": {
+        "got": [],
+        "want": 0,
+        "ok": true
+      }
+    },
+    "rules": {
+      "R1": {
+        "got": "FAIL",
+        "want": "FAIL",
+        "ok": true
+      },
+      "R2": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R3": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R4": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R5": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R6": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R7": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      },
+      "R8": {
+        "got": "PASS",
+        "want": "PASS",
+        "ok": true
+      }
+    },
+    "labels": {
+      "lines_read": 130,
+      "lines_expected": 130,
+      "correct": 130,
+      "pairs": [
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "salary",
+          "salary"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ],
+        [
+          "other",
+          "other"
+        ]
+      ],
+      "wrong": []
+    },
+    "seconds": 1.54,
+    "tokens": 0,
+    "note_by": "ai",
+    "note_problems": [],
+    "warnings": [],
+    "checks": []
+  }
+]
