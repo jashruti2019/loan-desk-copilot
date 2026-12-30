@@ -4,7 +4,11 @@ The AI gets a block of VERIFIED facts (built by code) and the decision code
 already made. It may not change anything. After it answers, code checks:
   1. every number in the note appears in the verified facts,
   2. only rule IDs R1-R8 appear, and every failed or unknown rule is mentioned,
-  3. the decision word is the one code made, and no other decision word appears.
+  3. the decision word is the one code made, and no other decision word appears,
+  4. every rule given a status in a sentence (passed / failed / could not be
+     checked) has that real status, and no sentence mixes statuses,
+  5. no word contradicts the decision (e.g. "approved" or "should be rejected"
+     in a REFER note).
 If any check fails (or the AI call fails), a fixed template note is used.
 """
 
@@ -17,6 +21,20 @@ from app.models import Note, RuleResult
 DECISIONS = ("APPROVE", "REJECT", "REFER")
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 RULE_ID = re.compile(r"\bR\d+\b")
+
+# Words that describe a rule's status. FAIL and UNKNOWN phrases are checked first
+# so that "not met" is not read as "met".
+STATUS_WORDS = [
+    ("UNKNOWN", re.compile(r"\b(unknown|could not be (checked|verified|read)|cannot be (checked|verified)|not checked)\b", re.I)),
+    ("FAIL", re.compile(r"\b(fail|fails|failed|not met|does not meet|breach|breached)\b", re.I)),
+    ("PASS", re.compile(r"\b(pass|passes|passed|met|meets|satisfied|satisfies)\b", re.I)),
+]
+# Word families per decision; a note may only use its own decision's family.
+DECISION_WORDS = {
+    "APPROVE": re.compile(r"\b(approve|approves|approved|approval|approving)\b", re.I),
+    "REJECT": re.compile(r"\b(reject|rejects|rejected|rejection|rejecting|decline|declines|declined)\b", re.I),
+    "REFER": re.compile(r"\b(refer|refers|referred|referral|referring)\b", re.I),
+}
 
 NOTE_SCHEMA = {
     "type": "object",
@@ -41,6 +59,34 @@ def numbers_in(text: str) -> set[Decimal]:
     return {Decimal(n.replace(",", "").rstrip(".")) for n in NUMBER.findall(text) if n.replace(",", "").rstrip(".")}
 
 
+def statuses_in(sentence: str) -> set[str]:
+    found, rest = set(), sentence
+    for status, pattern in STATUS_WORDS:
+        if pattern.search(rest):
+            found.add(status)
+            rest = pattern.sub(" ", rest)   # so 'not met' is not also counted as 'met'
+    return found
+
+
+def check_statuses(note: str, rules: list[RuleResult]) -> list[str]:
+    """Each sentence naming rules and a status must give those rules their real status."""
+    actual = {r.rule_id: r.status for r in rules}
+    problems = []
+    for sentence in re.split(r"(?<=[.;!?])\s+|\n+", note):
+        ids = [i for i in RULE_ID.findall(sentence) if i in actual]
+        said = statuses_in(sentence)
+        if not ids or not said:
+            continue
+        if len(said) > 1:
+            problems.append(f"a sentence mixes statuses, so it cannot be checked: '{sentence.strip()}'")
+            continue
+        status = said.pop()
+        for rule_id in ids:
+            if actual[rule_id] != status:
+                problems.append(f"{rule_id} is described with status {status} but its real status is {actual[rule_id]}")
+    return problems
+
+
 def check_note(note: str, facts_text: str, decision: str, rules: list[RuleResult]) -> list[str]:
     """Return a list of problems; an empty list means the note is safe to show."""
     problems = []
@@ -56,9 +102,10 @@ def check_note(note: str, facts_text: str, decision: str, rules: list[RuleResult
         problems.append("failed or unknown rules not mentioned: " + ", ".join(sorted(must_mention - mentioned)))
     if decision not in note:
         problems.append(f"the decision {decision} is missing")
-    others = [d for d in DECISIONS if d != decision and re.search(rf"\b{d}\b", note)]
+    others = [d for d in DECISIONS if d != decision and DECISION_WORDS[d].search(note)]
     if others:
-        problems.append("a different decision word appears: " + ", ".join(others))
+        problems.append("words of a different decision appear: " + ", ".join(others))
+    problems += check_statuses(note, rules)
     return problems
 
 
