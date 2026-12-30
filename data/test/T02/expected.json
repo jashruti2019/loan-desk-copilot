@@ -1,0 +1,68 @@
+{
+  "applicant_id": "T02",
+  "set": "test",
+  "synthetic": true,
+  "tricky_part": "Exactly 2 bounces, each with a bank return charge AND a separate lender penalty debit (4 lines = 2 bounces). 2 passes R3. The penalty debit must not be read as an extra EMI.",
+  "facts": {
+    "monthly_income": "47000.00",
+    "salary_credits_by_month": {
+      "2026-06": "47000.00",
+      "2026-07": "47000.00",
+      "2026-08": "47000.00",
+      "2026-09": "47000.00",
+      "2026-10": "47000.00",
+      "2026-11": "47000.00"
+    },
+    "slip_net_pay": "47000.00",
+    "existing_emis": [
+      {
+        "lender": "PINNACLE AUTO FINANCE",
+        "monthly_amount": "6200.00",
+        "declared": true,
+        "in_statement": true
+      }
+    ],
+    "existing_emis_total": "6200.00",
+    "undeclared_emis": [],
+    "average_balance": "51188.18",
+    "bounce_count": 2,
+    "months_covered": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "balance_breaks": []
+  },
+  "calculations": {
+    "new_emi": "5274.00",
+    "foir": "0.244128",
+    "foir_percent": "24.41"
+  },
+  "rules": {
+    "R1": "PASS",
+    "R2": "PASS",
+    "R3": "PASS",
+    "R4": "PASS",
+    "R5": "PASS",
+    "R6": "PASS",
+    "R7": "PASS",
+    "R8": "PASS"
+  },
+  "failed_rules": [],
+  "decision": "APPROVE",
+  "working": [
+    "Income = median of monthly salary credits ['47000'] = Rs 47,000.00.",
+    "New EMI = Rs 1,50,000.00 over 36 months at 16% = Rs 5,274.00.",
+    "Existing EMIs in statement = 6,200.00 = Rs 6,200.00.",
+    "FOIR = (6,200.00 + 5,274.00) / 47,000.00 = 24.4128% -> R2 PASS.",
+    "Average daily balance 2026-06-01 to 2026-11-30 = Rs 51,188.18 vs new EMI 5,274.00 -> R4 PASS.",
+    "Bounces = 2 -> R3 PASS.",
+    "Slip net Rs 47,000.00 vs bank Rs 47,000.00: gap 0.00% -> R5 PASS.",
+    "Months covered 2026-06 to 2026-11 (6) -> R6 PASS.",
+    "Running-balance breaks: 0 -> R7 PASS.",
+    "Decision by priority: APPROVE."
+  ]
+}

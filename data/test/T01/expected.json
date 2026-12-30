@@ -1,0 +1,68 @@
+{
+  "applicant_id": "T01",
+  "set": "test",
+  "synthetic": true,
+  "tricky_part": "Clean file with a large declared home-loan EMI. A monthly NACH life-insurance premium must NOT be treated as an EMI.",
+  "facts": {
+    "monthly_income": "86000.00",
+    "salary_credits_by_month": {
+      "2026-06": "86000.00",
+      "2026-07": "86000.00",
+      "2026-08": "86000.00",
+      "2026-09": "86000.00",
+      "2026-10": "86000.00",
+      "2026-11": "86000.00"
+    },
+    "slip_net_pay": "86000.00",
+    "existing_emis": [
+      {
+        "lender": "GREENFIELD HOME LOANS",
+        "monthly_amount": "22000.00",
+        "declared": true,
+        "in_statement": true
+      }
+    ],
+    "existing_emis_total": "22000.00",
+    "undeclared_emis": [],
+    "average_balance": "198474.68",
+    "bounce_count": 0,
+    "months_covered": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "balance_breaks": []
+  },
+  "calculations": {
+    "new_emi": "12159.00",
+    "foir": "0.397198",
+    "foir_percent": "39.72"
+  },
+  "rules": {
+    "R1": "PASS",
+    "R2": "PASS",
+    "R3": "PASS",
+    "R4": "PASS",
+    "R5": "PASS",
+    "R6": "PASS",
+    "R7": "PASS",
+    "R8": "PASS"
+  },
+  "failed_rules": [],
+  "decision": "APPROVE",
+  "working": [
+    "Income = median of monthly salary credits ['86000'] = Rs 86,000.00.",
+    "New EMI = Rs 5,00,000.00 over 60 months at 16% = Rs 12,159.00.",
+    "Existing EMIs in statement = 22,000.00 = Rs 22,000.00.",
+    "FOIR = (22,000.00 + 12,159.00) / 86,000.00 = 39.7198% -> R2 PASS.",
+    "Average daily balance 2026-06-01 to 2026-11-30 = Rs 1,98,474.68 vs new EMI 12,159.00 -> R4 PASS.",
+    "Bounces = 0 -> R3 PASS.",
+    "Slip net Rs 86,000.00 vs bank Rs 86,000.00: gap 0.00% -> R5 PASS.",
+    "Months covered 2026-06 to 2026-11 (6) -> R6 PASS.",
+    "Running-balance breaks: 0 -> R7 PASS.",
+    "Decision by priority: APPROVE."
+  ]
+}

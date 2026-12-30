@@ -1,0 +1,20 @@
+{
+  "applicant_id": "T04",
+  "synthetic": true,
+  "name": "Rahul Verma",
+  "employer": "Vyom Telecom Services Ltd",
+  "application_date": "2026-12-17",
+  "loan_amount": "300000.00",
+  "tenure_months": 36,
+  "purpose": "Personal use",
+  "declared_emis": [
+    {
+      "lender": "GREENFIELD HOME LOANS",
+      "monthly_amount": "18000.00"
+    },
+    {
+      "lender": "SWIFTCASH CONSUMER FIN",
+      "monthly_amount": "4500.00"
+    }
+  ]
+}

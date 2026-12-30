@@ -1,0 +1,16 @@
+{
+  "applicant_id": "T05",
+  "synthetic": true,
+  "name": "Divya Menon",
+  "employer": "Suvarna Pharma Pvt Ltd",
+  "application_date": "2026-12-18",
+  "loan_amount": "200000.00",
+  "tenure_months": 24,
+  "purpose": "Personal use",
+  "declared_emis": [
+    {
+      "lender": "MERIDIAN TWO WHEELER FIN",
+      "monthly_amount": "7500.00"
+    }
+  ]
+}

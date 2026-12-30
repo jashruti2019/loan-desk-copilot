@@ -1,0 +1,16 @@
+{
+  "applicant_id": "T01",
+  "synthetic": true,
+  "name": "Neha Bhatt",
+  "employer": "Suvarna Pharma Pvt Ltd",
+  "application_date": "2026-12-14",
+  "loan_amount": "500000.00",
+  "tenure_months": 60,
+  "purpose": "Personal use",
+  "declared_emis": [
+    {
+      "lender": "GREENFIELD HOME LOANS",
+      "monthly_amount": "22000.00"
+    }
+  ]
+}

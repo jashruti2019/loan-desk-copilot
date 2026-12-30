@@ -1,0 +1,63 @@
+{
+  "applicant_id": "T03",
+  "set": "test",
+  "synthetic": true,
+  "tricky_part": "Income and FOIR are fine, but money leaves within 2 days of salary, so the average daily balance is below one new EMI (R4). A credit-card bill payment is not an EMI.",
+  "facts": {
+    "monthly_income": "38000.00",
+    "salary_credits_by_month": {
+      "2026-06": "38000.00",
+      "2026-07": "38000.00",
+      "2026-08": "38000.00",
+      "2026-09": "38000.00",
+      "2026-10": "38000.00",
+      "2026-11": "38000.00"
+    },
+    "slip_net_pay": "38000.00",
+    "existing_emis": [],
+    "existing_emis_total": "0.00",
+    "undeclared_emis": [],
+    "average_balance": "8405.59",
+    "bounce_count": 0,
+    "months_covered": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "balance_breaks": []
+  },
+  "calculations": {
+    "new_emi": "8502.00",
+    "foir": "0.223737",
+    "foir_percent": "22.37"
+  },
+  "rules": {
+    "R1": "PASS",
+    "R2": "PASS",
+    "R3": "PASS",
+    "R4": "FAIL",
+    "R5": "PASS",
+    "R6": "PASS",
+    "R7": "PASS",
+    "R8": "PASS"
+  },
+  "failed_rules": [
+    "R4"
+  ],
+  "decision": "REFER",
+  "working": [
+    "Income = median of monthly salary credits ['38000'] = Rs 38,000.00.",
+    "New EMI = Rs 3,00,000.00 over 48 months at 16% = Rs 8,502.00.",
+    "Existing EMIs in statement = 0 = Rs 0.00.",
+    "FOIR = (0.00 + 8,502.00) / 38,000.00 = 22.3737% -> R2 PASS.",
+    "Average daily balance 2026-06-01 to 2026-11-30 = Rs 8,405.59 vs new EMI 8,502.00 -> R4 FAIL.",
+    "Bounces = 0 -> R3 PASS.",
+    "Slip net Rs 38,000.00 vs bank Rs 38,000.00: gap 0.00% -> R5 PASS.",
+    "Months covered 2026-06 to 2026-11 (6) -> R6 PASS.",
+    "Running-balance breaks: 0 -> R7 PASS.",
+    "Decision by priority: REFER."
+  ]
+}

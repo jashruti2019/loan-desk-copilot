@@ -1,0 +1,16 @@
+{
+  "applicant_id": "T02",
+  "synthetic": true,
+  "name": "Siddharth Bose",
+  "employer": "Deccan Retail Ventures Pvt Ltd",
+  "application_date": "2026-12-15",
+  "loan_amount": "150000.00",
+  "tenure_months": 36,
+  "purpose": "Personal use",
+  "declared_emis": [
+    {
+      "lender": "PINNACLE AUTO FINANCE",
+      "monthly_amount": "6200.00"
+    }
+  ]
+}
