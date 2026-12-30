@@ -49,6 +49,18 @@ It is compared exactly. It is never rounded before the comparison.
 the statement period. A day with no transaction keeps the previous day's
 closing balance. Days before the first transaction use the opening balance.
 
+**Identity check (part of R5).** The documents must belong to the applicant:
+- the applicant's name on the application form, the salary slip and the bank
+  statement must match, ignoring upper/lower case and extra spaces. A name
+  matches if every word of the shorter name appears in the longer one (so
+  "Meera S Joshi" matches "Meera Joshi"; "Meera Joshi" does not match "Rahul Verma");
+- the last 4 digits of the bank account printed on the salary slip must equal
+  the last 4 digits of the bank statement account number.
+
+If any of these clearly do not match, or cannot be read, R5 is **UNKNOWN**
+with the reason, which leads to REFER. The copilot never assumes the
+documents belong together.
+
 **Bounce.** This is an EMI, NACH, ACH, ECS or cheque payment that was returned or dishonoured
 (for example, for insufficient funds). A return line and its related
 penalty or return charge lines **count as one bounce**.
@@ -61,7 +73,7 @@ penalty or return charge lines **count as one bounce**.
 | **R2** | FOIR is **at most 50%** (exactly 50% passes) | REJECT |
 | **R3** | **At most 2 bounces** in the 6-month statement period | REJECT |
 | **R4** | Average balance is **at least 1 x the new EMI** | REFER |
-| **R5** | Salary slip net pay matches the bank salary credit (net monthly income) **within 5%**: `abs(slip - bank) / slip <= 5%` | REFER |
+| **R5** | Salary slip net pay matches the bank salary credit (net monthly income) **within 5%**: `abs(slip - bank) / slip <= 5%`, **and** the documents belong to the same person (identity check below) | REFER |
 | **R6** | The statement covers **6 full months** (the statement period above) with no missing month | REFER |
 | **R7** | Running balances add up: for every line, `previous balance - withdrawal + deposit = balance` (to the paisa), starting from the opening balance | REFER (possible tampering) |
 | **R8** | Every EMI found in the statement **was declared** on the application (same monthly amount within 1%) | REFER |
