@@ -105,18 +105,35 @@ def group_bounces(transactions: list[Transaction], gap_days: int = config.BOUNCE
     return groups
 
 
+def month_of(t: Transaction) -> str:
+    return f"{t.date.year}-{t.date.month:02d}"
+
+
 def find_existing_emis(transactions: list[Transaction]) -> list[dict]:
-    """Group EMI debits by lender. The usual monthly amount is the most common amount."""
-    by_lender: dict[str, list[Transaction]] = defaultdict(list)
+    """Every separate monthly loan becomes one EMI entry.
+
+    EMI debits are grouped by lender and exact amount, so two loans from the same
+    lender with different amounts stay separate. Inside a group, the number of
+    loans is the most common count of debits per month (ties: the larger), so two
+    loans with the SAME amount give 2. Months with a bounce are left out of that
+    count, because a retry after a bounce adds an extra debit in that month.
+    """
+    bounce_months = {month_of(t) for t in transactions if t.label == "bounce"}
+    groups: dict[tuple[str, Decimal], list[Transaction]] = defaultdict(list)
     for t in transactions:
         if t.label == "emi" and t.debit > 0:
-            by_lender[(t.lender or t.narration).strip().upper()].append(t)
+            groups[((t.lender or t.narration).strip().upper(), t.debit)].append(t)
+
     emis = []
-    for lender, lines in by_lender.items():
-        counts = Counter(t.debit for t in lines)
-        top = max(counts.values())
-        amount = max(a for a, c in counts.items() if c == top)  # tie: take the larger (cautious)
-        emis.append({"lender": lender, "monthly_amount": amount, "lines": lines})
+    for (lender, amount), lines in groups.items():
+        per_month = Counter(month_of(t) for t in lines)
+        clean_months = [n for m, n in per_month.items() if m not in bounce_months] or list(per_month.values())
+        how_often = Counter(clean_months)            # e.g. {1: 5} -> one debit a month in 5 months
+        top = max(how_often.values())
+        loans = max(count for count, n in how_often.items() if n == top)
+        for k in range(loans):
+            name = lender if loans == 1 else f"{lender} (loan {k + 1} of {loans})"
+            emis.append({"lender": name, "monthly_amount": amount, "lines": lines})
     return emis
 
 

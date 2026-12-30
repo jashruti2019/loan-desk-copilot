@@ -157,3 +157,36 @@ def test_balance_breaks_found_where_lines_do_not_add_up():
              txn(1, date(2026, 9, 2), debit="50", balance="36050"),   # edited: should be 1,050
              txn(2, date(2026, 9, 3), debit="50", balance="36000")]
     assert [t.index for t in balance_breaks(D("1000"), lines)] == [1]
+
+
+# ---------- Existing EMIs: separate loans (review fix 1) ----------
+def monthly(lender, amount, months=(6, 7, 8), day=5, start_index=0):
+    return [txn(start_index + i, date(2026, m, day), narration=f"NACH DR-{lender}", debit=amount, label="emi",
+                lender=lender) for i, m in enumerate(months)]
+
+
+def test_two_loans_from_same_lender_with_different_amounts_are_two_emis():
+    lines = monthly("PINNACLE", "9000") + monthly("PINNACLE", "6000", day=7, start_index=10)
+    found = find_existing_emis(lines)
+    assert sorted(e["monthly_amount"] for e in found) == [D("6000"), D("9000")]
+    assert existing_emi_total(found, []) == D("15000")
+
+
+def test_two_loans_from_same_lender_with_same_amount_are_two_emis():
+    lines = monthly("PINNACLE", "5000") + monthly("PINNACLE", "5000", day=20, start_index=10)
+    found = find_existing_emis(lines)
+    assert len(found) == 2 and existing_emi_total(found, []) == D("10000")
+
+
+def test_second_same_amount_loan_is_flagged_undeclared_when_only_one_declared():
+    lines = monthly("PINNACLE", "5000") + monthly("PINNACLE", "5000", day=20, start_index=10)
+    undeclared, _ = compare_with_declared(find_existing_emis(lines), [DeclaredEmi(lender="Pinnacle", monthly_amount=D("5000"))])
+    assert len(undeclared) == 1
+
+
+def test_retry_after_bounce_is_not_a_second_loan():
+    lines = monthly("SWIFTCASH", "8400", months=(6, 7, 8, 9, 10, 11))
+    lines += [txn(50, date(2026, 7, 5), narration="ACH RETURN SWIFTCASH", debit="500", label="bounce"),
+              txn(51, date(2026, 7, 12), narration="NACH DR-SWIFTCASH", debit="8400", label="emi", lender="SWIFTCASH")]
+    found = find_existing_emis(lines)
+    assert len(found) == 1 and found[0]["monthly_amount"] == D("8400")
