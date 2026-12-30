@@ -24,7 +24,7 @@
     ],
     "existing_emis_total": "6200.00",
     "undeclared_emis": [],
-    "average_balance": "51188.18",
+    "average_balance": "14932.42",
     "bounce_count": 2,
     "months_covered": [
       "2026-06",
@@ -58,7 +58,7 @@
     "New EMI = Rs 1,50,000.00 over 36 months at 16% = Rs 5,274.00.",
     "Existing EMIs in statement = 6,200.00 = Rs 6,200.00.",
     "FOIR = (6,200.00 + 5,274.00) / 47,000.00 = 24.4128% -> R2 PASS.",
-    "Average daily balance 2026-06-01 to 2026-11-30 = Rs 51,188.18 vs new EMI 5,274.00 -> R4 PASS.",
+    "Average daily balance 2026-06-01 to 2026-11-30 = Rs 14,932.42 vs new EMI 5,274.00 -> R4 PASS.",
     "Bounces = 2 -> R3 PASS.",
     "Slip net Rs 47,000.00 vs bank Rs 47,000.00: gap 0.00% -> R5 PASS.",
     "Months covered 2026-06 to 2026-11 (6) -> R6 PASS.",

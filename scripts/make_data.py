@@ -115,7 +115,7 @@ CASES = [
          loan=D("150000"), tenure=24, opening=D("6200.00"),
          emis=[dict(lender="SWIFTCASH CONSUMER FIN", amount=D("8400"), day=5, declared=True)],
          bounces=[("2026-07", 0), ("2026-09", 0), ("2026-11", 0)], late_salary_day=9,
-         rent=D("12000"), profile="saver", spend_ratio=0.80,
+         rent=D("12000"), profile="saver", spend_ratio=1.05, min_balance=D("1000"),
          tricky="3 bounces (Jul, Sep, Nov), each shown as a return-charge line plus a GST/penalty line (6 lines = 3 bounces). More than 2 fails R3.",
          planned_decision="REJECT", planned_failed_rules=["R3"]),
 
@@ -175,7 +175,7 @@ CASES = [
          loan=D("150000"), tenure=36, opening=D("8800.00"),
          emis=[dict(lender="PINNACLE AUTO FINANCE", amount=D("6200"), day=5, declared=True)],
          bounces=[("2026-08", 0), ("2026-10", 0)], late_salary_day=8, penalty_style="lender",
-         rent=D("10000"), profile="saver", spend_ratio=0.78,
+         rent=D("10000"), profile="saver", spend_ratio=1.15, min_balance=D("1500"),
          tricky="Exactly 2 bounces, each with a bank return charge AND a separate lender penalty debit (4 lines = 2 bounces). 2 passes R3. The penalty debit must not be read as an extra EMI.",
          planned_decision="APPROVE", planned_failed_rules=[]),
 
@@ -305,6 +305,8 @@ class Txn:
     note: str = ""                # extra truth info (e.g. which bounce, which EMI)
     flexible: bool = False        # discretionary spend that may be trimmed to avoid overdraft
     balance: Decimal = D("0")
+    emi_due: Decimal = None       # on a bounce's first line: the EMI that could not be paid
+    is_retry: bool = False        # the EMI re-presented after a bounce (must succeed)
 
 
 def months_in_period(start: str, end: str = "2026-11"):
@@ -394,7 +396,7 @@ def build_transactions(case, rng):
                 txns.extend(bounce_lines(case, e, idx, y, m, rng))
                 retry_day = sal_day + 3
                 txns.append(Txn(date(y, m, retry_day), nar, ref, debit=e["amount"], label="emi",
-                                note=f"{e['lender']} (re-presented after bounce)"))
+                                note=f"{e['lender']} (re-presented after bounce)", is_retry=True))
             else:
                 txns.append(Txn(date(y, m, e["day"]), nar, ref, debit=e["amount"], label="emi",
                                 note=e["lender"]))
@@ -460,7 +462,7 @@ def build_transactions(case, rng):
 
     # Sort: by date, credits before debits on the same day (as banks usually post them)
     txns.sort(key=lambda t: (t.day, 0 if t.credit > 0 else 1))
-    apply_balances(case["opening"], txns)
+    apply_balances(case["opening"], txns, case.get("min_balance", D("200")))
 
     if case.get("tamper"):  # edit balances AFTER computing true ones = simulated tampering
         for t in txns:
@@ -477,20 +479,20 @@ def bounce_lines(case, e, idx, y, m, rng):
     if case.get("penalty_style") == "lender":
         return [
             Txn(d, f"NACH RETURN CHGS-INSUFFICIENT FUNDS-{e['lender']}", f"RTN{rng.randint(1000, 9999)}",
-                debit=D("590"), label="bounce", note=tag + " (bank return charge)"),
+                debit=D("590"), label="bounce", note=tag + " (bank return charge)", emi_due=e["amount"]),
             Txn(d + timedelta(days=1), f"TO NACH-{e['lender']}-BOUNCE PENALTY", f"PN{rng.randint(1000, 9999)}",
                 debit=D("750"), label="bounce", note=tag + " (lender penalty, same bounce)"),
         ]
     if layout == "B":
         return [
             Txn(d, f"ACH D- RETURN-{e['lender']}-INSUFFICIENT BAL", f"RTN{rng.randint(1000, 9999)}",
-                debit=D("500"), label="bounce", note=tag + " (return charge)"),
+                debit=D("500"), label="bounce", note=tag + " (return charge)", emi_due=e["amount"]),
             Txn(d, "GST ON ACH RTN CHGS PENALTY", f"GST{rng.randint(1000, 9999)}",
                 debit=D("90"), label="bounce", note=tag + " (GST on charge, same bounce)"),
         ]
     return [
         Txn(d, f"NACH DR RTN-{e['lender']}-FUNDS INSUFFICIENT", f"RTN{rng.randint(1000, 9999)}",
-            debit=D("500"), label="bounce", note=tag),
+            debit=D("500"), label="bounce", note=tag, emi_due=e["amount"]),
         Txn(d, "NACH RTN PENALTY INCL GST", f"PN{rng.randint(1000, 9999)}",
             debit=D("90"), label="bounce", note=tag + " (penalty, same bounce)"),
     ]
@@ -525,12 +527,20 @@ def discretionary(case, y, m, ld, sal_day, budget, rng):
     return items
 
 
-def apply_balances(opening: Decimal, txns):
-    """Running balance. Discretionary spends are trimmed so the account never goes below Rs 200."""
-    floor = D("200")
+def apply_balances(opening: Decimal, txns, floor: Decimal):
+    """Running balance. Discretionary spends are trimmed so the balance stays above `floor`.
+
+    Also stops with an error if the story is not believable:
+      * a bounce for insufficient funds while the balance could pay the EMI, or
+      * the re-presented EMI after a bounce without enough money to pay it.
+    """
     bal = opening
     keep = []
     for t in txns:
+        if t.emi_due is not None and bal >= t.emi_due:
+            raise ValueError(f"Bounce on {t.day} but balance {bal} covers EMI {t.emi_due}; adjust the case plan")
+        if t.is_retry and bal < t.debit:
+            raise ValueError(f"Retry on {t.day} but balance {bal} is below EMI {t.debit}; adjust the case plan")
         if t.debit > 0 and t.flexible and bal - t.debit < floor:
             t.debit = (bal - floor).quantize(D("1"), rounding="ROUND_DOWN")
             if t.debit < 50:
