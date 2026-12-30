@@ -67,7 +67,7 @@ def test_invented_slip_amount_is_not_used(with_fake_ai):
     result = analyse(*load_d01())
     assert next(r for r in result.rules if r.rule_id == "R5").status == "UNKNOWN"
     assert result.decision == "REFER"
-    assert any("not printed on the slip" in w for w in result.warnings)
+    assert any("net pay" in w and "not used" in w for w in result.warnings)
 
 
 def test_no_api_key_gives_clear_error_and_refer(monkeypatch):
