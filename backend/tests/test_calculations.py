@@ -106,17 +106,48 @@ def test_average_balance_uses_last_line_of_the_day():
 
 # ---------- Bounces ----------
 def test_return_and_penalty_count_as_one_bounce():
-    lines = [txn(0, date(2026, 7, 5), debit="500", label="bounce"),
-             txn(1, date(2026, 7, 6), debit="750", label="bounce")]
+    lines = [txn(0, date(2026, 7, 5), "NACH RETURN CHGS-INSUFFICIENT FUNDS-PINNACLE AUTO", debit="590", label="bounce"),
+             txn(1, date(2026, 7, 6), "TO NACH-PINNACLE AUTO-BOUNCE PENALTY", debit="750", label="bounce")]
     assert len(group_bounces(lines)) == 1
 
 
 def test_bounces_in_different_months_are_separate():
-    lines = [txn(0, date(2026, 8, 5), debit="590", label="bounce"),
-             txn(1, date(2026, 8, 6), debit="750", label="bounce"),
-             txn(2, date(2026, 10, 5), debit="590", label="bounce"),
-             txn(3, date(2026, 10, 6), debit="750", label="bounce")]
+    lines = [txn(0, date(2026, 8, 5), "NACH RETURN CHGS-INSUFFICIENT FUNDS-PINNACLE", debit="590", label="bounce"),
+             txn(1, date(2026, 8, 6), "TO NACH-PINNACLE-BOUNCE PENALTY", debit="750", label="bounce"),
+             txn(2, date(2026, 10, 5), "NACH RETURN CHGS-INSUFFICIENT FUNDS-PINNACLE", debit="590", label="bounce"),
+             txn(3, date(2026, 10, 6), "TO NACH-PINNACLE-BOUNCE PENALTY", debit="750", label="bounce")]
     assert len(group_bounces(lines)) == 2   # 4 lines = exactly 2 bounces
+
+
+def test_return_and_gst_line_same_day_count_as_one():
+    lines = [txn(0, date(2026, 7, 5), "ACH D- RETURN-SWIFTCASH CONSUMER FIN-INSUFFICIENT BAL", debit="500", label="bounce"),
+             txn(1, date(2026, 7, 5), "GST ON ACH RTN CHGS PENALTY", debit="90", label="bounce")]
+    assert len(group_bounces(lines)) == 1
+
+
+def test_two_lenders_returned_on_same_day_are_two_bounces():   # review fix 2
+    lines = [txn(0, date(2026, 7, 5), "ACH D- RETURN-SWIFTCASH CONSUMER FIN-INSUFFICIENT BAL", debit="500", label="bounce"),
+             txn(1, date(2026, 7, 5), "ACH D- RETURN-PINNACLE AUTO FINANCE-INSUFFICIENT BAL", debit="500", label="bounce"),
+             txn(2, date(2026, 7, 5), "GST ON ACH RTN CHGS PENALTY", debit="90", label="bounce"),
+             txn(3, date(2026, 7, 5), "GST ON ACH RTN CHGS PENALTY", debit="90", label="bounce")]
+    groups = group_bounces(lines)
+    assert len(groups) == 2
+    assert sorted(len(g) for g in groups) == [2, 2]   # each return keeps one GST line
+
+
+def test_charge_with_no_return_still_counts_as_a_bounce():
+    lines = [txn(0, date(2026, 7, 5), "NACH DR RTN-PINNACLE-FUNDS INSUFFICIENT", debit="500", label="bounce"),
+             txn(1, date(2026, 9, 20), "NACH RTN PENALTY INCL GST", debit="90", label="bounce")]  # far from any return
+    assert len(group_bounces(lines)) == 2
+
+
+def test_penalty_attaches_to_the_return_of_the_same_lender():
+    lines = [txn(0, date(2026, 7, 5), "NACH RETURN-SWIFTCASH-INSUFFICIENT FUNDS", debit="500", label="bounce"),
+             txn(1, date(2026, 7, 6), "NACH RETURN-PINNACLE-INSUFFICIENT FUNDS", debit="500", label="bounce"),
+             txn(2, date(2026, 7, 7), "TO NACH-SWIFTCASH-BOUNCE PENALTY", debit="750", label="bounce")]
+    groups = group_bounces(lines)
+    swift = next(g for g in groups if "SWIFTCASH" in g[0].narration)
+    assert len(groups) == 2 and len(swift) == 2
 
 
 # ---------- Existing EMIs ----------

@@ -4,6 +4,7 @@ Each function is small and pure (same input -> same output), so it is easy to te
 Definitions follow docs/policy.md section 2.
 """
 
+import re
 import statistics
 from collections import Counter, defaultdict
 from datetime import date, timedelta
@@ -92,17 +93,40 @@ def average_daily_balance(opening: Decimal, transactions: list[Transaction], sta
     return (total / days).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
+CHARGE_WORDS = re.compile(r"\b(GST|IGST|CGST|SGST|PENALTY|FEE|FEES)\b")
+GENERIC_WORDS = {"NACH", "ACH", "ECS", "RETURN", "RTN", "CHGS", "CHG", "CHARGES", "INSUFFICIENT", "FUNDS",
+                 "BAL", "BALANCE", "BOUNCE", "PENALTY", "INCL", "FROM", "WITH"}
+
+
+def lender_words(narration: str) -> set[str]:
+    """Words that may name the lender (long, not generic), used to pair a charge with its return."""
+    return {w for w in re.split(r"[^A-Z]+", narration.upper()) if len(w) >= 4 and w not in GENERIC_WORDS}
+
+
 def group_bounces(transactions: list[Transaction], gap_days: int = config.BOUNCE_GROUP_DAYS) -> list[list[Transaction]]:
-    """Bounce lines close together (a return and its penalty) form ONE bounce."""
-    groups: list[list[Transaction]] = []
-    for t in transactions:
-        if t.label != "bounce":
+    """One group per bounce: a returned payment plus its own charge, GST or penalty lines.
+
+    * A bounce line is a CHARGE if it mentions GST, penalty or fee; otherwise it is a RETURN.
+    * Each return is one bounce (two lenders returned on the same day = two bounces).
+    * A charge joins a return made 0 to `gap_days` days earlier, preferring the
+      same lender, then the closest one.
+    * A charge with no return nearby counts as its own bounce, so the count is never lowered.
+    """
+    lines = [t for t in transactions if t.label == "bounce"]
+    returns = [t for t in lines if not CHARGE_WORDS.search(t.narration.upper())]
+    groups = {id(r): [r] for r in returns}
+    unmatched = []
+    for charge in (t for t in lines if CHARGE_WORDS.search(t.narration.upper())):
+        near = [r for r in returns if 0 <= (charge.date - r.date).days <= gap_days]
+        if not near:
+            unmatched.append([charge])
             continue
-        if groups and (t.date - groups[-1][-1].date).days <= gap_days:
-            groups[-1].append(t)
-        else:
-            groups.append([t])
-    return groups
+        same_lender = [r for r in near if lender_words(r.narration) & lender_words(charge.narration)]
+        candidates = same_lender or near
+        # closest in time; among equals, the return with the fewest charges so far
+        best = min(candidates, key=lambda r: ((charge.date - r.date).days, len(groups[id(r)])))
+        groups[id(best)].append(charge)
+    return [groups[id(r)] for r in returns] + unmatched
 
 
 def month_of(t: Transaction) -> str:
