@@ -32,7 +32,7 @@
     "undeclared_emis": [
       "LENDWISE CREDIT PVT"
     ],
-    "average_balance": "152800.25",
+    "average_balance": "154185.45",
     "bounce_count": 0,
     "months_covered": [
       "2026-06",
@@ -68,7 +68,7 @@
     "New EMI = Rs 2,00,000.00 over 24 months at 16% = Rs 9,793.00.",
     "Existing EMIs in statement = 7,500.00 + 5,600.00 = Rs 13,100.00 (undeclared: LENDWISE CREDIT PVT).",
     "FOIR = (13,100.00 + 9,793.00) / 72,000.00 = 31.7958% -> R2 PASS.",
-    "Average daily balance 2026-06-01 to 2026-11-30 = Rs 1,52,800.25 vs new EMI 9,793.00 -> R4 PASS.",
+    "Average daily balance 2026-06-01 to 2026-11-30 = Rs 1,54,185.45 vs new EMI 9,793.00 -> R4 PASS.",
     "Bounces = 0 -> R3 PASS.",
     "Slip net Rs 72,000.00 vs bank Rs 72,000.00: gap 0.00% -> R5 PASS.",
     "Months covered 2026-06 to 2026-11 (6) -> R6 PASS.",

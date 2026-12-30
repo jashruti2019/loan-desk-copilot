@@ -31,7 +31,7 @@ from pathlib import Path
 
 from reportlab import rl_config
 from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
+from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase.pdfmetrics import stringWidth
@@ -62,6 +62,8 @@ BANKS = {
     "A": {"name": "Kaveri Valley Bank Ltd", "ifsc": "ZZKV0004521", "branch": "Kothrud, Pune"},
     "B": {"name": "Saptagiri People's Bank", "ifsc": "ZZSP0000877", "branch": "Jayanagar, Bengaluru"},
     "C": {"name": "Lotus Harbour Bank", "ifsc": "ZZLH0002210", "branch": "Andheri East, Mumbai"},
+    # Layout D is used ONLY by T05 (final test), to test a bank format never seen in development.
+    "D": {"name": "Vindhya Commercial Bank", "ifsc": "ZZVC0001930", "branch": "Civil Lines, Jabalpur"},
 }
 
 MONTH_ABBR = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
@@ -198,7 +200,7 @@ CASES = [
          planned_decision="REJECT", planned_failed_rules=["R2"]),
 
     dict(id="T05", set="test", name="Divya Menon", employer="Suvarna Pharma Pvt Ltd",
-         layout="C", slip_layout=1, salary=D("72000"), slip_net=D("72000"),
+         layout="D", slip_layout=1, salary=D("72000"), slip_net=D("72000"),
          loan=D("200000"), tenure=24, opening=D("40200.00"),
          emis=[dict(lender="MERIDIAN TWO WHEELER FIN", amount=D("7500"), day=5, declared=True),
                dict(lender="LENDWISE CREDIT PVT", amount=D("5600"), day=11, declared=False)],
@@ -215,12 +217,12 @@ APPLICATION_DATES = {  # all applications are made in December 2026
 }
 
 # One invented account number per applicant, in the format of that applicant's bank
-# (A: 14 digits, B: 12, C: 10). Every number and every last-4 must be unique.
+# (A: 14 digits, B: 12, C: 10, D: 15). Every number and every last-4 must be unique.
 ACCOUNT_NUMBERS = {
     "D01": "50100417263981", "D02": "602318447150", "D03": "3300582961", "D04": "50100739204417",
     "D05": "602319905362", "D06": "3300614478", "D07": "50100288561340", "D08": "602317062894",
     "D09": "3300947205", "D10": "50100856132079", "T01": "602314378516", "T02": "3300273648",
-    "T03": "50100561948723", "T04": "602316839027", "T05": "3300719534",
+    "T03": "50100561948723", "T04": "602316839027", "T05": "917020041358622",
 }
 assert len(set(ACCOUNT_NUMBERS.values())) == len(ACCOUNT_NUMBERS), "account numbers must be unique"
 assert len({a[-4:] for a in ACCOUNT_NUMBERS.values()}) == len(ACCOUNT_NUMBERS), "last 4 digits must be unique"
@@ -336,6 +338,10 @@ def salary_narration(layout, employer, y, m, rng, bonus=False):
         utr = f"ZZHD{rng.randint(10**11, 10**12 - 1)}"
         what = f"SAL BONUS {mon} {y}" if bonus else f"SAL FOR {mon} {y}"
         return f"NEFT/{utr}/{employer.upper()}/{what}", utr
+    if layout == "D":
+        utr = f"ZZHDR{rng.randint(10**9, 10**10 - 1)}"
+        what = f"BONUS {mon} {y}" if bonus else f"{mon} {y}"
+        return f"SALARY CREDIT BY NEFT FROM {employer.upper()} {what} UTR {utr}", utr[-8:]
     return f"BY TRANSFER-NEFT-{employer.upper()}-{what.replace(' ', '-')}", f"N{rng.randint(10**7, 10**8 - 1)}"
 
 
@@ -345,6 +351,8 @@ def emi_narration(layout, lender, idx, rng):
         return f"NACH DR-{lender}-UMRN {umrn}", umrn[-10:]
     if layout == "B":
         return f"ACH D- {lender}-{lender[:2]}{4410298 + idx}", f"ACH{rng.randint(100000, 999999)}"
+    if layout == "D":
+        return f"NACH DEBIT {lender} MANDATE {umrn}", f"MD{umrn[-6:]}"
     return f"TO NACH-{lender}-{umrn}", umrn[-8:]
 
 
@@ -359,6 +367,8 @@ def upi_narration(layout, payee, handle, rng, credit=False, note=""):
     if layout == "B":
         direction = "CR" if credit else "DR"
         return f"UPI/{direction}/{ref}/{payee}/{handle}{('/' + note) if note else ''}", ref
+    if layout == "D":
+        return f"UPI-{'CR' if credit else 'DR'} {payee} VPA {handle} RRN {ref}{(' ' + note) if note else ''}", ref[-8:]
     return f"{'BY' if credit else 'TO'} UPI {payee} {ref}", ref
 
 
@@ -875,6 +885,62 @@ def render_statement_text(path, case, txns):
     c.save()
 
 
+def render_statement_landscape(path, case, txns):
+    """Layout D (T05 only): landscape page, serial-number column, date AFTER the narration,
+    dd.mm.yyyy dates, Indian digit grouping, balances with a 'Cr' suffix, shaded rows, no grid."""
+    bank = BANKS["D"]
+    months = months_in_period(case.get("start_month", "2026-06"))
+    start = date(months[0][0], months[0][1], 1)
+    end = date(months[-1][0], months[-1][1], last_day(*months[-1]))
+    page = landscape(A4)
+
+    head = ["Sl.", "Particulars", "Txn Date", "Cheque/Ref No", "Withdrawals", "Deposits", "Balance"]
+    data = [head, ["", Paragraph("Opening Balance", SMALL), f"{start:%d.%m.%Y}", "", "", "",
+                   f"{fmt_indian(case['opening'])} Cr"]]
+    for i, t in enumerate(txns, 1):
+        data.append([str(i), Paragraph(t.narration, SMALL), f"{t.day:%d.%m.%Y}", t.ref,
+                     fmt_indian(t.debit) if t.debit else "-", fmt_indian(t.credit) if t.credit else "-",
+                     f"{fmt_indian(t.balance)} Cr"])
+    data.append(["", Paragraph("Closing Balance", SMALL), f"{end:%d.%m.%Y}", "", "", "",
+                 f"{fmt_indian(txns[-1].balance)} Cr"])
+    widths = [12 * mm, 105 * mm, 24 * mm, 30 * mm, 28 * mm, 28 * mm, 34 * mm]
+    for t in txns:
+        assert stringWidth(t.ref, "Helvetica", 7.5) < 28 * mm, f"ref too wide: {t.ref}"
+    table = Table(data, colWidths=widths, repeatRows=1)
+    style = [
+        ("FONT", (0, 0), (-1, -1), "Helvetica", 7.5),
+        ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 8),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#3b5b4a")),
+        ("LINEBELOW", (0, 0), (-1, -1), 0.25, colors.HexColor("#b8c4bd")),
+        ("ALIGN", (4, 1), (-1, -1), "RIGHT"),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+    ]
+    for r in range(2, len(data), 2):  # zebra shading
+        style.append(("BACKGROUND", (0, r), (-1, r), colors.HexColor("#f1f5f2")))
+    table.setStyle(TableStyle(style))
+
+    info = Table([
+        [Paragraph(f"<b>{bank['name']}</b> (SYNTHETIC)", BOLD), Paragraph("<b>STATEMENT OF ACCOUNT</b>", NORMAL)],
+        [Paragraph(f"{bank['branch']}<br/>IFSC: {bank['ifsc']}", NORMAL),
+         Paragraph(f"Customer: {case['name']}<br/>Account Number : {ACCOUNT_NUMBERS[case['id']]}<br/>"
+                   f"From {start:%d.%m.%Y} To {end:%d.%m.%Y}", NORMAL)],
+    ], colWidths=[130 * mm, 130 * mm])
+    info.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.5, colors.grey), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
+
+    def footer_landscape(canv, doc):
+        canv.saveState()
+        canv.setFont("Helvetica", 7)
+        canv.setFillColor(colors.grey)
+        canv.drawString(12 * mm, 7 * mm, SYNTH)
+        canv.drawRightString(page[0] - 12 * mm, 7 * mm, f"Page {doc.page}")
+        canv.restoreState()
+
+    doc = SimpleDocTemplate(str(path), pagesize=page, leftMargin=12 * mm, rightMargin=12 * mm,
+                            topMargin=10 * mm, bottomMargin=13 * mm, title=f"{bank['name']} statement (SYNTHETIC)")
+    doc.build([info, Spacer(1, 6), table], onFirstPage=footer_landscape, onLaterPages=footer_landscape)
+
+
 def slip_components(net: Decimal):
     """Build earnings and deductions that add up exactly to the given net pay."""
     basic = (net * D("0.5")).quantize(D("1"))
@@ -993,6 +1059,8 @@ def write_case(case):
     (folder / "transactions_truth.json").write_text(json.dumps(truth, indent=2), encoding="utf-8", newline="\n")
     if case["layout"] == "C":
         render_statement_text(folder / "bank_statement.pdf", case, txns)
+    elif case["layout"] == "D":
+        render_statement_landscape(folder / "bank_statement.pdf", case, txns)
     else:
         render_statement_table(folder / "bank_statement.pdf", case, txns, case["layout"])
     render_slip(folder / "salary_slip.pdf", case)
