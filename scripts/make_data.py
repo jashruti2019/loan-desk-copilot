@@ -930,9 +930,9 @@ def write_case(case):
               "balance": str(money(t.balance)), "label": t.label, "note": t.note}
              for i, t in enumerate(txns)]
 
-    (folder / "application.json").write_text(json.dumps(application, indent=2), encoding="utf-8")
-    (folder / "expected.json").write_text(json.dumps(expected, indent=2), encoding="utf-8")
-    (folder / "transactions_truth.json").write_text(json.dumps(truth, indent=2), encoding="utf-8")
+    (folder / "application.json").write_text(json.dumps(application, indent=2), encoding="utf-8", newline="\n")
+    (folder / "expected.json").write_text(json.dumps(expected, indent=2), encoding="utf-8", newline="\n")
+    (folder / "transactions_truth.json").write_text(json.dumps(truth, indent=2), encoding="utf-8", newline="\n")
     if case["layout"] == "C":
         render_statement_text(folder / "bank_statement.pdf", case, txns)
     else:
@@ -957,7 +957,7 @@ def write_summary(results):
         lines.append(f"### {r['applicant_id']}")
         lines += [f"- {w}" for w in r["working"]]
         lines.append("")
-    (DATA / "EXPECTED.md").write_text("\n".join(lines), encoding="utf-8")
+    (DATA / "EXPECTED.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
