@@ -166,4 +166,17 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
              application.applicant_id or "upload", config.GROQ_MODEL, tokens, seconds, decision, note.written_by)
     return AnalysisResult(
         applicant_id=application.applicant_id, applicant_name=application.name, decision=decision,
-        facts=facts, rules=rules, note=note, warnings=warnings, checks=checks, seconds=seconds, tokens=tokens)
+        facts=facts, rules=rules, note=note, warnings=warnings, checks=checks,
+        key_facts={
+            "monthly_income": str(income) if income is not None else None,
+            "slip_net_pay": str(slip.net_pay) if slip.net_pay is not None else None,
+            "existing_emis_total": str(existing_total) if existing_total is not None else None,
+            "new_emi": str(new_emi),
+            "foir_percent": f"{foir * 100:.2f}" if foir is not None else None,
+            "average_balance": str(average) if average is not None else None,
+            "bounce_count": len(bounces) if bounces is not None else None,
+            "months_covered": months_covered,
+            "balance_breaks": len(breaks) if breaks is not None else None,
+            "undeclared_emis": [e["lender"] for e in undeclared] if undeclared is not None else None,
+        },
+        transactions=txns, seconds=seconds, tokens=tokens)

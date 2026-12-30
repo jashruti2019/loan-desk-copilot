@@ -103,5 +103,7 @@ class AnalysisResult(BaseModel):
     note: Note
     warnings: list[str] = []
     checks: list[str] = []        # things the officer should look at; they do not change the decision
+    key_facts: dict = {}          # the main numbers in machine-readable form (for evaluation and export)
+    transactions: list[Transaction] = []   # every statement line with its label and source
     seconds: float = 0
     tokens: int = 0

@@ -38,7 +38,7 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str, max_tokens
                             "json_schema": {"name": schema_name, "strict": True, "schema": schema}},
     }
     cached = cache_file(payload)
-    if cached.exists():
+    if config.AI_CACHE_READ and cached.exists():
         return json.loads(cached.read_text(encoding="utf-8"))["data"], 0
     headers = {"Authorization": f"Bearer {config.GROQ_API_KEY}"}
 
