@@ -144,7 +144,11 @@ def main():
     parser.add_argument("--only", nargs="*", help="applicant ids, e.g. D01 D05")
     parser.add_argument("--pause", type=float, default=20, help="seconds between applicants (free token limit)")
     parser.add_argument("--final-test", action="store_true", help="required for --set test (Phase 5 only)")
+    parser.add_argument("--patient", action="store_true",
+                        help="wait out long rate limits (free tier refills about 1 request per 14 minutes)")
     args = parser.parse_args()
+    if args.patient:
+        config.GROQ_MAX_WAIT_SECONDS, config.GROQ_MAX_RETRIES = 1000, 30
     if args.set == "test" and not args.final_test:
         sys.exit("Refusing to run on data/test: it is the held-out final test (Phase 5, needs approval).")
     if args.fresh:

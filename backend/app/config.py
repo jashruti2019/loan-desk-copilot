@@ -33,7 +33,10 @@ GROQ_MODEL = os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_TIMEOUT_SECONDS = 60
 GROQ_MAX_RETRIES = 2    # extra tries after a rate limit (429) or timeout
-PROMPT_VERSION = "v3"   # change when prompts change, so old cached answers are not reused
+GROQ_MAX_WAIT_SECONDS = 30   # longest rate-limit wait before giving up (the evaluation can wait longer)
+# One version per prompt: bump only the prompt you change, so cached answers of the
+# other prompts stay valid (the free tier allows only 100 AI requests a day).
+PROMPT_VERSIONS = {"salary_slip": "v4", "statement_labels": "v4", "decision_note": "v5"}
 AI_CACHE_DIR = REPO_ROOT / "backend" / ".ai_cache"   # saved AI replies (not committed)
 AI_CACHE_READ = True    # the evaluation script turns this off for a fresh, honest run
 USAGE_LOG = REPO_ROOT / "logs" / "usage.log"         # tokens per applicant (never the key)

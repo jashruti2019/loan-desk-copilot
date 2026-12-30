@@ -5,7 +5,7 @@ schema, and returns the parsed JSON plus the tokens used. Every failure
 becomes AIError with a plain message; nothing is invented on failure.
 
 Replies are cached on disk (backend/.ai_cache, not committed). The cache key
-is a hash of the prompt version, model, messages and schema; the messages
+is a hash of that prompt's version, model, messages and schema; the messages
 are built from the document content, so a changed file, prompt or model
 never reuses an old answer. A cached answer costs 0 tokens.
 """
@@ -56,7 +56,7 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str, max_tokens
         if response.status_code == 429:      # rate limited: wait as told, if the wait is short
             wait = float(response.headers.get("retry-after", "5"))
             problem = "the free AI quota is used up for now (rate limit)"
-            if wait > 30 or attempt == config.GROQ_MAX_RETRIES:
+            if wait > config.GROQ_MAX_WAIT_SECONDS or attempt == config.GROQ_MAX_RETRIES:
                 break
             time.sleep(wait)
             continue
@@ -76,7 +76,8 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str, max_tokens
 
 
 def cache_file(payload: dict) -> Path:
-    key = json.dumps({"prompt_version": config.PROMPT_VERSION, "model": payload["model"],
+    version = config.PROMPT_VERSIONS.get(payload["response_format"]["json_schema"]["name"], "v1")
+    key = json.dumps({"prompt_version": version, "model": payload["model"],
                       "messages": payload["messages"], "format": payload["response_format"]}, sort_keys=True)
     return config.AI_CACHE_DIR / (hashlib.sha256(key.encode("utf-8")).hexdigest() + ".json")
 

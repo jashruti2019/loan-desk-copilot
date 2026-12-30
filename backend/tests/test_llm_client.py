@@ -72,3 +72,13 @@ def test_cache_file_does_not_contain_the_key(setup, tmp_path):
     chat_json("s", "u", SCHEMA, "t")
     saved = "".join(p.read_text() for p in tmp_path.iterdir())
     assert "test-key" not in saved and json.loads(saved) == {"data": {"x": 1}}
+
+
+def test_changing_one_prompt_version_keeps_other_prompts_cached(setup, monkeypatch):
+    calls = setup(reply(), reply(), reply())
+    chat_json("s", "doc", SCHEMA, "statement_labels")
+    chat_json("s", "doc", SCHEMA, "decision_note")
+    monkeypatch.setitem(config.PROMPT_VERSIONS, "decision_note", "v99")   # only the note prompt changed
+    chat_json("s", "doc", SCHEMA, "statement_labels")                      # still cached
+    chat_json("s", "doc", SCHEMA, "decision_note")                         # new call
+    assert len(calls) == 3
