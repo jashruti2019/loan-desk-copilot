@@ -116,7 +116,7 @@ def report(runs: list[dict], args) -> str:
         lab = r["labels"]
         lab_txt = (f"{lab['correct']}/{lab['lines_expected']}" if lab["pairs"]
                    else f"lines read {lab['lines_read']} vs {lab['lines_expected']}")
-        mark = "" if r["decision"] == r["expected_decision"] else " ✗"
+        mark = "" if r["decision"] == r["expected_decision"] else " (WRONG)"
         out.append(f"| {r['id']} | {r['decision']}{mark} | {r['expected_decision']} | "
                    f"{sum(f['ok'] for f in r['facts'].values())}/{len(FACTS)} | "
                    f"{sum(x['ok'] for x in r['rules'].values())}/8 | {lab_txt} | {r['seconds']} s | {r['tokens']} | {r['note_by']} |")
@@ -162,12 +162,13 @@ def main():
         print(f"  {runs[-1]['decision']} (expected {runs[-1]['expected_decision']}) "
               f"{runs[-1]['seconds']} s {runs[-1]['tokens']} tokens", flush=True)
 
+    # save first, then print (so a console problem can never lose the results)
     text = report(runs, args)
-    print("\n" + text)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     (RESULTS_DIR / f"{args.set}-{stamp}.md").write_text(text + "\n", encoding="utf-8")
     (RESULTS_DIR / f"{args.set}-{stamp}.json").write_text(json.dumps(runs, indent=2, default=str), encoding="utf-8")
+    print("\n" + text.encode("ascii", "replace").decode("ascii"))
     print(f"\nSaved docs/eval-runs/{args.set}-{stamp}.md and .json")
 
 
