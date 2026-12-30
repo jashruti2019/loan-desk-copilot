@@ -11,10 +11,12 @@ A failure in any step becomes a warning and the affected facts become
 unknown, which leads to REFER. Nothing is guessed.
 """
 
+import logging
 import time
 from decimal import Decimal
 
 from app import calculations as calc
+from app import config
 from app.ai_extractor import label_transactions, read_salary_slip
 from app.llm_client import AIError
 from app.models import AnalysisResult, Application, Fact, SlipFacts, Source, Statement
@@ -22,6 +24,8 @@ from app.note_writer import write_note
 from app.pdf_reader import PdfReadError, read_pdf
 from app.rules import RuleInputs, check_rules, decide
 from app.statement_parser import UnknownLayoutError, parse_statement
+
+log = logging.getLogger("loan_desk.usage")
 
 
 def money(x: Decimal | None) -> str | None:
@@ -139,7 +143,10 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
     note, used = write_note(facts_text, decision, rules)
     tokens += used
 
+    seconds = round(time.perf_counter() - started, 2)
+    # Usage log: tokens per applicant (cached AI answers count 0). Never logs the key or documents.
+    log.info("applicant=%s model=%s tokens=%d seconds=%.2f decision=%s note=%s",
+             application.applicant_id or "upload", config.GROQ_MODEL, tokens, seconds, decision, note.written_by)
     return AnalysisResult(
         applicant_id=application.applicant_id, applicant_name=application.name, decision=decision,
-        facts=facts, rules=rules, note=note, warnings=warnings,
-        seconds=round(time.perf_counter() - started, 2), tokens=tokens)
+        facts=facts, rules=rules, note=note, warnings=warnings, seconds=seconds, tokens=tokens)

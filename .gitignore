@@ -29,3 +29,7 @@ Thumbs.db
 # Local scratch output
 *.log
 tmp/
+logs/
+
+# Saved AI replies (may contain document text)
+.ai_cache/

@@ -30,14 +30,14 @@ def fake_chat(slip_net_pay: str):
         if schema_name == "statement_labels":
             labels = []
             for line in user.splitlines():
-                parts = line.split(" | ")
-                if len(parts) < 5:
+                parts = line.split(" | ")      # id | DR/CR | cleaned narration
+                if len(parts) != 3:
                     continue
-                i, kind, narration = int(parts[0]), parts[2], parts[4]
+                gid, kind, narration = int(parts[0]), parts[1], parts[2]
                 if kind == "CR" and "SALARY" in narration:
-                    labels.append({"i": i, "label": "salary", "lender": None})
+                    labels.append({"id": gid, "label": "salary"})
                 elif kind == "DR" and narration.startswith("NACH DR") and "MUTUAL FUND" not in narration:
-                    labels.append({"i": i, "label": "emi", "lender": narration.split("-")[1]})
+                    labels.append({"id": gid, "label": "emi"})
             return {"labels": labels}, 20
         return {"note": "not checked here"}, 5
     return chat

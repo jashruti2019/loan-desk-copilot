@@ -3,10 +3,17 @@
 One function: chat_json(). It sends a prompt, asks for JSON that follows a
 schema, and returns the parsed JSON plus the tokens used. Every failure
 becomes AIError with a plain message; nothing is invented on failure.
+
+Replies are cached on disk (backend/.ai_cache, not committed). The cache key
+is a hash of the prompt version, model, messages and schema; the messages
+are built from the document content, so a changed file, prompt or model
+never reuses an old answer. A cached answer costs 0 tokens.
 """
 
+import hashlib
 import json
 import time
+from pathlib import Path
 
 import httpx
 
@@ -30,6 +37,9 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str, max_tokens
         "response_format": {"type": "json_schema",
                             "json_schema": {"name": schema_name, "strict": True, "schema": schema}},
     }
+    cached = cache_file(payload)
+    if cached.exists():
+        return json.loads(cached.read_text(encoding="utf-8"))["data"], 0
     headers = {"Authorization": f"Bearer {config.GROQ_API_KEY}"}
 
     problem = "unknown error"
@@ -59,9 +69,24 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str, max_tokens
             data = json.loads(content)
         except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
             raise AIError("The AI reply was not valid JSON.") from exc
+        save_to_cache(cached, data)
         return data, int(body.get("usage", {}).get("total_tokens", 0))
 
     raise AIError(f"AI step failed: {problem}. Please try again later.")
+
+
+def cache_file(payload: dict) -> Path:
+    key = json.dumps({"prompt_version": config.PROMPT_VERSION, "model": payload["model"],
+                      "messages": payload["messages"], "format": payload["response_format"]}, sort_keys=True)
+    return config.AI_CACHE_DIR / (hashlib.sha256(key.encode("utf-8")).hexdigest() + ".json")
+
+
+def save_to_cache(path: Path, data: dict) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"data": data}), encoding="utf-8")
+    except OSError:
+        pass   # a read-only disk just means no cache; never fail the request for it
 
 
 def error_text(response: httpx.Response) -> str:

@@ -33,6 +33,9 @@ GROQ_MODEL = os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_TIMEOUT_SECONDS = 60
 GROQ_MAX_RETRIES = 2    # extra tries after a rate limit (429) or timeout
+PROMPT_VERSION = "v2"   # change when prompts change, so old cached answers are not reused
+AI_CACHE_DIR = REPO_ROOT / "backend" / ".ai_cache"   # saved AI replies (not committed)
+USAGE_LOG = REPO_ROOT / "logs" / "usage.log"         # tokens per applicant (never the key)
 
 # ---- Files ----
 SAMPLES_DIR = REPO_ROOT / "data" / "dev"   # sample applicants offered on the screen (dev set only)

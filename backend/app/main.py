@@ -8,6 +8,7 @@ Endpoints:
 """
 
 import json
+import logging
 import re
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -18,6 +19,23 @@ from app.models import AnalysisResult, Application
 from app.pipeline import analyse
 
 app = FastAPI(title="Loan Desk Copilot")
+
+
+def setup_usage_log() -> None:
+    """Write one line per analysed file (tokens, time, decision) to logs/usage.log."""
+    usage = logging.getLogger("loan_desk.usage")
+    usage.setLevel(logging.INFO)
+    try:
+        config.USAGE_LOG.parent.mkdir(parents=True, exist_ok=True)
+        handler = logging.FileHandler(config.USAGE_LOG, encoding="utf-8")
+        handler.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
+        usage.addHandler(handler)
+    except OSError:
+        pass   # read-only disk (e.g. serverless): the server log still shows the line
+    usage.addHandler(logging.StreamHandler())
+
+
+setup_usage_log()
 
 
 def load_application(raw: bytes) -> Application:

@@ -93,10 +93,31 @@ def find_line_with_amount(pages: list[Page], amount: Decimal) -> Source | None:
 
 
 # ------------------------------------------------------------------ transaction labels
+# To stay inside the free token limit, the AI does not see every line. Code first
+# cleans each narration (drops reference numbers, dates and month tags), groups
+# identical cleaned narrations with the same direction, and sends each group once
+# with a short id. The AI answers only "id -> label"; code applies the label to
+# every line in the group. The cleaned narration also identifies an EMI stream.
+
+MONTHS = "JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC"
+
+
+def clean_narration(text: str) -> str:
+    """'NEFT CR-ZZHD0001187-ACME LTD-SALARY JUN26' -> 'NEFT CR ACME LTD SALARY'."""
+    words = re.split(r"[\s\-/|]+", text.upper())
+    kept = []
+    for w in words:
+        if not w or sum(c.isdigit() for c in w) >= 4:      # reference, UTR, card, account, full date
+            continue
+        if re.fullmatch(rf"({MONTHS})[A-Z]*\d{{0,4}}|\d{{1,4}}", w):   # JUN26, JUNE, 2026, 05
+            continue
+        kept.append(w)
+    return " ".join(kept)
+
+
 class LabelItem(BaseModel):
-    i: int
+    id: int
     label: str
-    lender: str | None
 
 
 class LabelReply(BaseModel):
@@ -111,11 +132,10 @@ LABEL_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "i": {"type": "integer"},
+                    "id": {"type": "integer"},
                     "label": {"type": "string", "enum": ["salary", "emi", "bounce"]},
-                    "lender": {"type": ["string", "null"]},
                 },
-                "required": ["i", "label", "lender"],
+                "required": ["id", "label"],
                 "additionalProperties": False,
             },
         }
@@ -125,32 +145,40 @@ LABEL_SCHEMA = {
 }
 
 LABEL_SYSTEM = (
-    "You label lines of an Indian bank statement for a credit officer. Each line is: "
-    "index | date | DR or CR | amount | narration.\n"
-    "Return ONLY the lines that are one of these (every other line is 'other' - do not list it):\n"
+    "You label bank statement narrations from India for a credit officer. Each line is: "
+    "id | DR (money out) or CR (money in) | narration (reference numbers and dates removed).\n"
+    "Return ONLY the ids that are one of these (everything else is 'other' - do not list it):\n"
     "- salary: the regular monthly salary CREDIT from the employer. A bonus, incentive, arrears, "
     "reimbursement or any one-off credit is NOT salary, even from the employer.\n"
     "- emi: a DEBIT that repays a loan (NACH/ACH/ECS/standing instruction to a bank, NBFC or fintech "
-    "lender). Give the lender name in 'lender'. Mutual fund SIPs, insurance premiums, rent, utility "
-    "bills and credit card bill payments are NOT emi.\n"
+    "lender). Mutual fund SIPs, insurance premiums, rent, utility bills and credit card bill payments "
+    "are NOT emi.\n"
     "- bounce: a returned or dishonoured payment (e.g. NACH/ACH return for insufficient funds), and "
-    "the return charges or bounce penalties that go with it.\n" + DATA_WARNING
+    "the return charges, GST on them or bounce penalties that go with it.\n" + DATA_WARNING
 )
 
-BATCH_SIZE = 200   # lines per AI request, to stay inside the free token limits
+BATCH_SIZE = 300   # narration groups per AI request
+
+
+def group_narrations(transactions: list[Transaction]) -> list[tuple[str, str, list[Transaction]]]:
+    """[(direction, cleaned narration, lines)], in order of first appearance."""
+    groups: dict[tuple[str, str], list[Transaction]] = {}
+    for t in transactions:
+        key = ("DR" if t.debit else "CR", clean_narration(t.narration))
+        groups.setdefault(key, []).append(t)
+    return [(direction, text, lines) for (direction, text), lines in groups.items()]
 
 
 def label_transactions(transactions: list[Transaction]) -> tuple[list[str], int]:
-    """Set .label and .lender on each transaction. Returns (warnings, tokens). Raises AIError."""
+    """Set .label (and .lender for EMIs) on each transaction. Returns (warnings, tokens). Raises AIError."""
     warnings, tokens = [], 0
-    by_index = {t.index: t for t in transactions}
     for t in transactions:
         t.label, t.lender = "other", None
+    groups = group_narrations(transactions)
 
-    for start in range(0, len(transactions), BATCH_SIZE):
-        batch = transactions[start:start + BATCH_SIZE]
-        lines = [f"{t.index} | {t.date:%d-%m-%Y} | {'DR' if t.debit else 'CR'} | {t.debit or t.credit} | {t.narration}"
-                 for t in batch]
+    for start in range(0, len(groups), BATCH_SIZE):
+        batch = dict(enumerate(groups[start:start + BATCH_SIZE], start=start + 1))   # id -> group
+        lines = [f"{gid} | {direction} | {text}" for gid, (direction, text, _) in batch.items()]
         data, used = chat_json(LABEL_SYSTEM, as_document("\n".join(lines)), LABEL_SCHEMA, "statement_labels")
         tokens += used
         try:
@@ -158,17 +186,17 @@ def label_transactions(transactions: list[Transaction]) -> tuple[list[str], int]
         except ValidationError as exc:
             raise AIError("The AI reply for the statement labels had the wrong shape.") from exc
 
-        batch_indexes = {t.index for t in batch}
         for item in reply.labels:
-            t = by_index.get(item.i)
-            if t is None or item.i not in batch_indexes:
-                warnings.append(f"The AI labelled line {item.i}, which does not exist; ignored.")
-            elif item.label == "salary" and not t.credit:
-                warnings.append(f"The AI called a debit salary (line {item.i}); ignored.")
-            elif item.label == "emi" and not t.debit:
-                warnings.append(f"The AI called a credit an EMI (line {item.i}); ignored.")
+            if item.id not in batch:
+                warnings.append(f"The AI used an id that was not sent ({item.id}); ignored.")
+                continue
+            direction, text, group_lines = batch[item.id]
+            if item.label == "salary" and direction != "CR":
+                warnings.append(f"The AI called a debit salary ('{text}'); ignored.")
+            elif item.label == "emi" and direction != "DR":
+                warnings.append(f"The AI called a credit an EMI ('{text}'); ignored.")
             else:
-                t.label = item.label
-                if item.label == "emi":
-                    t.lender = (item.lender or "").strip() or None
+                for t in group_lines:
+                    t.label = item.label
+                    t.lender = text if item.label == "emi" else None
     return warnings, tokens
