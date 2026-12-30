@@ -52,6 +52,7 @@ class Transaction(BaseModel):
 
 class Statement(BaseModel):
     account_number: Optional[str] = None
+    account_holder: Optional[str] = None
     period_start: Optional[date] = None
     period_end: Optional[date] = None
     opening_balance: Optional[Decimal] = None
@@ -66,6 +67,7 @@ class SlipFacts(BaseModel):
     pay_month: Optional[str] = None
     net_pay: Optional[Decimal] = None   # regular monthly net pay, no one-off items
     net_pay_source: Optional[Source] = None
+    account_last4: Optional[str] = None  # last 4 digits of the bank account printed on the slip
 
 
 # ---------- Results ----------

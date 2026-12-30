@@ -18,6 +18,7 @@ from decimal import Decimal
 from app import calculations as calc
 from app import config
 from app.ai_extractor import label_transactions, read_salary_slip
+from app.identity import check_identity
 from app.llm_client import AIError
 from app.models import AnalysisResult, Application, Fact, SlipFacts, Source, Statement
 from app.note_writer import write_note
@@ -92,6 +93,10 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
     elif statement:
         warnings.append("The opening balance was not found, so balances and the average cannot be checked.")
 
+    identity_problems = check_identity(
+        application.name, slip.employee_name, statement.account_holder if statement else None,
+        slip.account_last4, statement.account_number if statement else None)
+
     # 5. Rules and recommendation
     rules = check_rules(RuleInputs(
         income=income, foir=foir, bounce_count=len(bounces) if bounces is not None else None,
@@ -99,6 +104,7 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
         months_covered=months_covered, months_required=months_required,
         balance_break_count=len(breaks) if breaks is not None else None,
         undeclared_emis=[e["lender"] for e in undeclared] if undeclared is not None else None,
+        identity_problems=identity_problems,
     ))
     decision = decide(rules)
 
@@ -131,6 +137,14 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
              sources=[s for g in (bounces or []) for s in lines_of(g)]),
         Fact(name="Months covered", value=", ".join(months_covered) or None,
              status="ok" if months_covered else "missing"),
+        Fact(name="Identity check (form, slip, statement)",
+             value="Names and account digits match" if not identity_problems else "; ".join(identity_problems),
+             status="ok" if not identity_problems else "uncertain",
+             sources=[Source(document="application", line_text=f"Name: {application.name}")]
+             + ([Source(document="bank_statement", page=1, line_text=f"Account holder: {statement.account_holder}, "
+                        f"account {statement.account_number}")] if statement else [])
+             + ([Source(document="salary_slip", line_text=f"Employee: {slip.employee_name}, account ending "
+                        f"{slip.account_last4}")] if slip.employee_name or slip.account_last4 else [])),
         Fact(name="Running-balance breaks", value=str(len(breaks)) if breaks is not None else None,
              status="ok" if breaks is not None else "missing", sources=lines_of(breaks or [])),
     ]

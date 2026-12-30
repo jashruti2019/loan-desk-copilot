@@ -138,3 +138,11 @@ def test_unknown_period_refers():
 
 def test_unchecked_emis_refer():
     assert decide(check_rules(good(undeclared_emis=None))) == "REFER"
+
+
+# Identity (review fix 3)
+def test_identity_problem_makes_r5_unknown_with_reason_and_refers():
+    inputs = good(identity_problems=["The name on the salary slip (Rahul Verma) does not match the form (Meera Joshi)."])
+    r5 = next(r for r in check_rules(inputs) if r.rule_id == "R5")
+    assert r5.status == "UNKNOWN" and "Rahul Verma" in r5.detail
+    assert decide(check_rules(inputs)) == "REFER"

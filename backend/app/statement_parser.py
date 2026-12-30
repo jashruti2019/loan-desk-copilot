@@ -74,6 +74,15 @@ def find_account_number(lines: list[str]) -> str | None:
     return None
 
 
+def find_account_holder(lines: list[str]) -> str | None:
+    """The account holder's name from the header, e.g. 'Account Holder: MEERA JOSHI'."""
+    for line in lines:
+        m = re.search(r"(?i)(?:account holder|customer name|account name)\s*:?\s*([A-Za-z][A-Za-z .]*[A-Za-z])", line)
+        if m:
+            return m.group(1).strip()
+    return None
+
+
 def find_period(lines: list[str]) -> tuple[date | None, date | None]:
     """First line that mentions a period and holds two dates."""
     for line in lines:
@@ -187,6 +196,7 @@ def parse_statement(pages: list[Page]) -> Statement:
     start, end = find_period(first_page)
     return Statement(
         account_number=find_account_number(first_page),
+        account_holder=find_account_holder(first_page),
         period_start=start, period_end=end,
         opening_balance=opening["balance"] if opening else None,
         opening_source=Source(document="bank_statement", page=opening["page"], line_text=opening["text"]) if opening else None,

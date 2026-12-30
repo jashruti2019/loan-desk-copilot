@@ -23,6 +23,7 @@ class RuleInputs:
     months_required: list[str]
     balance_break_count: int | None          # None = could not check
     undeclared_emis: list[str] | None        # lender names; None = could not check
+    identity_problems: list[str] = field(default_factory=list)   # empty = documents belong together
     reasons_unknown: dict[str, str] = field(default_factory=dict)  # optional extra detail
 
 
@@ -71,7 +72,10 @@ def check_rules(f: RuleInputs) -> list[RuleResult]:
             f"Average daily balance {rs(f.average_balance)} {'>=' if ok else '<'} new EMI {rs(needed)}.")
 
     # R5 slip vs bank salary
-    if f.slip_net_pay is None or f.income is None:
+    if f.identity_problems:
+        add("R5", "Salary slip matches bank salary within 5%", "UNKNOWN", "REFER",
+            "Identity check: " + " ".join(f.identity_problems))
+    elif f.slip_net_pay is None or f.income is None:
         add("R5", "Salary slip matches bank salary within 5%", "UNKNOWN", "REFER",
             "Slip net pay or bank salary is missing, so they cannot be compared.")
     else:

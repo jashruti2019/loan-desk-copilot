@@ -25,7 +25,7 @@ def fake_chat(slip_net_pay: str):
     """Build a fake chat_json that answers each of the three prompts."""
     def chat(system, user, schema, schema_name, max_tokens=4000):
         if schema_name == "salary_slip":
-            return {"employee_name": "x", "employer": "x", "pay_month": "November 2026",
+            return {"employee_name": "Meera Joshi", "employer": "x", "pay_month": "November 2026",
                     "net_pay": slip_net_pay, "has_one_off_items": False}, 10
         if schema_name == "statement_labels":
             labels = []
@@ -84,3 +84,14 @@ def test_bad_statement_pdf_gives_clear_error_and_refer(with_fake_ai):
     result = analyse(application, slip, b"not a pdf")
     assert result.decision == "REFER"
     assert any("not a PDF" in w for w in result.warnings)
+
+
+def test_slip_of_a_different_person_gives_refer(with_fake_ai):
+    """Review fix 3: the slip and statement say Meera Joshi but the form says someone else."""
+    with_fake_ai()
+    application, slip, statement = load_d01()
+    application.name = "Rahul Verma"
+    result = analyse(application, slip, statement)
+    r5 = next(r for r in result.rules if r.rule_id == "R5")
+    assert r5.status == "UNKNOWN" and "Rahul Verma" in r5.detail
+    assert result.decision == "REFER"

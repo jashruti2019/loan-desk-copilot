@@ -68,7 +68,12 @@ def read_salary_slip(pages: list[Page]) -> tuple[SlipFacts, list[str], int]:
         raise AIError("The AI reply for the salary slip had the wrong shape.") from exc
 
     warnings = []
-    facts = SlipFacts(employee_name=reply.employee_name, employer=reply.employer, pay_month=reply.pay_month)
+    facts = SlipFacts(employer=reply.employer, pay_month=reply.pay_month, account_last4=find_account_last4(text))
+    # keep the AI's name only if it is really printed on the slip
+    if reply.employee_name and " ".join(reply.employee_name.split()).casefold() in " ".join(text.split()).casefold():
+        facts.employee_name = reply.employee_name
+    elif reply.employee_name:
+        warnings.append(f"The AI read the employee name as '{reply.employee_name}', but it is not printed on the slip.")
     amount = parse_amount(reply.net_pay)
     source = find_line_with_amount(pages, amount) if amount is not None else None
     if amount is None:
@@ -81,6 +86,12 @@ def read_salary_slip(pages: list[Page]) -> tuple[SlipFacts, list[str], int]:
     else:
         facts.net_pay, facts.net_pay_source = amount, source
     return facts, warnings, tokens
+
+
+def find_account_last4(text: str) -> str | None:
+    """Masked bank account on the slip, e.g. 'Bank A/c: XXXXXX3981' -> '3981' (code, not AI)."""
+    m = re.search(r"(?i)a/c(?:count)?(?:\s*no\.?)?\s*:?\s*[X*]+\s*(\d{4})\b", text)
+    return m.group(1) if m else None
 
 
 def find_line_with_amount(pages: list[Page], amount: Decimal) -> Source | None:
