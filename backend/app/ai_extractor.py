@@ -76,12 +76,12 @@ def read_salary_slip(pages: list[Page]) -> tuple[SlipFacts, list[str], int]:
     elif reply.employee_name:
         warnings.append(f"The AI read the employee name as '{reply.employee_name}', but it is not printed on the slip.")
     amount = parse_amount(reply.net_pay)
-    source = find_line_with_amount(pages, amount) if amount is not None else None
+    source = find_net_pay_line(pages, amount) if amount is not None else None
     if amount is None:
         warnings.append("Net pay was not found on the salary slip.")
     elif source is None:
-        warnings.append(f"The AI said net pay is {reply.net_pay}, but that amount is not printed on the slip, "
-                        "so it was not used.")
+        warnings.append(f"The AI said net pay is {reply.net_pay}, but that amount is not printed on a "
+                        "'net pay' or 'net salary' line of the slip, so it was not used.")
     elif reply.has_one_off_items:
         warnings.append("The salary slip includes one-off items (e.g. bonus), so regular net pay is uncertain.")
     else:
@@ -95,11 +95,17 @@ def find_account_last4(text: str) -> str | None:
     return m.group(1) if m else None
 
 
-def find_line_with_amount(pages: list[Page], amount: Decimal) -> Source | None:
-    """The slip line where this exact amount is printed (checks the AI did not invent it)."""
+NET_PAY_LINE = re.compile(r"(?i)\bnet\s*(pay|salary)")
+
+
+def find_net_pay_line(pages: list[Page], amount: Decimal) -> Source | None:
+    """The slip line that says 'net pay' or 'net salary' AND prints this exact amount.
+
+    This checks the AI did not invent the amount or take it from another line (e.g. gross).
+    """
     for page in pages:
         for line in page.lines:
-            if any(parse_amount(m) == amount for m in re.findall(AMOUNT, line)):
+            if NET_PAY_LINE.search(line) and any(parse_amount(m) == amount for m in re.findall(AMOUNT, line)):
                 return Source(document="salary_slip", page=page.number, line_text=line)
     return None
 

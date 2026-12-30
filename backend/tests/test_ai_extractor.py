@@ -46,3 +46,36 @@ def test_labels_apply_to_every_line_in_group_and_bad_labels_are_ignored(monkeypa
     assert [t.label for t in lines] == ["salary", "salary", "other", "emi"]
     assert lines[3].lender == "NACH DR PINNACLE AUTO UMRN"
     assert tokens == 7 and len(warnings) == 2
+
+
+# ---------- review fix 6: net pay must come from a 'net pay' / 'net salary' line ----------
+from app.ai_extractor import read_salary_slip
+from app.pdf_reader import Page
+
+SLIP = Page(number=1, lines=["Employee Name Meera Joshi", "Basic Salary 29,200.00", "Gross Earnings 60,400.00",
+                             "Bank A/c XXXXXX3981", "Net Pay: Rs 58,400.00"])
+
+
+def slip_reply(net_pay):
+    return {"employee_name": "Meera Joshi", "employer": "x", "pay_month": "Nov 2026",
+            "net_pay": net_pay, "has_one_off_items": False}
+
+
+def test_net_pay_taken_from_the_net_pay_line(monkeypatch):
+    monkeypatch.setattr(ai_extractor, "chat_json", lambda *a, **k: (slip_reply("58,400.00"), 5))
+    facts, warnings, _ = read_salary_slip([SLIP])
+    assert facts.net_pay == D("58400.00") and facts.net_pay_source.line_text == "Net Pay: Rs 58,400.00"
+
+
+def test_amount_printed_only_on_another_line_is_refused(monkeypatch):
+    monkeypatch.setattr(ai_extractor, "chat_json", lambda *a, **k: (slip_reply("60,400.00"), 5))  # gross, not net
+    facts, warnings, _ = read_salary_slip([SLIP])
+    assert facts.net_pay is None
+    assert any("net pay" in w.lower() for w in warnings)
+
+
+def test_net_salary_payable_wording_is_accepted(monkeypatch):
+    page = Page(number=1, lines=["NET SALARY PAYABLE (A - B): INR 23,800.00"])
+    monkeypatch.setattr(ai_extractor, "chat_json", lambda *a, **k: (slip_reply("23,800.00"), 5))
+    facts, _, _ = read_salary_slip([page])
+    assert facts.net_pay == D("23800.00")
