@@ -44,12 +44,19 @@ NOTE_SCHEMA = {
 }
 
 NOTE_SYSTEM = (
-    "You write a short credit decision note (80-160 words, plain text, no markdown) for a credit "
-    "officer at an Indian NBFC. Use ONLY the verified facts given. Do not add, round or calculate "
-    "any number; copy numbers exactly as written. Start with 'Recommendation: <DECISION>.' using the "
-    "decision given, then give the reasons, naming the rule ID (R1-R8) behind each finding. Mention "
-    "every rule that FAILED or is UNKNOWN. Do not write the words APPROVE, REJECT or REFER in capitals "
-    "except the given decision. End by saying the officer makes the final decision."
+    "You draft a short decision note, the way an experienced credit officer at an Indian NBFC writes "
+    "one in a loan file: 3 to 5 plain sentences, about 60-110 words, no lists, no markdown.\n"
+    "1. Start with 'Recommendation: <DECISION>.' using the decision given.\n"
+    "2. Explain the deciding reasons: every rule that FAILED or is UNKNOWN, with its rule ID in "
+    "brackets, e.g. '(R7)', and the key numbers behind it.\n"
+    "3. In one sentence, summarise the other key numbers (income, FOIR, average balance, bounces). "
+    "Cite rule IDs ONLY for rules that failed or are unknown; never go through R1 to R8. If everything "
+    "passed, simply say all policy checks passed. If R5, R6 or R7 failed or is unknown, say the "
+    "figures cannot be relied on until verified, and do not call anything healthy.\n"
+    "4. End with: 'Final decision rests with the credit officer.'\n"
+    "Rules: use ONLY the verified facts given; copy numbers exactly as written (do not round, convert "
+    "or calculate). Put only one rule status in a sentence. Use the words approve/reject/refer (in any "
+    "form) only for the given decision."
 )
 
 

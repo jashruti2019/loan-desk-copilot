@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 
 from app import config
+from app.formatting import inr
 from app.models import RuleResult
 
 
@@ -28,8 +29,8 @@ class RuleInputs:
 
 
 def rs(x: Decimal) -> str:
-    """Money in sentences, e.g. Rs 58,400.00."""
-    return f"Rs {x:,.2f}"
+    """Money in sentences, Indian format, e.g. Rs 1,33,097.51."""
+    return inr(x)
 
 
 def check_rules(f: RuleInputs) -> list[RuleResult]:

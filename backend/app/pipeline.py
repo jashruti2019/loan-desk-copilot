@@ -18,6 +18,7 @@ from decimal import Decimal
 from app import calculations as calc
 from app import config
 from app.ai_extractor import label_transactions, read_salary_slip
+from app.formatting import indian_digits, inr
 from app.identity import check_identity
 from app.llm_client import AIError
 from app.models import AnalysisResult, Application, Fact, SlipFacts, Source, Statement
@@ -30,7 +31,7 @@ log = logging.getLogger("loan_desk.usage")
 
 
 def money(x: Decimal | None) -> str | None:
-    return None if x is None else f"Rs {x:,.2f}"
+    return inr(x)   # Indian format, e.g. Rs 1,33,097.51
 
 
 def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> AnalysisResult:
@@ -84,7 +85,7 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
         bounces = calc.group_bounces(txns)
     foir = calc.calculate_foir(existing_total, new_emi, income) if existing_total is not None else None
     checks = [f"Recurring debit not counted as an EMI, please check: {r['narration']} "
-              f"(Rs {r['amount']:,.2f} in {r['months']} months)"
+              f"({inr(r['amount'])} in {r['months']} months)"
               for r in (calc.recurring_debits_not_emi(txns) if labelled else [])]
 
     average = breaks = None
@@ -119,18 +120,18 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
         Fact(name="Net monthly income (median salary credit)", value=money(income),
              status="ok" if income is not None else "missing",
              sources=lines_of(t for t in txns if t.label == "salary"),
-             note="Salary by month: " + ", ".join(f"{m}: {v:,.2f}" for m, v in salary_by_month.items())),
+             note="Salary by month: " + ", ".join(f"{m}: {indian_digits(v)}" for m, v in salary_by_month.items())),
         Fact(name="Salary slip net pay", value=money(slip.net_pay),
              status="ok" if slip.net_pay is not None else "missing",
              sources=[slip.net_pay_source] if slip.net_pay_source else []),
         Fact(name="Existing EMIs (statement + declared elsewhere)", value=money(existing_total),
              status="ok" if existing_total is not None else "missing",
              sources=[s for e in found_emis for s in lines_of(e["lines"])],
-             note="; ".join([f"{e['lender']}: {e['monthly_amount']:,.2f}" for e in found_emis] +
-                            [f"{d.lender} (declared, not in statement): {d.monthly_amount:,.2f}" for d in declared_missing])),
+             note="; ".join([f"{e['lender']}: {indian_digits(e['monthly_amount'])}" for e in found_emis] +
+                            [f"{d.lender} (declared, not in statement): {indian_digits(d.monthly_amount)}" for d in declared_missing])),
         Fact(name="New EMI (16% a year)", value=money(new_emi),
              sources=[Source(document="application", line_text=
-                             f"Loan {application.loan_amount:,.2f} over {application.tenure_months} months")]),
+                             f"Loan {inr(application.loan_amount)} over {application.tenure_months} months")]),
         Fact(name="FOIR", value=f"{foir * 100:.2f}%" if foir is not None else None,
              status="ok" if foir is not None else "missing"),
         Fact(name="Average daily balance", value=money(average), status="ok" if average is not None else "missing",
