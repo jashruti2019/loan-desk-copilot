@@ -1,0 +1,78 @@
+{
+  "applicant_id": "D07",
+  "set": "dev",
+  "synthetic": true,
+  "tricky_part": "Every closing balance in September was edited up by Rs 35,000. The running balance breaks at the first September line and the first October line (R7, possible tampering).",
+  "facts": {
+    "monthly_income": "67000.00",
+    "salary_credits_by_month": {
+      "2026-06": "67000.00",
+      "2026-07": "67000.00",
+      "2026-08": "67000.00",
+      "2026-09": "67000.00",
+      "2026-10": "67000.00",
+      "2026-11": "67000.00"
+    },
+    "slip_net_pay": "67000.00",
+    "existing_emis": [],
+    "existing_emis_total": "0.00",
+    "undeclared_emis": [],
+    "average_balance": "127108.84",
+    "bounce_count": 0,
+    "months_covered": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "balance_breaks": [
+      {
+        "line_index": 73,
+        "date": "2026-09-01",
+        "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-862851485594",
+        "expected_balance": "95685.22",
+        "shown_balance": "130685.22"
+      },
+      {
+        "line_index": 98,
+        "date": "2026-10-01",
+        "narration": "POS 476064XXXXXX4746 STYLEHUB FASHION",
+        "expected_balance": "148474.35",
+        "shown_balance": "113474.35"
+      }
+    ]
+  },
+  "calculations": {
+    "new_emi": "11336.00",
+    "foir": "0.169194",
+    "foir_percent": "16.92"
+  },
+  "rules": {
+    "R1": "PASS",
+    "R2": "PASS",
+    "R3": "PASS",
+    "R4": "PASS",
+    "R5": "PASS",
+    "R6": "PASS",
+    "R7": "FAIL",
+    "R8": "PASS"
+  },
+  "failed_rules": [
+    "R7"
+  ],
+  "decision": "REFER",
+  "working": [
+    "Income = median of monthly salary credits ['67000'] = Rs 67,000.00.",
+    "New EMI = Rs 4,00,000.00 over 48 months at 16% = Rs 11,336.00.",
+    "Existing EMIs in statement = 0 = Rs 0.00.",
+    "FOIR = (0.00 + 11,336.00) / 67,000.00 = 16.9194% -> R2 PASS.",
+    "Average daily balance 2026-06-01 to 2026-11-30 = Rs 1,27,108.84 vs new EMI 11,336.00 -> R4 PASS.",
+    "Bounces = 0 -> R3 PASS.",
+    "Slip net Rs 67,000.00 vs bank Rs 67,000.00: gap 0.00% -> R5 PASS.",
+    "Months covered 2026-06 to 2026-11 (6) -> R6 PASS.",
+    "Running-balance breaks: 2 -> R7 FAIL.",
+    "Decision by priority: REFER."
+  ]
+}

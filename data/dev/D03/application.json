@@ -1,0 +1,20 @@
+{
+  "applicant_id": "D03",
+  "synthetic": true,
+  "name": "Kavya Nair",
+  "employer": "Orbitron Engineering Ltd",
+  "application_date": "2026-12-03",
+  "loan_amount": "200000.00",
+  "tenure_months": 36,
+  "purpose": "Personal use",
+  "declared_emis": [
+    {
+      "lender": "PINNACLE AUTO FINANCE",
+      "monthly_amount": "12800.00"
+    },
+    {
+      "lender": "SWIFTCASH CONSUMER FIN",
+      "monthly_amount": "6500.00"
+    }
+  ]
+}

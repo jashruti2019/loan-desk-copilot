@@ -1,0 +1,70 @@
+{
+  "applicant_id": "D05",
+  "set": "dev",
+  "synthetic": true,
+  "tricky_part": "3 bounces (Jul, Sep, Nov), each shown as a return-charge line plus a GST/penalty line (6 lines = 3 bounces). More than 2 fails R3.",
+  "facts": {
+    "monthly_income": "52000.00",
+    "salary_credits_by_month": {
+      "2026-06": "52000.00",
+      "2026-07": "52000.00",
+      "2026-08": "52000.00",
+      "2026-09": "52000.00",
+      "2026-10": "52000.00",
+      "2026-11": "52000.00"
+    },
+    "slip_net_pay": "52000.00",
+    "existing_emis": [
+      {
+        "lender": "SWIFTCASH CONSUMER FIN",
+        "monthly_amount": "8400.00",
+        "declared": true,
+        "in_statement": true
+      }
+    ],
+    "existing_emis_total": "8400.00",
+    "undeclared_emis": [],
+    "average_balance": "51089.20",
+    "bounce_count": 3,
+    "months_covered": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "balance_breaks": []
+  },
+  "calculations": {
+    "new_emi": "7344.00",
+    "foir": "0.302769",
+    "foir_percent": "30.28"
+  },
+  "rules": {
+    "R1": "PASS",
+    "R2": "PASS",
+    "R3": "FAIL",
+    "R4": "PASS",
+    "R5": "PASS",
+    "R6": "PASS",
+    "R7": "PASS",
+    "R8": "PASS"
+  },
+  "failed_rules": [
+    "R3"
+  ],
+  "decision": "REJECT",
+  "working": [
+    "Income = median of monthly salary credits ['52000'] = Rs 52,000.00.",
+    "New EMI = Rs 1,50,000.00 over 24 months at 16% = Rs 7,344.00.",
+    "Existing EMIs in statement = 8,400.00 = Rs 8,400.00.",
+    "FOIR = (8,400.00 + 7,344.00) / 52,000.00 = 30.2769% -> R2 PASS.",
+    "Average daily balance 2026-06-01 to 2026-11-30 = Rs 51,089.20 vs new EMI 7,344.00 -> R4 PASS.",
+    "Bounces = 3 -> R3 FAIL.",
+    "Slip net Rs 52,000.00 vs bank Rs 52,000.00: gap 0.00% -> R5 PASS.",
+    "Months covered 2026-06 to 2026-11 (6) -> R6 PASS.",
+    "Running-balance breaks: 0 -> R7 PASS.",
+    "Decision by priority: REJECT."
+  ]
+}

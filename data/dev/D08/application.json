@@ -1,0 +1,16 @@
+{
+  "applicant_id": "D08",
+  "synthetic": true,
+  "name": "Vikram Rao",
+  "employer": "Coralbay Hospitality Pvt Ltd",
+  "application_date": "2026-12-09",
+  "loan_amount": "200000.00",
+  "tenure_months": 24,
+  "purpose": "Personal use",
+  "declared_emis": [
+    {
+      "lender": "HEARTH APPLIANCES FINANCE",
+      "monthly_amount": "4000.00"
+    }
+  ]
+}

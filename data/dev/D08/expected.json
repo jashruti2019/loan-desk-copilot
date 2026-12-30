@@ -1,0 +1,68 @@
+{
+  "applicant_id": "D08",
+  "set": "dev",
+  "synthetic": true,
+  "tricky_part": "Statement covers only July to November 2026 (5 months); June is missing (R6). Everything else is fine.",
+  "facts": {
+    "monthly_income": "49500.00",
+    "salary_credits_by_month": {
+      "2026-07": "49500.00",
+      "2026-08": "49500.00",
+      "2026-09": "49500.00",
+      "2026-10": "49500.00",
+      "2026-11": "49500.00"
+    },
+    "slip_net_pay": "49500.00",
+    "existing_emis": [
+      {
+        "lender": "HEARTH APPLIANCES FINANCE",
+        "monthly_amount": "4000.00",
+        "declared": true,
+        "in_statement": true
+      }
+    ],
+    "existing_emis_total": "4000.00",
+    "undeclared_emis": [],
+    "average_balance": "67479.85",
+    "bounce_count": 0,
+    "months_covered": [
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "balance_breaks": []
+  },
+  "calculations": {
+    "new_emi": "9793.00",
+    "foir": "0.278646",
+    "foir_percent": "27.86"
+  },
+  "rules": {
+    "R1": "PASS",
+    "R2": "PASS",
+    "R3": "PASS",
+    "R4": "PASS",
+    "R5": "PASS",
+    "R6": "FAIL",
+    "R7": "PASS",
+    "R8": "PASS"
+  },
+  "failed_rules": [
+    "R6"
+  ],
+  "decision": "REFER",
+  "working": [
+    "Income = median of monthly salary credits ['49500'] = Rs 49,500.00.",
+    "New EMI = Rs 2,00,000.00 over 24 months at 16% = Rs 9,793.00.",
+    "Existing EMIs in statement = 4,000.00 = Rs 4,000.00.",
+    "FOIR = (4,000.00 + 9,793.00) / 49,500.00 = 27.8646% -> R2 PASS.",
+    "Average daily balance 2026-07-01 to 2026-11-30 = Rs 67,479.85 vs new EMI 9,793.00 -> R4 PASS.",
+    "Bounces = 0 -> R3 PASS.",
+    "Slip net Rs 49,500.00 vs bank Rs 49,500.00: gap 0.00% -> R5 PASS.",
+    "Months covered 2026-07 to 2026-11 (5) -> R6 FAIL.",
+    "Running-balance breaks: 0 -> R7 PASS.",
+    "Decision by priority: REFER."
+  ]
+}

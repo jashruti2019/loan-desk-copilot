@@ -1,0 +1,16 @@
+{
+  "applicant_id": "D05",
+  "synthetic": true,
+  "name": "Sneha Patil",
+  "employer": "Deccan Retail Ventures Pvt Ltd",
+  "application_date": "2026-12-07",
+  "loan_amount": "150000.00",
+  "tenure_months": 24,
+  "purpose": "Personal use",
+  "declared_emis": [
+    {
+      "lender": "SWIFTCASH CONSUMER FIN",
+      "monthly_amount": "8400.00"
+    }
+  ]
+}

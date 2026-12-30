@@ -1,0 +1,1522 @@
+[
+  {
+    "line_index": 0,
+    "date": "2026-06-02",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY JUN26",
+    "debit": "0.00",
+    "credit": "58400.00",
+    "balance": "99650.60",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 1,
+    "date": "2026-06-03",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-970044521458",
+    "debit": "473.00",
+    "credit": "0.00",
+    "balance": "99177.60",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 2,
+    "date": "2026-06-05",
+    "narration": "NACH DR-PINNACLE AUTO FINANCE-UMRN ZZPI7000012345",
+    "debit": "3200.00",
+    "credit": "0.00",
+    "balance": "95977.60",
+    "label": "emi",
+    "note": "PINNACLE AUTO FINANCE"
+  },
+  {
+    "line_index": 3,
+    "date": "2026-06-05",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-814660325134",
+    "debit": "14000.00",
+    "credit": "0.00",
+    "balance": "81977.60",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 4,
+    "date": "2026-06-06",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-731711757119",
+    "debit": "949.00",
+    "credit": "0.00",
+    "balance": "81028.60",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 5,
+    "date": "2026-06-10",
+    "narration": "NACH DR-ASHOKA MUTUAL FUND SIP-UMRN ZZAS7000022344",
+    "debit": "2500.00",
+    "credit": "0.00",
+    "balance": "78528.60",
+    "label": "other",
+    "note": "sip - not an EMI"
+  },
+  {
+    "line_index": 6,
+    "date": "2026-06-10",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-900339133901",
+    "debit": "742.00",
+    "credit": "0.00",
+    "balance": "77786.60",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 7,
+    "date": "2026-06-11",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-640879277026",
+    "debit": "712.00",
+    "credit": "0.00",
+    "balance": "77074.60",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 8,
+    "date": "2026-06-12",
+    "narration": "BBPS-STATE POWER DISCOM-CA981836553",
+    "debit": "798.00",
+    "credit": "0.00",
+    "balance": "76276.60",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 9,
+    "date": "2026-06-12",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-972945345143",
+    "debit": "699.00",
+    "credit": "0.00",
+    "balance": "75577.60",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 10,
+    "date": "2026-06-12",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-737788361803",
+    "debit": "415.00",
+    "credit": "0.00",
+    "balance": "75162.60",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 11,
+    "date": "2026-06-12",
+    "narration": "POS 415347XXXXXX9088 STYLEHUB FASHION",
+    "debit": "1640.17",
+    "credit": "0.00",
+    "balance": "73522.43",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 12,
+    "date": "2026-06-13",
+    "narration": "ATW-487641XXXXXX6685-ZZ ATM A12",
+    "debit": "2000.00",
+    "credit": "0.00",
+    "balance": "71522.43",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 13,
+    "date": "2026-06-14",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-838571248116",
+    "debit": "360.00",
+    "credit": "0.00",
+    "balance": "71162.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 14,
+    "date": "2026-06-15",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-602182356871",
+    "debit": "367.00",
+    "credit": "0.00",
+    "balance": "70795.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 15,
+    "date": "2026-06-15",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-229163414222",
+    "debit": "710.00",
+    "credit": "0.00",
+    "balance": "70085.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 16,
+    "date": "2026-06-17",
+    "narration": "UPI-FRIEND SPLIT REPAY-friend@zzupi-242968431513",
+    "debit": "0.00",
+    "credit": "1929.00",
+    "balance": "72014.43",
+    "label": "other",
+    "note": "money from a friend"
+  },
+  {
+    "line_index": 17,
+    "date": "2026-06-17",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-929637194964",
+    "debit": "369.00",
+    "credit": "0.00",
+    "balance": "71645.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 18,
+    "date": "2026-06-18",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-741520749048",
+    "debit": "299.00",
+    "credit": "0.00",
+    "balance": "71346.43",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 19,
+    "date": "2026-06-18",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-166848452803",
+    "debit": "602.00",
+    "credit": "0.00",
+    "balance": "70744.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 20,
+    "date": "2026-06-18",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-446935555864",
+    "debit": "689.00",
+    "credit": "0.00",
+    "balance": "70055.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 21,
+    "date": "2026-06-19",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-204678650371",
+    "debit": "384.00",
+    "credit": "0.00",
+    "balance": "69671.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 22,
+    "date": "2026-06-20",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-849456393508",
+    "debit": "486.00",
+    "credit": "0.00",
+    "balance": "69185.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 23,
+    "date": "2026-06-22",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-736097780706",
+    "debit": "469.00",
+    "credit": "0.00",
+    "balance": "68716.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 24,
+    "date": "2026-06-22",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-887201343663",
+    "debit": "695.00",
+    "credit": "0.00",
+    "balance": "68021.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 25,
+    "date": "2026-06-23",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-903419457547",
+    "debit": "683.00",
+    "credit": "0.00",
+    "balance": "67338.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 26,
+    "date": "2026-06-23",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-734139589761",
+    "debit": "702.00",
+    "credit": "0.00",
+    "balance": "66636.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 27,
+    "date": "2026-06-26",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-620850423169",
+    "debit": "603.00",
+    "credit": "0.00",
+    "balance": "66033.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 28,
+    "date": "2026-06-29",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-861670025794",
+    "debit": "693.00",
+    "credit": "0.00",
+    "balance": "65340.43",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 29,
+    "date": "2026-06-30",
+    "narration": "SB INTEREST CREDIT",
+    "debit": "0.00",
+    "credit": "149.47",
+    "balance": "65489.90",
+    "label": "other",
+    "note": "savings interest"
+  },
+  {
+    "line_index": 30,
+    "date": "2026-07-02",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY JUL26",
+    "debit": "0.00",
+    "credit": "58400.00",
+    "balance": "123889.90",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 31,
+    "date": "2026-07-03",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-277986137137",
+    "debit": "430.00",
+    "credit": "0.00",
+    "balance": "123459.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 32,
+    "date": "2026-07-04",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-158414678793",
+    "debit": "765.00",
+    "credit": "0.00",
+    "balance": "122694.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 33,
+    "date": "2026-07-04",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-265643074326",
+    "debit": "338.00",
+    "credit": "0.00",
+    "balance": "122356.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 34,
+    "date": "2026-07-05",
+    "narration": "NACH DR-PINNACLE AUTO FINANCE-UMRN ZZPI7000012345",
+    "debit": "3200.00",
+    "credit": "0.00",
+    "balance": "119156.90",
+    "label": "emi",
+    "note": "PINNACLE AUTO FINANCE"
+  },
+  {
+    "line_index": 35,
+    "date": "2026-07-05",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-540015909378",
+    "debit": "14000.00",
+    "credit": "0.00",
+    "balance": "105156.90",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 36,
+    "date": "2026-07-05",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-476881979733",
+    "debit": "540.00",
+    "credit": "0.00",
+    "balance": "104616.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 37,
+    "date": "2026-07-10",
+    "narration": "NACH DR-ASHOKA MUTUAL FUND SIP-UMRN ZZAS7000022344",
+    "debit": "2500.00",
+    "credit": "0.00",
+    "balance": "102116.90",
+    "label": "other",
+    "note": "sip - not an EMI"
+  },
+  {
+    "line_index": 38,
+    "date": "2026-07-12",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-699964271845",
+    "debit": "957.00",
+    "credit": "0.00",
+    "balance": "101159.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 39,
+    "date": "2026-07-13",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-628725665836",
+    "debit": "482.00",
+    "credit": "0.00",
+    "balance": "100677.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 40,
+    "date": "2026-07-13",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-377602675335",
+    "debit": "516.00",
+    "credit": "0.00",
+    "balance": "100161.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 41,
+    "date": "2026-07-14",
+    "narration": "BBPS-STATE POWER DISCOM-CA247023327",
+    "debit": "1825.00",
+    "credit": "0.00",
+    "balance": "98336.90",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 42,
+    "date": "2026-07-16",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-615300826019",
+    "debit": "683.00",
+    "credit": "0.00",
+    "balance": "97653.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 43,
+    "date": "2026-07-16",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-191533708734",
+    "debit": "732.00",
+    "credit": "0.00",
+    "balance": "96921.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 44,
+    "date": "2026-07-17",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-683909483789",
+    "debit": "897.00",
+    "credit": "0.00",
+    "balance": "96024.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 45,
+    "date": "2026-07-18",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-503507662405",
+    "debit": "878.00",
+    "credit": "0.00",
+    "balance": "95146.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 46,
+    "date": "2026-07-20",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-775203015452",
+    "debit": "450.00",
+    "credit": "0.00",
+    "balance": "94696.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 47,
+    "date": "2026-07-21",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-874289922637",
+    "debit": "799.00",
+    "credit": "0.00",
+    "balance": "93897.90",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 48,
+    "date": "2026-07-21",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-958439320372",
+    "debit": "781.00",
+    "credit": "0.00",
+    "balance": "93116.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 49,
+    "date": "2026-07-21",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-306425782568",
+    "debit": "385.00",
+    "credit": "0.00",
+    "balance": "92731.90",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 50,
+    "date": "2026-07-23",
+    "narration": "POS 467947XXXXXX7008 STYLEHUB FASHION",
+    "debit": "1650.84",
+    "credit": "0.00",
+    "balance": "91081.06",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 51,
+    "date": "2026-07-24",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-279066020342",
+    "debit": "413.00",
+    "credit": "0.00",
+    "balance": "90668.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 52,
+    "date": "2026-07-27",
+    "narration": "UPI-FRIEND SPLIT REPAY-friend@zzupi-685072439847",
+    "debit": "0.00",
+    "credit": "2359.00",
+    "balance": "93027.06",
+    "label": "other",
+    "note": "money from a friend"
+  },
+  {
+    "line_index": 53,
+    "date": "2026-07-30",
+    "narration": "ATW-403544XXXXXX9652-ZZ ATM A48",
+    "debit": "2000.00",
+    "credit": "0.00",
+    "balance": "91027.06",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 54,
+    "date": "2026-07-31",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-535476951459",
+    "debit": "581.00",
+    "credit": "0.00",
+    "balance": "90446.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 55,
+    "date": "2026-07-31",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-502018727951",
+    "debit": "426.00",
+    "credit": "0.00",
+    "balance": "90020.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 56,
+    "date": "2026-08-02",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY AUG26",
+    "debit": "0.00",
+    "credit": "58400.00",
+    "balance": "148420.06",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 57,
+    "date": "2026-08-03",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-529109225353",
+    "debit": "354.00",
+    "credit": "0.00",
+    "balance": "148066.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 58,
+    "date": "2026-08-05",
+    "narration": "NACH DR-PINNACLE AUTO FINANCE-UMRN ZZPI7000012345",
+    "debit": "3200.00",
+    "credit": "0.00",
+    "balance": "144866.06",
+    "label": "emi",
+    "note": "PINNACLE AUTO FINANCE"
+  },
+  {
+    "line_index": 59,
+    "date": "2026-08-05",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-991692025426",
+    "debit": "14000.00",
+    "credit": "0.00",
+    "balance": "130866.06",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 60,
+    "date": "2026-08-05",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-756384864470",
+    "debit": "999.00",
+    "credit": "0.00",
+    "balance": "129867.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 61,
+    "date": "2026-08-06",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-263327078665",
+    "debit": "636.00",
+    "credit": "0.00",
+    "balance": "129231.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 62,
+    "date": "2026-08-07",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-629158754323",
+    "debit": "683.00",
+    "credit": "0.00",
+    "balance": "128548.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 63,
+    "date": "2026-08-10",
+    "narration": "NACH DR-ASHOKA MUTUAL FUND SIP-UMRN ZZAS7000022344",
+    "debit": "2500.00",
+    "credit": "0.00",
+    "balance": "126048.06",
+    "label": "other",
+    "note": "sip - not an EMI"
+  },
+  {
+    "line_index": 64,
+    "date": "2026-08-10",
+    "narration": "POS 476865XXXXXX6341 STYLEHUB FASHION",
+    "debit": "1678.50",
+    "credit": "0.00",
+    "balance": "124369.56",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 65,
+    "date": "2026-08-16",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-807809080281",
+    "debit": "355.00",
+    "credit": "0.00",
+    "balance": "124014.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 66,
+    "date": "2026-08-16",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-701965060207",
+    "debit": "976.00",
+    "credit": "0.00",
+    "balance": "123038.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 67,
+    "date": "2026-08-18",
+    "narration": "BBPS-STATE POWER DISCOM-CA309536449",
+    "debit": "2314.00",
+    "credit": "0.00",
+    "balance": "120724.56",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 68,
+    "date": "2026-08-18",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-112976799922",
+    "debit": "580.00",
+    "credit": "0.00",
+    "balance": "120144.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 69,
+    "date": "2026-08-19",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-983646026087",
+    "debit": "599.00",
+    "credit": "0.00",
+    "balance": "119545.56",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 70,
+    "date": "2026-08-19",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-820723438068",
+    "debit": "964.00",
+    "credit": "0.00",
+    "balance": "118581.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 71,
+    "date": "2026-08-20",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-103609643115",
+    "debit": "574.00",
+    "credit": "0.00",
+    "balance": "118007.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 72,
+    "date": "2026-08-24",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-274911678402",
+    "debit": "978.00",
+    "credit": "0.00",
+    "balance": "117029.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 73,
+    "date": "2026-08-26",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-577508114815",
+    "debit": "523.00",
+    "credit": "0.00",
+    "balance": "116506.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 74,
+    "date": "2026-08-26",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-980840883459",
+    "debit": "510.00",
+    "credit": "0.00",
+    "balance": "115996.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 75,
+    "date": "2026-08-26",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-922600401913",
+    "debit": "484.00",
+    "credit": "0.00",
+    "balance": "115512.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 76,
+    "date": "2026-08-27",
+    "narration": "ATW-427661XXXXXX1458-ZZ ATM A42",
+    "debit": "2000.00",
+    "credit": "0.00",
+    "balance": "113512.56",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 77,
+    "date": "2026-08-30",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-314197504889",
+    "debit": "488.00",
+    "credit": "0.00",
+    "balance": "113024.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 78,
+    "date": "2026-08-31",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-540075923567",
+    "debit": "800.00",
+    "credit": "0.00",
+    "balance": "112224.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 79,
+    "date": "2026-09-01",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY SEP26",
+    "debit": "0.00",
+    "credit": "58400.00",
+    "balance": "170624.56",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 80,
+    "date": "2026-09-01",
+    "narration": "ATW-450376XXXXXX6431-ZZ ATM A76",
+    "debit": "1500.00",
+    "credit": "0.00",
+    "balance": "169124.56",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 81,
+    "date": "2026-09-03",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-469450866005",
+    "debit": "313.00",
+    "credit": "0.00",
+    "balance": "168811.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 82,
+    "date": "2026-09-04",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-606366782970",
+    "debit": "14000.00",
+    "credit": "0.00",
+    "balance": "154811.56",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 83,
+    "date": "2026-09-05",
+    "narration": "NACH DR-PINNACLE AUTO FINANCE-UMRN ZZPI7000012345",
+    "debit": "3200.00",
+    "credit": "0.00",
+    "balance": "151611.56",
+    "label": "emi",
+    "note": "PINNACLE AUTO FINANCE"
+  },
+  {
+    "line_index": 84,
+    "date": "2026-09-05",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-530019091920",
+    "debit": "370.00",
+    "credit": "0.00",
+    "balance": "151241.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 85,
+    "date": "2026-09-07",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-660288558851",
+    "debit": "736.00",
+    "credit": "0.00",
+    "balance": "150505.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 86,
+    "date": "2026-09-08",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-332242285293",
+    "debit": "358.00",
+    "credit": "0.00",
+    "balance": "150147.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 87,
+    "date": "2026-09-08",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-278186428250",
+    "debit": "736.00",
+    "credit": "0.00",
+    "balance": "149411.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 88,
+    "date": "2026-09-10",
+    "narration": "NACH DR-ASHOKA MUTUAL FUND SIP-UMRN ZZAS7000022344",
+    "debit": "2500.00",
+    "credit": "0.00",
+    "balance": "146911.56",
+    "label": "other",
+    "note": "sip - not an EMI"
+  },
+  {
+    "line_index": 89,
+    "date": "2026-09-14",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-471101537127",
+    "debit": "321.00",
+    "credit": "0.00",
+    "balance": "146590.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 90,
+    "date": "2026-09-14",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-449423999861",
+    "debit": "398.00",
+    "credit": "0.00",
+    "balance": "146192.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 91,
+    "date": "2026-09-15",
+    "narration": "UPI-FRIEND SPLIT REPAY-friend@zzupi-144117562460",
+    "debit": "0.00",
+    "credit": "1407.00",
+    "balance": "147599.56",
+    "label": "other",
+    "note": "money from a friend"
+  },
+  {
+    "line_index": 92,
+    "date": "2026-09-15",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-933343337922",
+    "debit": "376.00",
+    "credit": "0.00",
+    "balance": "147223.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 93,
+    "date": "2026-09-15",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-834750990725",
+    "debit": "645.00",
+    "credit": "0.00",
+    "balance": "146578.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 94,
+    "date": "2026-09-16",
+    "narration": "BBPS-STATE POWER DISCOM-CA975150085",
+    "debit": "2056.00",
+    "credit": "0.00",
+    "balance": "144522.56",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 95,
+    "date": "2026-09-17",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-718143651333",
+    "debit": "736.00",
+    "credit": "0.00",
+    "balance": "143786.56",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 96,
+    "date": "2026-09-17",
+    "narration": "POS 414791XXXXXX4744 STYLEHUB FASHION",
+    "debit": "1441.95",
+    "credit": "0.00",
+    "balance": "142344.61",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 97,
+    "date": "2026-09-18",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-865567852254",
+    "debit": "639.00",
+    "credit": "0.00",
+    "balance": "141705.61",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 98,
+    "date": "2026-09-18",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-874985866401",
+    "debit": "345.00",
+    "credit": "0.00",
+    "balance": "141360.61",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 99,
+    "date": "2026-09-19",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-653527520076",
+    "debit": "599.00",
+    "credit": "0.00",
+    "balance": "140761.61",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 100,
+    "date": "2026-09-20",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-665244057280",
+    "debit": "791.00",
+    "credit": "0.00",
+    "balance": "139970.61",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 101,
+    "date": "2026-09-21",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-375491997060",
+    "debit": "594.00",
+    "credit": "0.00",
+    "balance": "139376.61",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 102,
+    "date": "2026-09-22",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-236510965742",
+    "debit": "324.00",
+    "credit": "0.00",
+    "balance": "139052.61",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 103,
+    "date": "2026-09-22",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-873787604720",
+    "debit": "797.00",
+    "credit": "0.00",
+    "balance": "138255.61",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 104,
+    "date": "2026-09-29",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-458386022922",
+    "debit": "583.00",
+    "credit": "0.00",
+    "balance": "137672.61",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 105,
+    "date": "2026-09-29",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-593234043345",
+    "debit": "375.00",
+    "credit": "0.00",
+    "balance": "137297.61",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 106,
+    "date": "2026-09-29",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-890014156933",
+    "debit": "682.00",
+    "credit": "0.00",
+    "balance": "136615.61",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 107,
+    "date": "2026-09-29",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-615256681439",
+    "debit": "566.00",
+    "credit": "0.00",
+    "balance": "136049.61",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 108,
+    "date": "2026-09-30",
+    "narration": "SB INTEREST CREDIT",
+    "debit": "0.00",
+    "credit": "251.62",
+    "balance": "136301.23",
+    "label": "other",
+    "note": "savings interest"
+  },
+  {
+    "line_index": 109,
+    "date": "2026-10-02",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY OCT26",
+    "debit": "0.00",
+    "credit": "58400.00",
+    "balance": "194701.23",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 110,
+    "date": "2026-10-02",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-903238057341",
+    "debit": "407.00",
+    "credit": "0.00",
+    "balance": "194294.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 111,
+    "date": "2026-10-05",
+    "narration": "NACH DR-PINNACLE AUTO FINANCE-UMRN ZZPI7000012345",
+    "debit": "3200.00",
+    "credit": "0.00",
+    "balance": "191094.23",
+    "label": "emi",
+    "note": "PINNACLE AUTO FINANCE"
+  },
+  {
+    "line_index": 112,
+    "date": "2026-10-05",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-264952289898",
+    "debit": "14000.00",
+    "credit": "0.00",
+    "balance": "177094.23",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 113,
+    "date": "2026-10-05",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-879652163366",
+    "debit": "665.00",
+    "credit": "0.00",
+    "balance": "176429.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 114,
+    "date": "2026-10-08",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-280256396509",
+    "debit": "411.00",
+    "credit": "0.00",
+    "balance": "176018.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 115,
+    "date": "2026-10-09",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-319821348108",
+    "debit": "1033.00",
+    "credit": "0.00",
+    "balance": "174985.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 116,
+    "date": "2026-10-10",
+    "narration": "NACH DR-ASHOKA MUTUAL FUND SIP-UMRN ZZAS7000022344",
+    "debit": "2500.00",
+    "credit": "0.00",
+    "balance": "172485.23",
+    "label": "other",
+    "note": "sip - not an EMI"
+  },
+  {
+    "line_index": 117,
+    "date": "2026-10-10",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-353327653153",
+    "debit": "1025.00",
+    "credit": "0.00",
+    "balance": "171460.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 118,
+    "date": "2026-10-11",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-901899279542",
+    "debit": "552.00",
+    "credit": "0.00",
+    "balance": "170908.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 119,
+    "date": "2026-10-16",
+    "narration": "BBPS-STATE POWER DISCOM-CA712671635",
+    "debit": "1798.00",
+    "credit": "0.00",
+    "balance": "169110.23",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 120,
+    "date": "2026-10-17",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-590871644057",
+    "debit": "935.00",
+    "credit": "0.00",
+    "balance": "168175.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 121,
+    "date": "2026-10-17",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-479119006758",
+    "debit": "419.00",
+    "credit": "0.00",
+    "balance": "167756.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 122,
+    "date": "2026-10-17",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-310359129972",
+    "debit": "979.00",
+    "credit": "0.00",
+    "balance": "166777.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 123,
+    "date": "2026-10-17",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-217884205980",
+    "debit": "685.00",
+    "credit": "0.00",
+    "balance": "166092.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 124,
+    "date": "2026-10-18",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-405326915267",
+    "debit": "499.00",
+    "credit": "0.00",
+    "balance": "165593.23",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 125,
+    "date": "2026-10-18",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-658218241198",
+    "debit": "756.00",
+    "credit": "0.00",
+    "balance": "164837.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 126,
+    "date": "2026-10-21",
+    "narration": "ATW-418313XXXXXX7630-ZZ ATM A54",
+    "debit": "2000.00",
+    "credit": "0.00",
+    "balance": "162837.23",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 127,
+    "date": "2026-10-22",
+    "narration": "UPI-FRIEND SPLIT REPAY-friend@zzupi-830507300070",
+    "debit": "0.00",
+    "credit": "2372.00",
+    "balance": "165209.23",
+    "label": "other",
+    "note": "money from a friend"
+  },
+  {
+    "line_index": 128,
+    "date": "2026-10-22",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-643985565857",
+    "debit": "603.00",
+    "credit": "0.00",
+    "balance": "164606.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 129,
+    "date": "2026-10-26",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-379149247574",
+    "debit": "974.00",
+    "credit": "0.00",
+    "balance": "163632.23",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 130,
+    "date": "2026-10-27",
+    "narration": "POS 409269XXXXXX5187 STYLEHUB FASHION",
+    "debit": "1796.13",
+    "credit": "0.00",
+    "balance": "161836.10",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 131,
+    "date": "2026-10-30",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-437707570906",
+    "debit": "815.00",
+    "credit": "0.00",
+    "balance": "161021.10",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 132,
+    "date": "2026-11-01",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-998782760710",
+    "debit": "1170.00",
+    "credit": "0.00",
+    "balance": "159851.10",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 133,
+    "date": "2026-11-02",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-426514126143",
+    "debit": "838.00",
+    "credit": "0.00",
+    "balance": "159013.10",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 134,
+    "date": "2026-11-02",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-570845806225",
+    "debit": "706.00",
+    "credit": "0.00",
+    "balance": "158307.10",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 135,
+    "date": "2026-11-02",
+    "narration": "POS 447278XXXXXX2718 STYLEHUB FASHION",
+    "debit": "2001.13",
+    "credit": "0.00",
+    "balance": "156305.97",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 136,
+    "date": "2026-11-03",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY NOV26",
+    "debit": "0.00",
+    "credit": "58400.00",
+    "balance": "214705.97",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 137,
+    "date": "2026-11-03",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-745960981800",
+    "debit": "1179.00",
+    "credit": "0.00",
+    "balance": "213526.97",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 138,
+    "date": "2026-11-05",
+    "narration": "NACH DR-PINNACLE AUTO FINANCE-UMRN ZZPI7000012345",
+    "debit": "3200.00",
+    "credit": "0.00",
+    "balance": "210326.97",
+    "label": "emi",
+    "note": "PINNACLE AUTO FINANCE"
+  },
+  {
+    "line_index": 139,
+    "date": "2026-11-06",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-368859706052",
+    "debit": "14000.00",
+    "credit": "0.00",
+    "balance": "196326.97",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 140,
+    "date": "2026-11-07",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-952571347660",
+    "debit": "611.00",
+    "credit": "0.00",
+    "balance": "195715.97",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 141,
+    "date": "2026-11-10",
+    "narration": "NACH DR-ASHOKA MUTUAL FUND SIP-UMRN ZZAS7000022344",
+    "debit": "2500.00",
+    "credit": "0.00",
+    "balance": "193215.97",
+    "label": "other",
+    "note": "sip - not an EMI"
+  },
+  {
+    "line_index": 142,
+    "date": "2026-11-10",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-740312977582",
+    "debit": "596.00",
+    "credit": "0.00",
+    "balance": "192619.97",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 143,
+    "date": "2026-11-11",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-409879584664",
+    "debit": "686.00",
+    "credit": "0.00",
+    "balance": "191933.97",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 144,
+    "date": "2026-11-14",
+    "narration": "BBPS-STATE POWER DISCOM-CA148573390",
+    "debit": "2118.00",
+    "credit": "0.00",
+    "balance": "189815.97",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 145,
+    "date": "2026-11-17",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-962068627611",
+    "debit": "1173.00",
+    "credit": "0.00",
+    "balance": "188642.97",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 146,
+    "date": "2026-11-17",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-996939227226",
+    "debit": "803.00",
+    "credit": "0.00",
+    "balance": "187839.97",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 147,
+    "date": "2026-11-21",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-392734374948",
+    "debit": "399.00",
+    "credit": "0.00",
+    "balance": "187440.97",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 148,
+    "date": "2026-11-24",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-261676396468",
+    "debit": "401.00",
+    "credit": "0.00",
+    "balance": "187039.97",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 149,
+    "date": "2026-11-24",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-926883241220",
+    "debit": "780.00",
+    "credit": "0.00",
+    "balance": "186259.97",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 150,
+    "date": "2026-11-26",
+    "narration": "ATW-402107XXXXXX4767-ZZ ATM A20",
+    "debit": "2500.00",
+    "credit": "0.00",
+    "balance": "183759.97",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 151,
+    "date": "2026-11-29",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-939191583221",
+    "debit": "648.00",
+    "credit": "0.00",
+    "balance": "183111.97",
+    "label": "other",
+    "note": "spend"
+  }
+]

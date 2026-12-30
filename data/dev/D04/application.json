@@ -1,0 +1,16 @@
+{
+  "applicant_id": "D04",
+  "synthetic": true,
+  "name": "Imran Shaikh",
+  "employer": "Zentrix Logistics Pvt Ltd",
+  "application_date": "2026-12-04",
+  "loan_amount": "250000.00",
+  "tenure_months": 36,
+  "purpose": "Personal use",
+  "declared_emis": [
+    {
+      "lender": "MERIDIAN TWO WHEELER FIN",
+      "monthly_amount": "9000.00"
+    }
+  ]
+}

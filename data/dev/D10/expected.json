@@ -1,0 +1,63 @@
+{
+  "applicant_id": "D10",
+  "set": "dev",
+  "synthetic": true,
+  "tricky_part": "A Rs 60,000 'SAL BONUS' credit from the employer in October looks like salary. Income is Rs 23,800 (below R1). Averaging all employer credits would give Rs 33,800 and wrongly pass R1.",
+  "facts": {
+    "monthly_income": "23800.00",
+    "salary_credits_by_month": {
+      "2026-06": "23800.00",
+      "2026-07": "23800.00",
+      "2026-08": "23800.00",
+      "2026-09": "23800.00",
+      "2026-10": "23800.00",
+      "2026-11": "23800.00"
+    },
+    "slip_net_pay": "23800.00",
+    "existing_emis": [],
+    "existing_emis_total": "0.00",
+    "undeclared_emis": [],
+    "average_balance": "55770.04",
+    "bounce_count": 0,
+    "months_covered": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "balance_breaks": []
+  },
+  "calculations": {
+    "new_emi": "3516.00",
+    "foir": "0.147731",
+    "foir_percent": "14.77"
+  },
+  "rules": {
+    "R1": "FAIL",
+    "R2": "PASS",
+    "R3": "PASS",
+    "R4": "PASS",
+    "R5": "PASS",
+    "R6": "PASS",
+    "R7": "PASS",
+    "R8": "PASS"
+  },
+  "failed_rules": [
+    "R1"
+  ],
+  "decision": "REJECT",
+  "working": [
+    "Income = median of monthly salary credits ['23800'] = Rs 23,800.00.",
+    "New EMI = Rs 1,00,000.00 over 36 months at 16% = Rs 3,516.00.",
+    "Existing EMIs in statement = 0 = Rs 0.00.",
+    "FOIR = (0.00 + 3,516.00) / 23,800.00 = 14.7731% -> R2 PASS.",
+    "Average daily balance 2026-06-01 to 2026-11-30 = Rs 55,770.04 vs new EMI 3,516.00 -> R4 PASS.",
+    "Bounces = 0 -> R3 PASS.",
+    "Slip net Rs 23,800.00 vs bank Rs 23,800.00: gap 0.00% -> R5 PASS.",
+    "Months covered 2026-06 to 2026-11 (6) -> R6 PASS.",
+    "Running-balance breaks: 0 -> R7 PASS.",
+    "Decision by priority: REJECT."
+  ]
+}

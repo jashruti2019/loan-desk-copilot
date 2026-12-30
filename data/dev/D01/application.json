@@ -1,0 +1,16 @@
+{
+  "applicant_id": "D01",
+  "synthetic": true,
+  "name": "Meera Joshi",
+  "employer": "Brightleaf Software Services Pvt Ltd",
+  "application_date": "2026-12-02",
+  "loan_amount": "300000.00",
+  "tenure_months": 36,
+  "purpose": "Personal use",
+  "declared_emis": [
+    {
+      "lender": "PINNACLE AUTO FINANCE",
+      "monthly_amount": "3200.00"
+    }
+  ]
+}

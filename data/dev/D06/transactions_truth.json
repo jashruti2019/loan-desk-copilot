@@ -1,0 +1,1532 @@
+[
+  {
+    "line_index": 0,
+    "date": "2026-06-03",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-JUN26",
+    "debit": "0.00",
+    "credit": "40000.00",
+    "balance": "59800.00",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 1,
+    "date": "2026-06-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0.00",
+    "balance": "54800.00",
+    "label": "emi",
+    "note": "HEARTH APPLIANCES FINANCE"
+  },
+  {
+    "line_index": 2,
+    "date": "2026-06-04",
+    "narration": "TO UPI RAJ AUTO STAND 481597082643",
+    "debit": "398.00",
+    "credit": "0.00",
+    "balance": "54402.00",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 3,
+    "date": "2026-06-05",
+    "narration": "TO UPI CITY MEDICOS 941629821539",
+    "debit": "289.00",
+    "credit": "0.00",
+    "balance": "54113.00",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 4,
+    "date": "2026-06-06",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 911856239313",
+    "debit": "6000.00",
+    "credit": "0.00",
+    "balance": "48113.00",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 5,
+    "date": "2026-06-06",
+    "narration": "TO UPI GREEN LEAF VEGETABLES 406404042870",
+    "debit": "592.00",
+    "credit": "0.00",
+    "balance": "47521.00",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 6,
+    "date": "2026-06-07",
+    "narration": "TO UPI FRESHMART GROCERS 826046287257",
+    "debit": "499.00",
+    "credit": "0.00",
+    "balance": "47022.00",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 7,
+    "date": "2026-06-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0.00",
+    "balance": "37522.00",
+    "label": "emi",
+    "note": "QUICKRUPEE FINTECH PVT"
+  },
+  {
+    "line_index": 8,
+    "date": "2026-06-08",
+    "narration": "TO UPI METRO CAFE 190130840140",
+    "debit": "515.00",
+    "credit": "0.00",
+    "balance": "37007.00",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 9,
+    "date": "2026-06-10",
+    "narration": "TO UPI MANOJ DAIRY 732913403120",
+    "debit": "652.00",
+    "credit": "0.00",
+    "balance": "36355.00",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 10,
+    "date": "2026-06-11",
+    "narration": "TO UPI FRESHMART GROCERS 517010168081",
+    "debit": "322.00",
+    "credit": "0.00",
+    "balance": "36033.00",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 11,
+    "date": "2026-06-12",
+    "narration": "ATW-427460XXXXXX5374-ZZ ATM C99",
+    "debit": "1500.00",
+    "credit": "0.00",
+    "balance": "34533.00",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 12,
+    "date": "2026-06-13",
+    "narration": "BBPS-STATE POWER DISCOM-CA339670711",
+    "debit": "1263.00",
+    "credit": "0.00",
+    "balance": "33270.00",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 13,
+    "date": "2026-06-13",
+    "narration": "TO UPI METRO CAFE 797732084371",
+    "debit": "743.00",
+    "credit": "0.00",
+    "balance": "32527.00",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 14,
+    "date": "2026-06-20",
+    "narration": "TO UPI METRO CAFE 150711229823",
+    "debit": "598.00",
+    "credit": "0.00",
+    "balance": "31929.00",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 15,
+    "date": "2026-06-20",
+    "narration": "POS 470010XXXXXX5010 STYLEHUB FASHION",
+    "debit": "1357.63",
+    "credit": "0.00",
+    "balance": "30571.37",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 16,
+    "date": "2026-06-22",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 914655221101",
+    "debit": "299.00",
+    "credit": "0.00",
+    "balance": "30272.37",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 17,
+    "date": "2026-06-24",
+    "narration": "TO UPI QUICKBITE FOODS 235447068293",
+    "debit": "576.00",
+    "credit": "0.00",
+    "balance": "29696.37",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 18,
+    "date": "2026-06-27",
+    "narration": "BY UPI FRIEND SPLIT REPAY 804054194082",
+    "debit": "0.00",
+    "credit": "1199.00",
+    "balance": "30895.37",
+    "label": "other",
+    "note": "money from a friend"
+  },
+  {
+    "line_index": 19,
+    "date": "2026-06-27",
+    "narration": "TO UPI RAJ AUTO STAND 504425519849",
+    "debit": "683.00",
+    "credit": "0.00",
+    "balance": "30212.37",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 20,
+    "date": "2026-06-28",
+    "narration": "TO UPI CITY MEDICOS 211095701426",
+    "debit": "423.00",
+    "credit": "0.00",
+    "balance": "29789.37",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 21,
+    "date": "2026-06-30",
+    "narration": "SB INTEREST CREDIT",
+    "debit": "0.00",
+    "credit": "231.69",
+    "balance": "30021.06",
+    "label": "other",
+    "note": "savings interest"
+  },
+  {
+    "line_index": 22,
+    "date": "2026-06-30",
+    "narration": "TO UPI GREEN LEAF VEGETABLES 705928833000",
+    "debit": "660.00",
+    "credit": "0.00",
+    "balance": "29361.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 23,
+    "date": "2026-07-01",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-JUL26",
+    "debit": "0.00",
+    "credit": "40000.00",
+    "balance": "69361.06",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 24,
+    "date": "2026-07-03",
+    "narration": "ATW-495932XXXXXX8962-ZZ ATM C18",
+    "debit": "1000.00",
+    "credit": "0.00",
+    "balance": "68361.06",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 25,
+    "date": "2026-07-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0.00",
+    "balance": "63361.06",
+    "label": "emi",
+    "note": "HEARTH APPLIANCES FINANCE"
+  },
+  {
+    "line_index": 26,
+    "date": "2026-07-04",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 137889353643",
+    "debit": "6000.00",
+    "credit": "0.00",
+    "balance": "57361.06",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 27,
+    "date": "2026-07-04",
+    "narration": "TO UPI SUNRISE BAKERY 395282771728",
+    "debit": "244.00",
+    "credit": "0.00",
+    "balance": "57117.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 28,
+    "date": "2026-07-04",
+    "narration": "TO UPI RAJ AUTO STAND 988335239225",
+    "debit": "380.00",
+    "credit": "0.00",
+    "balance": "56737.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 29,
+    "date": "2026-07-05",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 850726264460",
+    "debit": "272.00",
+    "credit": "0.00",
+    "balance": "56465.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 30,
+    "date": "2026-07-05",
+    "narration": "TO UPI RAJ AUTO STAND 279368618081",
+    "debit": "329.00",
+    "credit": "0.00",
+    "balance": "56136.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 31,
+    "date": "2026-07-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0.00",
+    "balance": "46636.06",
+    "label": "emi",
+    "note": "QUICKRUPEE FINTECH PVT"
+  },
+  {
+    "line_index": 32,
+    "date": "2026-07-10",
+    "narration": "TO UPI CITY MEDICOS 362241791770",
+    "debit": "480.00",
+    "credit": "0.00",
+    "balance": "46156.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 33,
+    "date": "2026-07-13",
+    "narration": "TO UPI MANOJ DAIRY 615379416985",
+    "debit": "529.00",
+    "credit": "0.00",
+    "balance": "45627.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 34,
+    "date": "2026-07-14",
+    "narration": "BBPS-STATE POWER DISCOM-CA530747414",
+    "debit": "2348.00",
+    "credit": "0.00",
+    "balance": "43279.06",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 35,
+    "date": "2026-07-14",
+    "narration": "TO UPI MANOJ DAIRY 521179644432",
+    "debit": "382.00",
+    "credit": "0.00",
+    "balance": "42897.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 36,
+    "date": "2026-07-14",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 101948728483",
+    "debit": "397.00",
+    "credit": "0.00",
+    "balance": "42500.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 37,
+    "date": "2026-07-17",
+    "narration": "TO UPI METRO CAFE 709761138617",
+    "debit": "437.00",
+    "credit": "0.00",
+    "balance": "42063.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 38,
+    "date": "2026-07-18",
+    "narration": "TO UPI SUNRISE BAKERY 103944899549",
+    "debit": "572.00",
+    "credit": "0.00",
+    "balance": "41491.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 39,
+    "date": "2026-07-20",
+    "narration": "TO UPI RAJ AUTO STAND 119278414725",
+    "debit": "244.00",
+    "credit": "0.00",
+    "balance": "41247.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 40,
+    "date": "2026-07-23",
+    "narration": "BY UPI FRIEND SPLIT REPAY 769467002266",
+    "debit": "0.00",
+    "credit": "1167.00",
+    "balance": "42414.06",
+    "label": "other",
+    "note": "money from a friend"
+  },
+  {
+    "line_index": 41,
+    "date": "2026-07-23",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 726820024292",
+    "debit": "299.00",
+    "credit": "0.00",
+    "balance": "42115.06",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 42,
+    "date": "2026-07-25",
+    "narration": "TO UPI RAJ AUTO STAND 422601660137",
+    "debit": "476.00",
+    "credit": "0.00",
+    "balance": "41639.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 43,
+    "date": "2026-07-25",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 429103158382",
+    "debit": "355.00",
+    "credit": "0.00",
+    "balance": "41284.06",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 44,
+    "date": "2026-07-25",
+    "narration": "POS 486474XXXXXX8787 STYLEHUB FASHION",
+    "debit": "955.12",
+    "credit": "0.00",
+    "balance": "40328.94",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 45,
+    "date": "2026-07-27",
+    "narration": "TO UPI SUNRISE BAKERY 317363871943",
+    "debit": "414.00",
+    "credit": "0.00",
+    "balance": "39914.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 46,
+    "date": "2026-07-28",
+    "narration": "TO UPI SHREE GANESH KIRANA 893195777447",
+    "debit": "246.00",
+    "credit": "0.00",
+    "balance": "39668.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 47,
+    "date": "2026-07-29",
+    "narration": "TO UPI MANOJ DAIRY 189966462838",
+    "debit": "520.00",
+    "credit": "0.00",
+    "balance": "39148.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 48,
+    "date": "2026-07-31",
+    "narration": "TO UPI METRO CAFE 653930041483",
+    "debit": "476.00",
+    "credit": "0.00",
+    "balance": "38672.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 49,
+    "date": "2026-08-03",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-AUG26",
+    "debit": "0.00",
+    "credit": "40000.00",
+    "balance": "78672.94",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 50,
+    "date": "2026-08-03",
+    "narration": "ATW-498771XXXXXX4872-ZZ ATM C31",
+    "debit": "2000.00",
+    "credit": "0.00",
+    "balance": "76672.94",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 51,
+    "date": "2026-08-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0.00",
+    "balance": "71672.94",
+    "label": "emi",
+    "note": "HEARTH APPLIANCES FINANCE"
+  },
+  {
+    "line_index": 52,
+    "date": "2026-08-05",
+    "narration": "TO UPI GREEN LEAF VEGETABLES 405730753142",
+    "debit": "322.00",
+    "credit": "0.00",
+    "balance": "71350.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 53,
+    "date": "2026-08-06",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 442364508902",
+    "debit": "6000.00",
+    "credit": "0.00",
+    "balance": "65350.94",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 54,
+    "date": "2026-08-07",
+    "narration": "TO UPI FRESHMART GROCERS 821970820395",
+    "debit": "639.00",
+    "credit": "0.00",
+    "balance": "64711.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 55,
+    "date": "2026-08-07",
+    "narration": "TO UPI CITY MEDICOS 591929601508",
+    "debit": "344.00",
+    "credit": "0.00",
+    "balance": "64367.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 56,
+    "date": "2026-08-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0.00",
+    "balance": "54867.94",
+    "label": "emi",
+    "note": "QUICKRUPEE FINTECH PVT"
+  },
+  {
+    "line_index": 57,
+    "date": "2026-08-08",
+    "narration": "TO UPI QUICKBITE FOODS 550144771997",
+    "debit": "316.00",
+    "credit": "0.00",
+    "balance": "54551.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 58,
+    "date": "2026-08-14",
+    "narration": "TO UPI RAJ AUTO STAND 552790822417",
+    "debit": "660.00",
+    "credit": "0.00",
+    "balance": "53891.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 59,
+    "date": "2026-08-15",
+    "narration": "TO UPI SHREE GANESH KIRANA 820151617123",
+    "debit": "308.00",
+    "credit": "0.00",
+    "balance": "53583.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 60,
+    "date": "2026-08-15",
+    "narration": "TO UPI CITY MEDICOS 585655080082",
+    "debit": "504.00",
+    "credit": "0.00",
+    "balance": "53079.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 61,
+    "date": "2026-08-16",
+    "narration": "TO UPI CITY MEDICOS 244049912883",
+    "debit": "454.00",
+    "credit": "0.00",
+    "balance": "52625.94",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 62,
+    "date": "2026-08-16",
+    "narration": "POS 452565XXXXXX1960 STYLEHUB FASHION",
+    "debit": "1516.48",
+    "credit": "0.00",
+    "balance": "51109.46",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 63,
+    "date": "2026-08-17",
+    "narration": "BBPS-STATE POWER DISCOM-CA797801251",
+    "debit": "1517.00",
+    "credit": "0.00",
+    "balance": "49592.46",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 64,
+    "date": "2026-08-18",
+    "narration": "BY UPI FRIEND SPLIT REPAY 529433631560",
+    "debit": "0.00",
+    "credit": "2163.00",
+    "balance": "51755.46",
+    "label": "other",
+    "note": "money from a friend"
+  },
+  {
+    "line_index": 65,
+    "date": "2026-08-21",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 670799496139",
+    "debit": "599.00",
+    "credit": "0.00",
+    "balance": "51156.46",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 66,
+    "date": "2026-08-21",
+    "narration": "TO UPI FRESHMART GROCERS 542641960943",
+    "debit": "733.00",
+    "credit": "0.00",
+    "balance": "50423.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 67,
+    "date": "2026-08-21",
+    "narration": "TO UPI SUNRISE BAKERY 116475613040",
+    "debit": "472.00",
+    "credit": "0.00",
+    "balance": "49951.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 68,
+    "date": "2026-08-24",
+    "narration": "TO UPI MANOJ DAIRY 622165852995",
+    "debit": "342.00",
+    "credit": "0.00",
+    "balance": "49609.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 69,
+    "date": "2026-08-24",
+    "narration": "TO UPI RAJ AUTO STAND 371052246567",
+    "debit": "339.00",
+    "credit": "0.00",
+    "balance": "49270.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 70,
+    "date": "2026-08-26",
+    "narration": "TO UPI SUNRISE BAKERY 151960122341",
+    "debit": "615.00",
+    "credit": "0.00",
+    "balance": "48655.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 71,
+    "date": "2026-09-02",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-SEP26",
+    "debit": "0.00",
+    "credit": "40000.00",
+    "balance": "88655.46",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 72,
+    "date": "2026-09-03",
+    "narration": "ATW-490573XXXXXX3442-ZZ ATM C79",
+    "debit": "1000.00",
+    "credit": "0.00",
+    "balance": "87655.46",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 73,
+    "date": "2026-09-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0.00",
+    "balance": "82655.46",
+    "label": "emi",
+    "note": "HEARTH APPLIANCES FINANCE"
+  },
+  {
+    "line_index": 74,
+    "date": "2026-09-04",
+    "narration": "TO UPI FRESHMART GROCERS 334237356171",
+    "debit": "387.00",
+    "credit": "0.00",
+    "balance": "82268.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 75,
+    "date": "2026-09-04",
+    "narration": "TO UPI FRESHMART GROCERS 708779044123",
+    "debit": "511.00",
+    "credit": "0.00",
+    "balance": "81757.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 76,
+    "date": "2026-09-05",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 713249868174",
+    "debit": "6000.00",
+    "credit": "0.00",
+    "balance": "75757.46",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 77,
+    "date": "2026-09-05",
+    "narration": "TO UPI METRO CAFE 762635097563",
+    "debit": "339.00",
+    "credit": "0.00",
+    "balance": "75418.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 78,
+    "date": "2026-09-07",
+    "narration": "TO UPI RAJ AUTO STAND 852493720587",
+    "debit": "541.00",
+    "credit": "0.00",
+    "balance": "74877.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 79,
+    "date": "2026-09-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0.00",
+    "balance": "65377.46",
+    "label": "emi",
+    "note": "QUICKRUPEE FINTECH PVT"
+  },
+  {
+    "line_index": 80,
+    "date": "2026-09-09",
+    "narration": "TO UPI SHREE GANESH KIRANA 796181120841",
+    "debit": "405.00",
+    "credit": "0.00",
+    "balance": "64972.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 81,
+    "date": "2026-09-10",
+    "narration": "TO UPI QUICKBITE FOODS 108901504899",
+    "debit": "367.00",
+    "credit": "0.00",
+    "balance": "64605.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 82,
+    "date": "2026-09-10",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 875427216652",
+    "debit": "378.00",
+    "credit": "0.00",
+    "balance": "64227.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 83,
+    "date": "2026-09-10",
+    "narration": "TO UPI MANOJ DAIRY 820726006289",
+    "debit": "507.00",
+    "credit": "0.00",
+    "balance": "63720.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 84,
+    "date": "2026-09-11",
+    "narration": "BY UPI FRIEND SPLIT REPAY 500755918055",
+    "debit": "0.00",
+    "credit": "1765.00",
+    "balance": "65485.46",
+    "label": "other",
+    "note": "money from a friend"
+  },
+  {
+    "line_index": 85,
+    "date": "2026-09-11",
+    "narration": "TO UPI METRO CAFE 835316694200",
+    "debit": "211.00",
+    "credit": "0.00",
+    "balance": "65274.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 86,
+    "date": "2026-09-11",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 277218748445",
+    "debit": "218.00",
+    "credit": "0.00",
+    "balance": "65056.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 87,
+    "date": "2026-09-13",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 811554491388",
+    "debit": "206.00",
+    "credit": "0.00",
+    "balance": "64850.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 88,
+    "date": "2026-09-14",
+    "narration": "TO UPI METRO CAFE 100189351213",
+    "debit": "203.00",
+    "credit": "0.00",
+    "balance": "64647.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 89,
+    "date": "2026-09-14",
+    "narration": "TO UPI SUNRISE BAKERY 220300615334",
+    "debit": "400.00",
+    "credit": "0.00",
+    "balance": "64247.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 90,
+    "date": "2026-09-15",
+    "narration": "TO UPI MANOJ DAIRY 722763619778",
+    "debit": "533.00",
+    "credit": "0.00",
+    "balance": "63714.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 91,
+    "date": "2026-09-17",
+    "narration": "BBPS-STATE POWER DISCOM-CA622559454",
+    "debit": "2055.00",
+    "credit": "0.00",
+    "balance": "61659.46",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 92,
+    "date": "2026-09-17",
+    "narration": "TO UPI METRO CAFE 504776119396",
+    "debit": "209.00",
+    "credit": "0.00",
+    "balance": "61450.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 93,
+    "date": "2026-09-17",
+    "narration": "TO UPI SHREE GANESH KIRANA 428799513174",
+    "debit": "213.00",
+    "credit": "0.00",
+    "balance": "61237.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 94,
+    "date": "2026-09-18",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 337497551698",
+    "debit": "399.00",
+    "credit": "0.00",
+    "balance": "60838.46",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 95,
+    "date": "2026-09-21",
+    "narration": "TO UPI METRO CAFE 639041627377",
+    "debit": "401.00",
+    "credit": "0.00",
+    "balance": "60437.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 96,
+    "date": "2026-09-23",
+    "narration": "TO UPI RAJ AUTO STAND 388787957213",
+    "debit": "305.00",
+    "credit": "0.00",
+    "balance": "60132.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 97,
+    "date": "2026-09-24",
+    "narration": "TO UPI QUICKBITE FOODS 875463562649",
+    "debit": "434.00",
+    "credit": "0.00",
+    "balance": "59698.46",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 98,
+    "date": "2026-09-27",
+    "narration": "POS 472420XXXXXX3426 STYLEHUB FASHION",
+    "debit": "938.37",
+    "credit": "0.00",
+    "balance": "58760.09",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 99,
+    "date": "2026-09-30",
+    "narration": "SB INTEREST CREDIT",
+    "debit": "0.00",
+    "credit": "98.82",
+    "balance": "58858.91",
+    "label": "other",
+    "note": "savings interest"
+  },
+  {
+    "line_index": 100,
+    "date": "2026-09-30",
+    "narration": "TO UPI FRESHMART GROCERS 388339584783",
+    "debit": "213.00",
+    "credit": "0.00",
+    "balance": "58645.91",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 101,
+    "date": "2026-10-01",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-OCT26",
+    "debit": "0.00",
+    "credit": "40000.00",
+    "balance": "98645.91",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 102,
+    "date": "2026-10-01",
+    "narration": "TO UPI SUNRISE BAKERY 988738578038",
+    "debit": "570.00",
+    "credit": "0.00",
+    "balance": "98075.91",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 103,
+    "date": "2026-10-03",
+    "narration": "ATW-487062XXXXXX6409-ZZ ATM C89",
+    "debit": "1500.00",
+    "credit": "0.00",
+    "balance": "96575.91",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 104,
+    "date": "2026-10-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0.00",
+    "balance": "91575.91",
+    "label": "emi",
+    "note": "HEARTH APPLIANCES FINANCE"
+  },
+  {
+    "line_index": 105,
+    "date": "2026-10-04",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 486988551875",
+    "debit": "6000.00",
+    "credit": "0.00",
+    "balance": "85575.91",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 106,
+    "date": "2026-10-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0.00",
+    "balance": "76075.91",
+    "label": "emi",
+    "note": "QUICKRUPEE FINTECH PVT"
+  },
+  {
+    "line_index": 107,
+    "date": "2026-10-09",
+    "narration": "TO UPI FRESHMART GROCERS 950261314384",
+    "debit": "349.00",
+    "credit": "0.00",
+    "balance": "75726.91",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 108,
+    "date": "2026-10-09",
+    "narration": "TO UPI RAJ AUTO STAND 661100891573",
+    "debit": "600.00",
+    "credit": "0.00",
+    "balance": "75126.91",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 109,
+    "date": "2026-10-09",
+    "narration": "TO UPI SHREE GANESH KIRANA 579785579472",
+    "debit": "575.00",
+    "credit": "0.00",
+    "balance": "74551.91",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 110,
+    "date": "2026-10-13",
+    "narration": "TO UPI SUNRISE BAKERY 224672594992",
+    "debit": "546.00",
+    "credit": "0.00",
+    "balance": "74005.91",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 111,
+    "date": "2026-10-16",
+    "narration": "BBPS-STATE POWER DISCOM-CA536344399",
+    "debit": "2297.00",
+    "credit": "0.00",
+    "balance": "71708.91",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 112,
+    "date": "2026-10-17",
+    "narration": "TO UPI FRESHMART GROCERS 308634857005",
+    "debit": "255.00",
+    "credit": "0.00",
+    "balance": "71453.91",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 113,
+    "date": "2026-10-18",
+    "narration": "TO UPI CITY MEDICOS 574010721878",
+    "debit": "303.00",
+    "credit": "0.00",
+    "balance": "71150.91",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 114,
+    "date": "2026-10-20",
+    "narration": "TO UPI GREEN LEAF VEGETABLES 900348631876",
+    "debit": "322.00",
+    "credit": "0.00",
+    "balance": "70828.91",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 115,
+    "date": "2026-10-22",
+    "narration": "BY UPI FRIEND SPLIT REPAY 458236319765",
+    "debit": "0.00",
+    "credit": "1511.00",
+    "balance": "72339.91",
+    "label": "other",
+    "note": "money from a friend"
+  },
+  {
+    "line_index": 116,
+    "date": "2026-10-22",
+    "narration": "TO UPI CITY MEDICOS 462488651216",
+    "debit": "518.00",
+    "credit": "0.00",
+    "balance": "71821.91",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 117,
+    "date": "2026-10-22",
+    "narration": "POS 494339XXXXXX5920 STYLEHUB FASHION",
+    "debit": "1048.84",
+    "credit": "0.00",
+    "balance": "70773.07",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 118,
+    "date": "2026-10-24",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 279807112340",
+    "debit": "399.00",
+    "credit": "0.00",
+    "balance": "70374.07",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 119,
+    "date": "2026-10-26",
+    "narration": "TO UPI RAJ AUTO STAND 767594228337",
+    "debit": "540.00",
+    "credit": "0.00",
+    "balance": "69834.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 120,
+    "date": "2026-10-27",
+    "narration": "TO UPI QUICKBITE FOODS 436509220579",
+    "debit": "579.00",
+    "credit": "0.00",
+    "balance": "69255.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 121,
+    "date": "2026-10-27",
+    "narration": "TO UPI CITY MEDICOS 126727253143",
+    "debit": "220.00",
+    "credit": "0.00",
+    "balance": "69035.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 122,
+    "date": "2026-10-29",
+    "narration": "TO UPI METRO CAFE 736422102747",
+    "debit": "572.00",
+    "credit": "0.00",
+    "balance": "68463.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 123,
+    "date": "2026-10-31",
+    "narration": "TO UPI METRO CAFE 216128430402",
+    "debit": "550.00",
+    "credit": "0.00",
+    "balance": "67913.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 124,
+    "date": "2026-11-01",
+    "narration": "TO UPI FRESHMART GROCERS 567199758169",
+    "debit": "307.00",
+    "credit": "0.00",
+    "balance": "67606.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 125,
+    "date": "2026-11-02",
+    "narration": "TO UPI CITY MEDICOS 623917015844",
+    "debit": "262.00",
+    "credit": "0.00",
+    "balance": "67344.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 126,
+    "date": "2026-11-03",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-NOV26",
+    "debit": "0.00",
+    "credit": "40000.00",
+    "balance": "107344.07",
+    "label": "salary",
+    "note": ""
+  },
+  {
+    "line_index": 127,
+    "date": "2026-11-03",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 354050883222",
+    "debit": "264.00",
+    "credit": "0.00",
+    "balance": "107080.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 128,
+    "date": "2026-11-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0.00",
+    "balance": "102080.07",
+    "label": "emi",
+    "note": "HEARTH APPLIANCES FINANCE"
+  },
+  {
+    "line_index": 129,
+    "date": "2026-11-06",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 560385447606",
+    "debit": "6000.00",
+    "credit": "0.00",
+    "balance": "96080.07",
+    "label": "other",
+    "note": "rent"
+  },
+  {
+    "line_index": 130,
+    "date": "2026-11-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0.00",
+    "balance": "86580.07",
+    "label": "emi",
+    "note": "QUICKRUPEE FINTECH PVT"
+  },
+  {
+    "line_index": 131,
+    "date": "2026-11-08",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 858731991785",
+    "debit": "268.00",
+    "credit": "0.00",
+    "balance": "86312.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 132,
+    "date": "2026-11-08",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 669924601388",
+    "debit": "383.00",
+    "credit": "0.00",
+    "balance": "85929.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 133,
+    "date": "2026-11-08",
+    "narration": "TO UPI METRO CAFE 183493617047",
+    "debit": "193.00",
+    "credit": "0.00",
+    "balance": "85736.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 134,
+    "date": "2026-11-09",
+    "narration": "TO UPI CITY MEDICOS 803686852877",
+    "debit": "380.00",
+    "credit": "0.00",
+    "balance": "85356.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 135,
+    "date": "2026-11-09",
+    "narration": "TO UPI SUNRISE BAKERY 789276095704",
+    "debit": "365.00",
+    "credit": "0.00",
+    "balance": "84991.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 136,
+    "date": "2026-11-11",
+    "narration": "TO UPI RAJ AUTO STAND 696541007901",
+    "debit": "240.00",
+    "credit": "0.00",
+    "balance": "84751.07",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 137,
+    "date": "2026-11-13",
+    "narration": "ATW-490957XXXXXX3503-ZZ ATM C37",
+    "debit": "1000.00",
+    "credit": "0.00",
+    "balance": "83751.07",
+    "label": "other",
+    "note": "cash"
+  },
+  {
+    "line_index": 138,
+    "date": "2026-11-14",
+    "narration": "POS 471121XXXXXX8633 STYLEHUB FASHION",
+    "debit": "815.40",
+    "credit": "0.00",
+    "balance": "82935.67",
+    "label": "other",
+    "note": "card shopping"
+  },
+  {
+    "line_index": 139,
+    "date": "2026-11-15",
+    "narration": "BBPS-STATE POWER DISCOM-CA827264603",
+    "debit": "2061.00",
+    "credit": "0.00",
+    "balance": "80874.67",
+    "label": "other",
+    "note": "electricity"
+  },
+  {
+    "line_index": 140,
+    "date": "2026-11-15",
+    "narration": "TO UPI SHREE GANESH KIRANA 372976979321",
+    "debit": "330.00",
+    "credit": "0.00",
+    "balance": "80544.67",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 141,
+    "date": "2026-11-15",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 595959950216",
+    "debit": "256.00",
+    "credit": "0.00",
+    "balance": "80288.67",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 142,
+    "date": "2026-11-18",
+    "narration": "TO UPI MANOJ DAIRY 771915736564",
+    "debit": "403.00",
+    "credit": "0.00",
+    "balance": "79885.67",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 143,
+    "date": "2026-11-20",
+    "narration": "TO UPI FRESHMART GROCERS 557222530916",
+    "debit": "232.00",
+    "credit": "0.00",
+    "balance": "79653.67",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 144,
+    "date": "2026-11-21",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 433156770265",
+    "debit": "799.00",
+    "credit": "0.00",
+    "balance": "78854.67",
+    "label": "other",
+    "note": "mobile"
+  },
+  {
+    "line_index": 145,
+    "date": "2026-11-22",
+    "narration": "BY UPI FRIEND SPLIT REPAY 563138741006",
+    "debit": "0.00",
+    "credit": "380.00",
+    "balance": "79234.67",
+    "label": "other",
+    "note": "money from a friend"
+  },
+  {
+    "line_index": 146,
+    "date": "2026-11-23",
+    "narration": "TO UPI GREEN LEAF VEGETABLES 540209997973",
+    "debit": "361.00",
+    "credit": "0.00",
+    "balance": "78873.67",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 147,
+    "date": "2026-11-23",
+    "narration": "TO UPI METRO CAFE 397359885684",
+    "debit": "473.00",
+    "credit": "0.00",
+    "balance": "78400.67",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 148,
+    "date": "2026-11-26",
+    "narration": "TO UPI CITY MEDICOS 126402684235",
+    "debit": "435.00",
+    "credit": "0.00",
+    "balance": "77965.67",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 149,
+    "date": "2026-11-26",
+    "narration": "TO UPI QUICKBITE FOODS 682687809473",
+    "debit": "476.00",
+    "credit": "0.00",
+    "balance": "77489.67",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 150,
+    "date": "2026-11-27",
+    "narration": "TO UPI SUNRISE BAKERY 705190332857",
+    "debit": "378.00",
+    "credit": "0.00",
+    "balance": "77111.67",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 151,
+    "date": "2026-11-29",
+    "narration": "TO UPI MANOJ DAIRY 886814108140",
+    "debit": "419.00",
+    "credit": "0.00",
+    "balance": "76692.67",
+    "label": "other",
+    "note": "spend"
+  },
+  {
+    "line_index": 152,
+    "date": "2026-11-30",
+    "narration": "TO UPI FRESHMART GROCERS 247989376703",
+    "debit": "422.00",
+    "credit": "0.00",
+    "balance": "76270.67",
+    "label": "other",
+    "note": "spend"
+  }
+]
