@@ -102,5 +102,6 @@ class AnalysisResult(BaseModel):
     rules: list[RuleResult]
     note: Note
     warnings: list[str] = []
+    checks: list[str] = []        # things the officer should look at; they do not change the decision
     seconds: float = 0
     tokens: int = 0

@@ -95,3 +95,11 @@ def test_slip_of_a_different_person_gives_refer(with_fake_ai):
     r5 = next(r for r in result.rules if r.rule_id == "R5")
     assert r5.status == "UNKNOWN" and "Rahul Verma" in r5.detail
     assert result.decision == "REFER"
+
+
+def test_d01_sip_is_shown_as_recurring_debit_to_check_without_changing_decision(with_fake_ai):
+    """Review fix 5: the SIP is not an EMI, but the officer is asked to check it."""
+    with_fake_ai()
+    result = analyse(*load_d01())
+    assert result.decision == "APPROVE"
+    assert any("Recurring debit not counted as an EMI" in c and "MUTUAL FUND SIP" in c for c in result.checks)

@@ -221,3 +221,28 @@ def test_retry_after_bounce_is_not_a_second_loan():
               txn(51, date(2026, 7, 12), narration="NACH DR-SWIFTCASH", debit="8400", label="emi", lender="SWIFTCASH")]
     found = find_existing_emis(lines)
     assert len(found) == 1 and found[0]["monthly_amount"] == D("8400")
+
+
+# ---------- review fix 5: recurring debits not counted as EMI ----------
+from app.calculations import recurring_debits_not_emi
+
+
+def test_recurring_nach_debit_not_labelled_emi_is_reported():
+    lines = [txn(i, date(2026, m, 10), narration=f"NACH DR-ASHOKA MUTUAL FUND SIP-UMRN ZZAS70000{m}2345", debit="2500")
+             for i, m in enumerate((6, 7, 8))]
+    found = recurring_debits_not_emi(lines)
+    assert len(found) == 1 and found[0]["months"] == 3 and found[0]["amount"] == D("2500")
+    assert "MUTUAL FUND SIP" in found[0]["narration"]
+
+
+def test_recurring_debit_already_labelled_emi_is_not_reported():
+    lines = [txn(i, date(2026, m, 5), narration="NACH DR-PINNACLE-UMRN ZZPI7000012345", debit="3200", label="emi")
+             for i, m in enumerate((6, 7, 8))]
+    assert recurring_debits_not_emi(lines) == []
+
+
+def test_only_two_months_or_non_mandate_debits_are_not_reported():
+    two = [txn(i, date(2026, m, 10), narration="ACH D- SOME INSURER-PL123456", debit="1850") for i, m in enumerate((6, 7))]
+    upi = [txn(9 + i, date(2026, m, 3), narration="UPI-RAMESH PROPERTIES RENT-ramesh@zzupi", debit="14000")
+           for i, m in enumerate((6, 7, 8))]
+    assert recurring_debits_not_emi(two + upi) == []

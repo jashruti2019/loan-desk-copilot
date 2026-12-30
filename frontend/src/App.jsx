@@ -85,6 +85,13 @@ function Result({ result }) {
         </>
       )}
 
+      {result.checks.length > 0 && (
+        <>
+          <h3>Please check</h3>
+          <ul>{result.checks.map((c, i) => <li key={i}>{c}</li>)}</ul>
+        </>
+      )}
+
       <h3>Draft note ({result.note.written_by === "ai" ? "worded by AI, checked by code" : "fixed template"})</h3>
       <p style={{ border: "1px solid #999", padding: 10 }}>{result.note.text}</p>
       {result.note.check_problems.length > 0 && (

@@ -12,6 +12,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 from app import config
 from app.models import DeclaredEmi, Transaction
+from app.narration import clean_narration
 
 
 def calculate_emi(principal: Decimal, months: int, annual_rate: Decimal = config.ANNUAL_INTEREST_RATE) -> Decimal:
@@ -159,6 +160,28 @@ def find_existing_emis(transactions: list[Transaction]) -> list[dict]:
             name = lender if loans == 1 else f"{lender} (loan {k + 1} of {loans})"
             emis.append({"lender": name, "monthly_amount": amount, "lines": lines})
     return emis
+
+
+MANDATE = re.compile(r"\b(NACH|ACH|ECS)\b")
+
+
+def recurring_debits_not_emi(transactions: list[Transaction], min_months: int = 3) -> list[dict]:
+    """NACH/ACH/ECS debits that repeat in `min_months`+ months but were not labelled EMI.
+
+    These are shown to the officer to check (a missed EMI would change FOIR).
+    They do not change the decision.
+    """
+    groups: dict[str, list[Transaction]] = defaultdict(list)
+    for t in transactions:
+        if t.debit > 0 and t.label not in ("emi", "bounce") and MANDATE.search(t.narration.upper()):
+            groups[clean_narration(t.narration)].append(t)
+    found = []
+    for narration, lines in groups.items():
+        months = {month_of(t) for t in lines}
+        if len(months) >= min_months:
+            amount = Counter(t.debit for t in lines).most_common(1)[0][0]
+            found.append({"narration": narration, "amount": amount, "months": len(months), "lines": lines})
+    return found
 
 
 def amounts_match(a: Decimal, b: Decimal, tolerance: Decimal = config.EMI_MATCH_TOLERANCE) -> bool:

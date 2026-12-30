@@ -83,6 +83,9 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
         existing_total = calc.existing_emi_total(found_emis, declared_missing)
         bounces = calc.group_bounces(txns)
     foir = calc.calculate_foir(existing_total, new_emi, income) if existing_total is not None else None
+    checks = [f"Recurring debit not counted as an EMI, please check: {r['narration']} "
+              f"(Rs {r['amount']:,.2f} in {r['months']} months)"
+              for r in (calc.recurring_debits_not_emi(txns) if labelled else [])]
 
     average = breaks = None
     if statement and statement.opening_balance is not None:
@@ -163,4 +166,4 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
              application.applicant_id or "upload", config.GROQ_MODEL, tokens, seconds, decision, note.written_by)
     return AnalysisResult(
         applicant_id=application.applicant_id, applicant_name=application.name, decision=decision,
-        facts=facts, rules=rules, note=note, warnings=warnings, seconds=seconds, tokens=tokens)
+        facts=facts, rules=rules, note=note, warnings=warnings, checks=checks, seconds=seconds, tokens=tokens)
