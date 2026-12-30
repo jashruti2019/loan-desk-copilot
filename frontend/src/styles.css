@@ -1,0 +1,23 @@
+/* Plain styles: readable tables, clear decision colours. */
+body { margin: 0; background: #f6f7f9; color: #1d2330; font-family: system-ui, sans-serif; }
+.page { max-width: 1100px; margin: 0 auto; padding: 16px; }
+header h1 { margin-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 16px; }
+th, td { border: 1px solid #d5d9e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #eceff3; }
+button { padding: 5px 12px; cursor: pointer; }
+.muted { color: #667085; }
+.small { font-size: 0.85em; }
+.error { color: #9b1c1c; }
+.badge { padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 0.9em; color: white; }
+.badge.approve { background: #1e7a3c; }
+.badge.reject { background: #b42318; }
+.badge.refer { background: #b25e09; }
+tr.fail td { background: #fdecea; }
+tr.unknown td { background: #fff4e0; }
+.columns { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+.columns section { background: white; border: 1px solid #d5d9e0; padding: 0 12px 8px; }
+.note { font-size: 1.05em; line-height: 1.5; }
+.warning, .check { background: #fff4e0; border-left: 4px solid #b25e09; padding: 0 12px; margin: 12px 0; }
+.upload, .override { display: flex; flex-direction: column; gap: 8px; max-width: 480px; }
+.upload label, .override label { display: flex; flex-direction: column; gap: 4px; }
