@@ -1,0 +1,5 @@
+# Versions used to generate and check the synthetic data in data/.
+# Install: pip install -r scripts/requirements.txt
+reportlab==5.0.0          # builds the salary slip and bank statement PDFs
+pdfplumber==0.11.10       # check_expected.py reads the PDFs back
+pdfminer.six==20260107    # pdfplumber's text engine (pinned so extraction is repeatable)
