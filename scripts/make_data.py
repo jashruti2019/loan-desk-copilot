@@ -34,6 +34,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
+from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas as pdfcanvas
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
@@ -735,7 +736,7 @@ def render_statement_table(path, case, txns, layout):
         head = ["Date", "Narration", "Chq./Ref.No.", "Value Dt", "Withdrawal Amt.", "Deposit Amt.", "Closing Balance"]
         data = [head, ["", Paragraph("OPENING BALANCE", SMALL), "", "", "", "", fmt_indian(case["opening"])]]
         for t in txns:
-            data.append([f"{t.day:%d/%m/%y}", Paragraph(t.narration, SMALL), t.ref[:16], f"{t.day:%d/%m/%y}",
+            data.append([f"{t.day:%d/%m/%y}", Paragraph(t.narration, SMALL), t.ref, f"{t.day:%d/%m/%y}",
                          fmt_indian(t.debit) if t.debit else "", fmt_indian(t.credit) if t.credit else "",
                          fmt_indian(t.balance)])
         widths = [15 * mm, 62 * mm, 26 * mm, 15 * mm, 22 * mm, 22 * mm, 24 * mm]
@@ -744,11 +745,13 @@ def render_statement_table(path, case, txns, layout):
         head = ["Txn Date", "Value Date", "Description", "Ref No./Cheque No.", "Debit", "Credit", "Balance"]
         data = [head, ["", "", Paragraph("Opening Balance", SMALL), "", "", "", f"{money(case['opening'])} CR"]]
         for t in txns:
-            data.append([f"{t.day:%d-%m-%Y}", f"{t.day:%d-%m-%Y}", Paragraph(t.narration, SMALL), t.ref[:16],
+            data.append([f"{t.day:%d-%m-%Y}", f"{t.day:%d-%m-%Y}", Paragraph(t.narration, SMALL), t.ref,
                          f"{money(t.debit)}" if t.debit else "", f"{money(t.credit)}" if t.credit else "",
                          f"{money(t.balance)} CR"])
         widths = [17 * mm, 17 * mm, 64 * mm, 26 * mm, 19 * mm, 19 * mm, 24 * mm]
 
+    for t in txns:  # refs are never cut, so they must fit the 26 mm column
+        assert stringWidth(t.ref, "Helvetica", 7) < 24 * mm, f"ref too wide: {t.ref}"
     total_dr = sum((t.debit for t in txns), D("0"))
     total_cr = sum((t.credit for t in txns), D("0"))
     table = Table(data, colWidths=widths, repeatRows=1)
@@ -771,6 +774,33 @@ def render_statement_table(path, case, txns, layout):
               onFirstPage=footer, onLaterPages=footer)
 
 
+def wrap_text(text, font, size, max_width):
+    """Split text into lines that fit max_width points. Never drops characters.
+
+    Breaks at spaces; a single word wider than the column is split by character.
+    """
+    lines, current = [], ""
+    for word in text.split(" "):
+        candidate = f"{current} {word}" if current else word
+        if stringWidth(candidate, font, size) <= max_width:
+            current = candidate
+            continue
+        if current:
+            lines.append(current)
+        current = ""
+        while stringWidth(word, font, size) > max_width:  # very long word: hard split
+            cut = len(word)
+            while stringWidth(word[:cut], font, size) > max_width:
+                cut -= 1
+            lines.append(word[:cut])
+            word = word[cut:]
+        current = word
+    if current:
+        lines.append(current)
+    assert "".join(lines).replace(" ", "") == text.replace(" ", ""), "wrap lost text"
+    return lines
+
+
 def render_statement_text(path, case, txns):
     """Layout C: no table lines; one amount column with DR/CR. Drawn line by line."""
     bank = BANKS["C"]
@@ -780,7 +810,9 @@ def render_statement_text(path, case, txns):
     c = pdfcanvas.Canvas(str(path), pagesize=A4)
     c.setTitle(f"{bank['name']} statement (SYNTHETIC)")
     width, height = A4
-    cols = [12 * mm, 38 * mm, 140 * mm, 155 * mm, 195 * mm]  # x of: date, particulars, amount(right), type, balance(right)
+    cols = [12 * mm, 34 * mm, 140 * mm, 155 * mm, 195 * mm]  # x of: date, particulars, amount(right), type, balance(right)
+    narration_width = 84 * mm  # ends well before the widest amount (about 16 mm wide)
+    line_gap = 3.4 * mm
     page = 1
 
     def page_header(first):
@@ -820,19 +852,22 @@ def render_statement_text(path, case, txns):
     c.drawRightString(cols[4], y, fmt_western(case["opening"]))
     y -= 5 * mm
     for t in txns:
-        if y < 18 * mm:
+        lines = wrap_text(t.narration, "Helvetica", 7.5, narration_width)
+        row_height = 1.6 * mm + line_gap * len(lines)
+        if y - row_height < 16 * mm:  # keep a whole row on one page
             page_footer()
             c.showPage()
             page += 1
             y = page_header(False)
         c.setFont("Helvetica", 7.5)
         c.drawString(cols[0], y, f"{t.day:%d %b %Y}")
-        c.drawString(cols[1], y, t.narration[:62])
+        for i, line in enumerate(lines):  # date, amount and balance sit on the first line
+            c.drawString(cols[1], y - i * line_gap, line)
         amount, kind = (t.debit, "DR") if t.debit else (t.credit, "CR")
         c.drawRightString(cols[2], y, fmt_western(amount))
         c.drawString(cols[3], y, kind)
         c.drawRightString(cols[4], y, fmt_western(t.balance))
-        y -= 5 * mm
+        y -= row_height
     y -= 3 * mm
     c.setFont("Helvetica-Bold", 8)
     c.drawString(cols[1], y, f"C/F CLOSING BALANCE  {fmt_western(txns[-1].balance)}")
