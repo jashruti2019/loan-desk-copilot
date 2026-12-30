@@ -64,3 +64,30 @@ All failures are on **bank layout B** (Saptagiri People's Bank: D02, D05, D08).
 The direction of these errors was safe: missing facts became UNKNOWN, and UNKNOWN gave
 REFER, never a wrong approval. A human would still have to redo the income work for
 these files.
+
+## 2. Fixes and new scores
+
+### Fix 1: labelling prompt names common narration styles (`PROMPT_VERSION = "v3"`)
+
+**Change.** The labelling prompt now says that salary narrations are often abbreviated
+('SAL', 'SAL FOR', 'SALARY', 'PAYROLL'), and that auto-debits look like 'NACH DR',
+'TO NACH', 'ACH D', 'ACH DR' or 'ECS DR' followed by the lender. SIPs, insurance,
+rent, utilities and credit-card bills are still excluded. No code, rule or expected
+answer changed.
+
+**New score** (fresh run, [run file](eval-runs/dev-20261231-032323.md)):
+
+| Measure | First result | After fix 1 |
+|---|---|---|
+| Fact accuracy | 94/100 | **100/100** |
+| Label accuracy | 98.4% | **100%** (1406/1406) |
+| Rule accuracy | 71/80 | **80/80** |
+| Decision accuracy | 8/10 | **10/10** |
+| Wrong approvals | 0 | 0 |
+| Mean time per applicant | 6.2 s | 6.2 s |
+| Mean tokens per applicant | 2,430 | 2,617 (longer prompt) |
+
+**Caveat.** The new hints describe narration styles that appear in the development
+data, so a perfect development score partly reflects tuning to it. Only the held-out
+test set (Phase 5) shows whether the fix generalises. One test file uses a bank layout
+that never appears in development.

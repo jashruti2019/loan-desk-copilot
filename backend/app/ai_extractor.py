@@ -150,11 +150,13 @@ LABEL_SYSTEM = (
     "You label bank statement narrations from India for a credit officer. Each line is: "
     "id | DR (money out) or CR (money in) | narration (reference numbers and dates removed).\n"
     "Return ONLY the ids that are one of these (everything else is 'other' - do not list it):\n"
-    "- salary: the regular monthly salary CREDIT from the employer. A bonus, incentive, arrears, "
-    "reimbursement or any one-off credit is NOT salary, even from the employer.\n"
-    "- emi: a DEBIT that repays a loan (NACH/ACH/ECS/standing instruction to a bank, NBFC or fintech "
-    "lender). Mutual fund SIPs, insurance premiums, rent, utility bills and credit card bill payments "
-    "are NOT emi.\n"
+    "- salary: the regular monthly salary CREDIT from the employer. Salary narrations are often short: "
+    "'SAL', 'SAL FOR', 'SALARY', 'PAYROLL', usually a NEFT/IMPS credit from a company. A bonus, incentive, "
+    "arrears, reimbursement or any one-off credit is NOT salary, even from the employer.\n"
+    "- emi: a DEBIT that repays a loan. Auto-debit narrations look like 'NACH DR', 'TO NACH', 'ACH D', "
+    "'ACH DR', 'ECS DR' followed by the lender (a bank, NBFC, finance company, 'FIN', 'FINANCE', "
+    "'CREDIT', 'LOANS' or fintech). Mutual fund SIPs, insurance premiums, rent, utility bills and "
+    "credit card bill payments are NOT emi, even when paid by NACH/ACH.\n"
     "- bounce: a returned or dishonoured payment (e.g. NACH/ACH return for insufficient funds), and "
     "the return charges, GST on them or bounce penalties that go with it.\n" + DATA_WARNING
 )
