@@ -29,6 +29,7 @@ from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP, getcontext
 from pathlib import Path
 
+from reportlab import rl_config
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
@@ -37,6 +38,7 @@ from reportlab.pdfgen import canvas as pdfcanvas
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 getcontext().prec = 28
+rl_config.invariant = 1  # reproducible PDFs: fixed timestamps and document IDs
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
