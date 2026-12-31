@@ -21,6 +21,7 @@ from app import calculations as calc
 from app import config
 from app.ai_extractor import label_transactions, read_salary_slip
 from app import working as w
+from app.alerts import build_alerts
 from app.formatting import indian_digits, inr
 from app.identity import check_identity
 from app.llm_client import AIError
@@ -97,8 +98,10 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
     warnings += sorted({e["warning"] for e in found_emis if e.get("warning")})
 
     average = breaks = None
+    break_details = []
     if statement and statement.opening_balance is not None:
-        breaks = calc.balance_breaks(statement.opening_balance, txns)
+        break_details = calc.balance_break_details(statement.opening_balance, txns)
+        breaks = [b["txn"] for b in break_details]
         if statement.period_start and statement.period_end:
             average = calc.average_daily_balance(statement.opening_balance, txns,
                                                  statement.period_start, statement.period_end)
@@ -108,6 +111,9 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
     identity_problems = check_identity(
         application.name, slip.employee_name, statement.account_holder if statement else None,
         slip.account_last4, statement.account_number if statement else None)
+
+    alerts = build_alerts(break_details, undeclared or [], existing_total, new_emi, income, foir,
+                          slip.net_pay, identity_problems)
 
     # 5. Rules and recommendation
     rules = check_rules(RuleInputs(
@@ -200,6 +206,6 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
                        sort_keys=True)
     return AnalysisResult(
         applicant_id=application.applicant_id, applicant_name=application.name, decision=decision,
-        facts=facts, rules=rules, note=note, warnings=warnings, checks=checks,
+        facts=facts, rules=rules, note=note, warnings=warnings, checks=checks, alerts=alerts,
         key_facts=key_facts, transactions=txns, seconds=seconds, tokens=tokens,
         draft_id=hashlib.sha256(draft.encode()).hexdigest()[:12])

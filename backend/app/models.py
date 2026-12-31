@@ -89,6 +89,14 @@ class RuleResult(BaseModel):
     detail: str                # plain sentence with the numbers used
 
 
+class Alert(BaseModel):
+    """A problem the officer must see first: tampering, a hidden EMI, a slip or identity mismatch."""
+    kind: Literal["tampering", "hidden_emi", "mismatch"]
+    title: str
+    lines: list[str]
+    sources: list[Source] = []
+
+
 class Note(BaseModel):
     text: str
     written_by: Literal["ai", "template"]
@@ -104,6 +112,7 @@ class AnalysisResult(BaseModel):
     note: Note
     warnings: list[str] = []
     checks: list[str] = []        # things the officer should look at; they do not change the decision
+    alerts: list[Alert] = []      # serious findings shown in a box above the policy findings
     key_facts: dict = {}          # the main numbers in machine-readable form (for evaluation and export)
     transactions: list[Transaction] = []   # every statement line with its label and source
     seconds: float = 0

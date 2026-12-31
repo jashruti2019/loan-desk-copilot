@@ -280,12 +280,23 @@ def existing_emi_total(found: list[dict], declared_not_found: list[DeclaredEmi])
         sum((d.monthly_amount for d in declared_not_found), Decimal("0"))
 
 
-def balance_breaks(opening: Decimal, transactions: list[Transaction]) -> list[Transaction]:
-    """Lines where previous balance - debit + credit does not equal the printed balance."""
+def balance_break_details(opening: Decimal, transactions: list[Transaction]) -> list[dict]:
+    """Lines where previous balance - debit + credit does not equal the printed balance.
+
+    Each break: {"txn", "expected", "printed", "difference"}. The check restarts from
+    each printed balance, so one edited line usually shows as two breaks (the edited
+    line and the line after it).
+    """
     breaks = []
     previous = opening
     for t in transactions:
-        if previous - t.debit + t.credit != t.balance:
-            breaks.append(t)
+        expected = previous - t.debit + t.credit
+        if expected != t.balance:
+            breaks.append({"txn": t, "expected": expected, "printed": t.balance, "difference": t.balance - expected})
         previous = t.balance
     return breaks
+
+
+def balance_breaks(opening: Decimal, transactions: list[Transaction]) -> list[Transaction]:
+    """The lines that do not add up (see balance_break_details)."""
+    return [b["txn"] for b in balance_break_details(opening, transactions)]

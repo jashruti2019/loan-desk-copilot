@@ -156,3 +156,13 @@ def test_calculated_facts_carry_their_working(with_fake_ai):
     assert working["New EMI (16% a year)"].endswith("10,547 (rounded to the rupee)")
     assert working["Net monthly income (median salary credit)"].startswith("Median")
     assert "days" in working["Average daily balance"]
+
+
+def test_alerts_in_the_result(with_fake_ai):
+    with_fake_ai()
+    application, slip, statement = load_d01()
+    assert analyse(application, slip, statement).alerts == []
+    result = analyse(application.model_copy(update={"declared_emis": []}), slip, statement)
+    [alert] = result.alerts
+    assert alert.kind == "hidden_emi" and "PINNACLE AUTO FINANCE" in alert.lines[0]
+    assert "FOIR with it: 23.54%; without it: 18.06%" in alert.lines[-1]

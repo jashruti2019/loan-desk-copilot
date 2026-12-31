@@ -40,6 +40,23 @@ export default function ApplicantDetail({ result, decision, onBack, onDecision }
         </section>
       </div>
 
+      {result.alerts.length > 0 && (
+        <div className="alerts">
+          {result.alerts.map((a) => (
+            <div key={a.kind} className="alert">
+              <h3>{a.title}</h3>
+              <ul>{a.lines.map((line, i) => <li key={i}>{linked(line)}</li>)}</ul>
+              {a.sources.length > 0 && (
+                <details>
+                  <summary>Show {a.sources.length} statement line{a.sources.length > 1 ? "s" : ""}</summary>
+                  {a.sources.map((s, i) => <SourceLine key={i} source={s} />)}
+                </details>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
       {result.warnings.length > 0 && <List title="Warnings" items={result.warnings} className="warning" />}
       {result.checks.length > 0 && <List title="Please check" items={result.checks} className="check" />}
 
