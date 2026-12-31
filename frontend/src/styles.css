@@ -21,3 +21,4 @@ tr.unknown td { background: #fff4e0; }
 .warning, .check { background: #fff4e0; border-left: 4px solid #b25e09; padding: 0 12px; margin: 12px 0; }
 .upload, .override { display: flex; flex-direction: column; gap: 8px; max-width: 480px; }
 .upload label, .override label { display: flex; flex-direction: column; gap: 4px; }
+.outdated { color: #9b1c1c; font-weight: bold; }

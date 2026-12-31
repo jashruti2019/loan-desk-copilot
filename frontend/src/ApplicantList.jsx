@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isOutdated } from "./decisions.js";
 
 const FILES = [
   { name: "application", label: "Application form", accept: ".json" },
@@ -7,7 +8,7 @@ const FILES = [
 ];
 
 // Screen 1: every applicant with where their file stands, plus an upload form.
-export default function ApplicantList({ samples, results, decisions, busyId, onAnalyse, onOpen, onUpload, onError }) {
+export default function ApplicantList({ samples, uploads, results, decisions, busyId, onAnalyse, onOpen, onUpload, onError }) {
   const [files, setFiles] = useState({});
 
   function upload() {
@@ -27,16 +28,17 @@ export default function ApplicantList({ samples, results, decisions, busyId, onA
           <tr><th>ID</th><th>Name</th><th>Loan</th><th>Copilot draft</th><th>Officer decision</th><th></th></tr>
         </thead>
         <tbody>
-          {samples.map((s) => {
+          {[...samples, ...uploads.map((u) => ({ id: u.applicant_id, name: u.applicant_name, upload: true }))].map((s) => {
             const result = results[s.id];
             const decision = decisions[s.id];
             return (
               <tr key={s.id}>
                 <td>{s.id}</td>
                 <td>{s.name}</td>
-                <td>{rupees(s.loan_amount)} / {s.tenure_months} months</td>
+                <td>{s.upload ? <span className="muted">uploaded</span> : <>{rupees(s.loan_amount)} / {s.tenure_months} months</>}</td>
                 <td>{result ? <Badge value={result.decision} /> : <span className="muted">Not analysed</span>}</td>
-                <td>{decision ? <OfficerStatus decision={decision} /> : <span className="muted">Pending</span>}</td>
+                <td>{decision ? <OfficerStatus decision={decision} outdated={isOutdated(decision, result)} />
+                              : <span className="muted">Pending</span>}</td>
                 <td>
                   {result
                     ? <button onClick={() => onOpen(s.id)}>Open</button>
@@ -71,11 +73,12 @@ export function Badge({ value }) {
   return <span className={`badge ${value.toLowerCase()}`}>{value}</span>;
 }
 
-function OfficerStatus({ decision }) {
+function OfficerStatus({ decision, outdated }) {
   return (
     <>
       <Badge value={decision.final_decision} />{" "}
       <span className="muted">{decision.action === "accept" ? "accepted draft" : "overrode draft"}</span>
+      {outdated && <span className="outdated"> outdated: draft changed</span>}
     </>
   );
 }

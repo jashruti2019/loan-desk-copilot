@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Badge } from "./ApplicantList.jsx";
+import { checkDecision, isOutdated, MIN_REASON, saveDecision } from "./decisions.js";
 
 // Screen 2: one applicant. The officer reads the draft, the findings and the facts,
 // then accepts the draft or overrides it with a reason.
@@ -7,7 +8,7 @@ export default function ApplicantDetail({ result, decision, onBack, onDecision }
   return (
     <>
       <button onClick={onBack}>&larr; Back to applicants</button>
-      <h2>{result.applicant_name} {result.applicant_id && <span className="muted">({result.applicant_id})</span>}</h2>
+      <h2>{result.applicant_name} <span className="muted">({result.applicant_id})</span></h2>
 
       <div className="columns">
         <section>
@@ -65,38 +66,30 @@ function OfficerDecisionForm({ result, decision, onDecision }) {
   const [error, setError] = useState("");
   const others = ["APPROVE", "REJECT", "REFER"].filter((d) => d !== result.decision);
 
-  async function send(action) {
+  function send(action) {
+    const final = action === "accept" ? result.decision : finalDecision;
+    const problem = action === "override" && !finalDecision ? "Choose the new decision."
+      : checkDecision(result, action, final, reason);
+    if (problem) { setError(problem); return; }
     setError("");
-    if (action === "override" && (!finalDecision || reason.trim().length < 10)) {
-      setError("Choose a decision and give a reason of at least 10 characters.");
-      return;
-    }
-    const body = {
-      applicant_id: result.applicant_id || "upload", applicant_name: result.applicant_name,
-      draft_decision: result.decision, action,
-      final_decision: action === "accept" ? result.decision : finalDecision, reason,
-    };
-    const response = await fetch("/api/decisions", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
-    });
-    const saved = await response.json();
-    if (!response.ok) {
-      setError(typeof saved.detail === "string" ? saved.detail : saved.detail.map((d) => d.msg).join("; "));
-      return;
-    }
-    onDecision(saved);
+    onDecision(saveDecision(window.localStorage, result, action, final, reason));
     setMode(null); setReason(""); setFinalDecision("");
   }
 
   return (
     <>
       <h3>Officer decision</h3>
+      <p className="muted small">Saved in this browser only.</p>
       {decision && (
         <p>
           Recorded: <Badge value={decision.final_decision} />{" "}
           {decision.action === "accept" ? "draft accepted" : `draft overridden: "${decision.reason}"`}
           <span className="muted small"> ({decision.decided_at})</span>
         </p>
+      )}
+      {isOutdated(decision, result) && (
+        <p className="outdated">Outdated: this decision was recorded for an earlier draft
+          ({decision.draft_decision}). The file was analysed again and the draft changed. Please decide again.</p>
       )}
       {mode !== "override" ? (
         <p>
@@ -111,7 +104,7 @@ function OfficerDecisionForm({ result, decision, onDecision }) {
               {others.map((d) => <option key={d}>{d}</option>)}
             </select>
           </label>
-          <label>Reason (required)
+          <label>Reason (required, at least {MIN_REASON} characters)
             <textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)}
                       placeholder="Why the draft is not right for this file" />
           </label>
