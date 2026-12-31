@@ -1,0 +1,2646 @@
+{
+ "saved_at": "2026-12-31 18:14",
+ "version": "frozen-before-test (3f3a351)",
+ "result": {
+  "applicant_id": "D06",
+  "applicant_name": "Arjun Mehta",
+  "decision": "REJECT",
+  "facts": [
+   {
+    "name": "Net monthly income (median salary credit)",
+    "value": "Rs 40,000.00",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "03 Jun 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 59,800.00 LTD-SALARY-JUN26"
+     },
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "01 Jul 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 69,361.06 LTD-SALARY-JUL26"
+     },
+     {
+      "document": "bank_statement",
+      "page": 2,
+      "line_text": "03 Aug 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 78,672.94 LTD-SALARY-AUG26"
+     },
+     {
+      "document": "bank_statement",
+      "page": 2,
+      "line_text": "02 Sep 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 88,655.46 LTD-SALARY-SEP26"
+     },
+     {
+      "document": "bank_statement",
+      "page": 3,
+      "line_text": "01 Oct 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 98,645.91 LTD-SALARY-OCT26"
+     },
+     {
+      "document": "bank_statement",
+      "page": 3,
+      "line_text": "03 Nov 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 107,344.07 LTD-SALARY-NOV26"
+     }
+    ],
+    "note": "Salary by month: 2026-06: 40,000.00, 2026-07: 40,000.00, 2026-08: 40,000.00, 2026-09: 40,000.00, 2026-10: 40,000.00, 2026-11: 40,000.00",
+    "working": "Median of the monthly salary totals (2026-06: 40,000, 2026-07: 40,000, 2026-08: 40,000, 2026-09: 40,000, 2026-10: 40,000, 2026-11: 40,000) = 40,000"
+   },
+   {
+    "name": "Salary slip net pay",
+    "value": "Rs 40,000.00",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "salary_slip",
+      "page": 1,
+      "line_text": "NET SALARY PAYABLE (A - B): INR 40,000.00"
+     }
+    ],
+    "note": "",
+    "working": ""
+   },
+   {
+    "name": "Existing EMIs (statement + declared elsewhere)",
+    "value": "Rs 14,500.00",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "04 Jun 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 54,800.00"
+     },
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "04 Jul 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 63,361.06"
+     },
+     {
+      "document": "bank_statement",
+      "page": 2,
+      "line_text": "04 Aug 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 71,672.94"
+     },
+     {
+      "document": "bank_statement",
+      "page": 2,
+      "line_text": "04 Sep 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 82,655.46"
+     },
+     {
+      "document": "bank_statement",
+      "page": 3,
+      "line_text": "04 Oct 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 91,575.91"
+     },
+     {
+      "document": "bank_statement",
+      "page": 3,
+      "line_text": "04 Nov 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 102,080.07"
+     },
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "08 Jun 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 37,522.00"
+     },
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "08 Jul 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 46,636.06"
+     },
+     {
+      "document": "bank_statement",
+      "page": 2,
+      "line_text": "08 Aug 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 54,867.94"
+     },
+     {
+      "document": "bank_statement",
+      "page": 2,
+      "line_text": "08 Sep 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 65,377.46"
+     },
+     {
+      "document": "bank_statement",
+      "page": 3,
+      "line_text": "08 Oct 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 76,075.91"
+     },
+     {
+      "document": "bank_statement",
+      "page": 3,
+      "line_text": "08 Nov 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 86,580.07"
+     }
+    ],
+    "note": "HEARTH APPLIANCES FINANCE (Rs 5,000.00 a month); QUICKRUPEE FINTECH PVT (Rs 9,500.00 a month)",
+    "working": "5,000 (HEARTH APPLIANCES FINANCE) + 9,500 (QUICKRUPEE FINTECH PVT) = 14,500"
+   },
+   {
+    "name": "New EMI (16% a year)",
+    "value": "Rs 7,031.00",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "application",
+      "page": null,
+      "line_text": "Loan Rs 2,00,000.00 over 36 months"
+     }
+    ],
+    "note": "",
+    "working": "EMI = P x r x (1+r)^n / ((1+r)^n - 1), with P = 2,00,000, r = 16% / 12 = 1.3333% a month, n = 36 months = 7,031 (rounded to the rupee)"
+   },
+   {
+    "name": "FOIR",
+    "value": "53.83%",
+    "status": "ok",
+    "sources": [],
+    "note": "",
+    "working": "(5,000 + 9,500 + 7,031) / 40,000 = 53.83%   (existing EMIs + new EMI) / monthly income"
+   },
+   {
+    "name": "Average daily balance",
+    "value": "Rs 59,779.33",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "B/F OPENING BALANCE 19,800.00"
+     }
+    ],
+    "note": "",
+    "working": "Mean of the closing balance on each of the 183 days from 2026-06-01 to 2026-11-30 (days without a transaction keep the previous balance) = 59,779.33"
+   },
+   {
+    "name": "Bounces",
+    "value": "0",
+    "status": "ok",
+    "sources": [],
+    "note": "",
+    "working": ""
+   },
+   {
+    "name": "Months covered",
+    "value": "2026-06, 2026-07, 2026-08, 2026-09, 2026-10, 2026-11",
+    "status": "ok",
+    "sources": [],
+    "note": "",
+    "working": ""
+   },
+   {
+    "name": "Identity check (form, slip, statement)",
+    "value": "Names and account digits match",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "application",
+      "page": null,
+      "line_text": "Name: Arjun Mehta"
+     },
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "Account holder: Arjun Mehta, account 3300614478"
+     },
+     {
+      "document": "salary_slip",
+      "page": null,
+      "line_text": "Employee: Arjun Mehta, account ending 4478"
+     }
+    ],
+    "note": "",
+    "working": ""
+   },
+   {
+    "name": "Running-balance breaks",
+    "value": "0",
+    "status": "ok",
+    "sources": [],
+    "note": "",
+    "working": ""
+   }
+  ],
+  "rules": [
+   {
+    "rule_id": "R1",
+    "title": "Net income at least Rs 25,000",
+    "status": "PASS",
+    "if_failed": "REJECT",
+    "detail": "Net monthly income Rs 40,000.00 >= Rs 25,000.00."
+   },
+   {
+    "rule_id": "R2",
+    "title": "FOIR at most 50%",
+    "status": "FAIL",
+    "if_failed": "REJECT",
+    "detail": "FOIR 53.83% > 50%."
+   },
+   {
+    "rule_id": "R3",
+    "title": "At most 2 bounces in 6 months",
+    "status": "PASS",
+    "if_failed": "REJECT",
+    "detail": "0 bounce(s) found; limit 2."
+   },
+   {
+    "rule_id": "R4",
+    "title": "Average balance at least 1 new EMI",
+    "status": "PASS",
+    "if_failed": "REFER",
+    "detail": "Average daily balance Rs 59,779.33 >= new EMI Rs 7,031.00."
+   },
+   {
+    "rule_id": "R5",
+    "title": "Salary slip matches bank salary within 5%",
+    "status": "PASS",
+    "if_failed": "REFER",
+    "detail": "Slip net pay Rs 40,000.00 vs bank salary Rs 40,000.00: 0.00% apart."
+   },
+   {
+    "rule_id": "R6",
+    "title": "6 full months of statements",
+    "status": "PASS",
+    "if_failed": "REFER",
+    "detail": "Needed 2026-06, 2026-07, 2026-08, 2026-09, 2026-10, 2026-11. All present."
+   },
+   {
+    "rule_id": "R7",
+    "title": "Running balances add up",
+    "status": "PASS",
+    "if_failed": "REFER",
+    "detail": "Every line adds up."
+   },
+   {
+    "rule_id": "R8",
+    "title": "All EMIs in the statement were declared",
+    "status": "FAIL",
+    "if_failed": "REFER",
+    "detail": "Not declared: QUICKRUPEE FINTECH PVT (Rs 9,500.00 a month)."
+   }
+  ],
+  "note": {
+   "text": "Recommendation: REJECT. The FOIR of 53.83% exceeds the 50% limit (R2). An undeclared EMI of QUICKRUPEE FINTECH PVT Rs 9,500.00 a month was found in the statement (R8). The applicant has a net monthly income of Rs 40,000.00, FOIR 53.83%, average daily balance Rs 59,779.33 and 0 bounces. Final decision rests with the credit officer.",
+   "written_by": "ai",
+   "check_problems": []
+  },
+  "warnings": [],
+  "checks": [],
+  "alerts": [
+   {
+    "kind": "hidden_emi",
+    "title": "EMI in the statement not declared (R8)",
+    "lines": [
+     "QUICKRUPEE FINTECH PVT: Rs 9,500.00 a month in the statement, not on the application form",
+     "FOIR with it: 53.83%; without it: 30.08%"
+    ],
+    "sources": [
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "08 Jun 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 37,522.00"
+     },
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "08 Jul 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 46,636.06"
+     },
+     {
+      "document": "bank_statement",
+      "page": 2,
+      "line_text": "08 Aug 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 54,867.94"
+     },
+     {
+      "document": "bank_statement",
+      "page": 2,
+      "line_text": "08 Sep 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 65,377.46"
+     },
+     {
+      "document": "bank_statement",
+      "page": 3,
+      "line_text": "08 Oct 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 76,075.91"
+     },
+     {
+      "document": "bank_statement",
+      "page": 3,
+      "line_text": "08 Nov 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 86,580.07"
+     }
+    ]
+   }
+  ],
+  "suggestion": null,
+  "key_facts": {
+   "monthly_income": "40000.00",
+   "slip_net_pay": "40000.00",
+   "existing_emis_total": "14500.00",
+   "new_emi": "7031",
+   "foir_percent": "53.83",
+   "average_balance": "59779.33",
+   "bounce_count": 0,
+   "months_covered": [
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "balance_breaks": 0,
+   "undeclared_emis": [
+    "QUICKRUPEE FINTECH PVT"
+   ]
+  },
+  "transactions": [
+   {
+    "index": 0,
+    "date": "2026-06-03",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-JUN26",
+    "debit": "0",
+    "credit": "40000.00",
+    "balance": "59800.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "03 Jun 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 59,800.00 LTD-SALARY-JUN26"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 1,
+    "date": "2026-06-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0",
+    "balance": "54800.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "04 Jun 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 54,800.00"
+    },
+    "label": "emi",
+    "lender": "HEARTH APPLIANCES FINANCE"
+   },
+   {
+    "index": 2,
+    "date": "2026-06-04",
+    "narration": "TO UPI RAJ AUTO STAND 481597082643",
+    "debit": "398.00",
+    "credit": "0",
+    "balance": "54402.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "04 Jun 2026 TO UPI RAJ AUTO STAND 481597082643 398.00 DR 54,402.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 3,
+    "date": "2026-06-05",
+    "narration": "TO UPI CITY MEDICOS 941629821539",
+    "debit": "289.00",
+    "credit": "0",
+    "balance": "54113.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "05 Jun 2026 TO UPI CITY MEDICOS 941629821539 289.00 DR 54,113.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 4,
+    "date": "2026-06-06",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 911856239313",
+    "debit": "6000.00",
+    "credit": "0",
+    "balance": "48113.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "06 Jun 2026 TO UPI RAMESH PROPERTIES RENT 911856239313 6,000.00 DR 48,113.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 5,
+    "date": "2026-06-06",
+    "narration": "TO UPI GREEN LEAF VEGETABLES 406404042870",
+    "debit": "592.00",
+    "credit": "0",
+    "balance": "47521.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "06 Jun 2026 TO UPI GREEN LEAF VEGETABLES 406404042870 592.00 DR 47,521.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 6,
+    "date": "2026-06-07",
+    "narration": "TO UPI FRESHMART GROCERS 826046287257",
+    "debit": "499.00",
+    "credit": "0",
+    "balance": "47022.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "07 Jun 2026 TO UPI FRESHMART GROCERS 826046287257 499.00 DR 47,022.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 7,
+    "date": "2026-06-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0",
+    "balance": "37522.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "08 Jun 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 37,522.00"
+    },
+    "label": "emi",
+    "lender": "QUICKRUPEE FINTECH PVT"
+   },
+   {
+    "index": 8,
+    "date": "2026-06-08",
+    "narration": "TO UPI METRO CAFE 190130840140",
+    "debit": "515.00",
+    "credit": "0",
+    "balance": "37007.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "08 Jun 2026 TO UPI METRO CAFE 190130840140 515.00 DR 37,007.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 9,
+    "date": "2026-06-10",
+    "narration": "TO UPI MANOJ DAIRY 732913403120",
+    "debit": "652.00",
+    "credit": "0",
+    "balance": "36355.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "10 Jun 2026 TO UPI MANOJ DAIRY 732913403120 652.00 DR 36,355.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 10,
+    "date": "2026-06-11",
+    "narration": "TO UPI FRESHMART GROCERS 517010168081",
+    "debit": "322.00",
+    "credit": "0",
+    "balance": "36033.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "11 Jun 2026 TO UPI FRESHMART GROCERS 517010168081 322.00 DR 36,033.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 11,
+    "date": "2026-06-12",
+    "narration": "ATW-427460XXXXXX5374-ZZ ATM C99",
+    "debit": "1500.00",
+    "credit": "0",
+    "balance": "34533.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "12 Jun 2026 ATW-427460XXXXXX5374-ZZ ATM C99 1,500.00 DR 34,533.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 12,
+    "date": "2026-06-13",
+    "narration": "BBPS-STATE POWER DISCOM-CA339670711",
+    "debit": "1263.00",
+    "credit": "0",
+    "balance": "33270.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "13 Jun 2026 BBPS-STATE POWER DISCOM-CA339670711 1,263.00 DR 33,270.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 13,
+    "date": "2026-06-13",
+    "narration": "TO UPI METRO CAFE 797732084371",
+    "debit": "743.00",
+    "credit": "0",
+    "balance": "32527.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "13 Jun 2026 TO UPI METRO CAFE 797732084371 743.00 DR 32,527.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 14,
+    "date": "2026-06-20",
+    "narration": "TO UPI METRO CAFE 150711229823",
+    "debit": "598.00",
+    "credit": "0",
+    "balance": "31929.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "20 Jun 2026 TO UPI METRO CAFE 150711229823 598.00 DR 31,929.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 15,
+    "date": "2026-06-20",
+    "narration": "POS 470010XXXXXX5010 STYLEHUB FASHION",
+    "debit": "1357.63",
+    "credit": "0",
+    "balance": "30571.37",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "20 Jun 2026 POS 470010XXXXXX5010 STYLEHUB FASHION 1,357.63 DR 30,571.37"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 16,
+    "date": "2026-06-22",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 914655221101",
+    "debit": "299.00",
+    "credit": "0",
+    "balance": "30272.37",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "22 Jun 2026 TO UPI SKYLINE MOBILE RECHARGE 914655221101 299.00 DR 30,272.37"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 17,
+    "date": "2026-06-24",
+    "narration": "TO UPI QUICKBITE FOODS 235447068293",
+    "debit": "576.00",
+    "credit": "0",
+    "balance": "29696.37",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "24 Jun 2026 TO UPI QUICKBITE FOODS 235447068293 576.00 DR 29,696.37"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 18,
+    "date": "2026-06-27",
+    "narration": "BY UPI FRIEND SPLIT REPAY 804054194082",
+    "debit": "0",
+    "credit": "1199.00",
+    "balance": "30895.37",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "27 Jun 2026 BY UPI FRIEND SPLIT REPAY 804054194082 1,199.00 CR 30,895.37"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 19,
+    "date": "2026-06-27",
+    "narration": "TO UPI RAJ AUTO STAND 504425519849",
+    "debit": "683.00",
+    "credit": "0",
+    "balance": "30212.37",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "27 Jun 2026 TO UPI RAJ AUTO STAND 504425519849 683.00 DR 30,212.37"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 20,
+    "date": "2026-06-28",
+    "narration": "TO UPI CITY MEDICOS 211095701426",
+    "debit": "423.00",
+    "credit": "0",
+    "balance": "29789.37",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "28 Jun 2026 TO UPI CITY MEDICOS 211095701426 423.00 DR 29,789.37"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 21,
+    "date": "2026-06-30",
+    "narration": "SB INTEREST CREDIT",
+    "debit": "0",
+    "credit": "231.69",
+    "balance": "30021.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "30 Jun 2026 SB INTEREST CREDIT 231.69 CR 30,021.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 22,
+    "date": "2026-06-30",
+    "narration": "TO UPI GREEN LEAF VEGETABLES 705928833000",
+    "debit": "660.00",
+    "credit": "0",
+    "balance": "29361.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "30 Jun 2026 TO UPI GREEN LEAF VEGETABLES 705928833000 660.00 DR 29,361.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 23,
+    "date": "2026-07-01",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-JUL26",
+    "debit": "0",
+    "credit": "40000.00",
+    "balance": "69361.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "01 Jul 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 69,361.06 LTD-SALARY-JUL26"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 24,
+    "date": "2026-07-03",
+    "narration": "ATW-495932XXXXXX8962-ZZ ATM C18",
+    "debit": "1000.00",
+    "credit": "0",
+    "balance": "68361.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "03 Jul 2026 ATW-495932XXXXXX8962-ZZ ATM C18 1,000.00 DR 68,361.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 25,
+    "date": "2026-07-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0",
+    "balance": "63361.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "04 Jul 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 63,361.06"
+    },
+    "label": "emi",
+    "lender": "HEARTH APPLIANCES FINANCE"
+   },
+   {
+    "index": 26,
+    "date": "2026-07-04",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 137889353643",
+    "debit": "6000.00",
+    "credit": "0",
+    "balance": "57361.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "04 Jul 2026 TO UPI RAMESH PROPERTIES RENT 137889353643 6,000.00 DR 57,361.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 27,
+    "date": "2026-07-04",
+    "narration": "TO UPI SUNRISE BAKERY 395282771728",
+    "debit": "244.00",
+    "credit": "0",
+    "balance": "57117.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "04 Jul 2026 TO UPI SUNRISE BAKERY 395282771728 244.00 DR 57,117.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 28,
+    "date": "2026-07-04",
+    "narration": "TO UPI RAJ AUTO STAND 988335239225",
+    "debit": "380.00",
+    "credit": "0",
+    "balance": "56737.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "04 Jul 2026 TO UPI RAJ AUTO STAND 988335239225 380.00 DR 56,737.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 29,
+    "date": "2026-07-05",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 850726264460",
+    "debit": "272.00",
+    "credit": "0",
+    "balance": "56465.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "05 Jul 2026 TO UPI ANNAPURNA TIFFIN SERVICE 850726264460 272.00 DR 56,465.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 30,
+    "date": "2026-07-05",
+    "narration": "TO UPI RAJ AUTO STAND 279368618081",
+    "debit": "329.00",
+    "credit": "0",
+    "balance": "56136.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "05 Jul 2026 TO UPI RAJ AUTO STAND 279368618081 329.00 DR 56,136.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 31,
+    "date": "2026-07-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0",
+    "balance": "46636.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "08 Jul 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 46,636.06"
+    },
+    "label": "emi",
+    "lender": "QUICKRUPEE FINTECH PVT"
+   },
+   {
+    "index": 32,
+    "date": "2026-07-10",
+    "narration": "TO UPI CITY MEDICOS 362241791770",
+    "debit": "480.00",
+    "credit": "0",
+    "balance": "46156.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "10 Jul 2026 TO UPI CITY MEDICOS 362241791770 480.00 DR 46,156.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 33,
+    "date": "2026-07-13",
+    "narration": "TO UPI MANOJ DAIRY 615379416985",
+    "debit": "529.00",
+    "credit": "0",
+    "balance": "45627.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "13 Jul 2026 TO UPI MANOJ DAIRY 615379416985 529.00 DR 45,627.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 34,
+    "date": "2026-07-14",
+    "narration": "BBPS-STATE POWER DISCOM-CA530747414",
+    "debit": "2348.00",
+    "credit": "0",
+    "balance": "43279.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "14 Jul 2026 BBPS-STATE POWER DISCOM-CA530747414 2,348.00 DR 43,279.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 35,
+    "date": "2026-07-14",
+    "narration": "TO UPI MANOJ DAIRY 521179644432",
+    "debit": "382.00",
+    "credit": "0",
+    "balance": "42897.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "14 Jul 2026 TO UPI MANOJ DAIRY 521179644432 382.00 DR 42,897.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 36,
+    "date": "2026-07-14",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 101948728483",
+    "debit": "397.00",
+    "credit": "0",
+    "balance": "42500.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "14 Jul 2026 TO UPI ANNAPURNA TIFFIN SERVICE 101948728483 397.00 DR 42,500.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 37,
+    "date": "2026-07-17",
+    "narration": "TO UPI METRO CAFE 709761138617",
+    "debit": "437.00",
+    "credit": "0",
+    "balance": "42063.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "17 Jul 2026 TO UPI METRO CAFE 709761138617 437.00 DR 42,063.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 38,
+    "date": "2026-07-18",
+    "narration": "TO UPI SUNRISE BAKERY 103944899549",
+    "debit": "572.00",
+    "credit": "0",
+    "balance": "41491.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "18 Jul 2026 TO UPI SUNRISE BAKERY 103944899549 572.00 DR 41,491.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 39,
+    "date": "2026-07-20",
+    "narration": "TO UPI RAJ AUTO STAND 119278414725",
+    "debit": "244.00",
+    "credit": "0",
+    "balance": "41247.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "20 Jul 2026 TO UPI RAJ AUTO STAND 119278414725 244.00 DR 41,247.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 40,
+    "date": "2026-07-23",
+    "narration": "BY UPI FRIEND SPLIT REPAY 769467002266",
+    "debit": "0",
+    "credit": "1167.00",
+    "balance": "42414.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "23 Jul 2026 BY UPI FRIEND SPLIT REPAY 769467002266 1,167.00 CR 42,414.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 41,
+    "date": "2026-07-23",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 726820024292",
+    "debit": "299.00",
+    "credit": "0",
+    "balance": "42115.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "23 Jul 2026 TO UPI SKYLINE MOBILE RECHARGE 726820024292 299.00 DR 42,115.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 42,
+    "date": "2026-07-25",
+    "narration": "TO UPI RAJ AUTO STAND 422601660137",
+    "debit": "476.00",
+    "credit": "0",
+    "balance": "41639.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "25 Jul 2026 TO UPI RAJ AUTO STAND 422601660137 476.00 DR 41,639.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 43,
+    "date": "2026-07-25",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 429103158382",
+    "debit": "355.00",
+    "credit": "0",
+    "balance": "41284.06",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "25 Jul 2026 TO UPI ANNAPURNA TIFFIN SERVICE 429103158382 355.00 DR 41,284.06"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 44,
+    "date": "2026-07-25",
+    "narration": "POS 486474XXXXXX8787 STYLEHUB FASHION",
+    "debit": "955.12",
+    "credit": "0",
+    "balance": "40328.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "25 Jul 2026 POS 486474XXXXXX8787 STYLEHUB FASHION 955.12 DR 40,328.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 45,
+    "date": "2026-07-27",
+    "narration": "TO UPI SUNRISE BAKERY 317363871943",
+    "debit": "414.00",
+    "credit": "0",
+    "balance": "39914.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "27 Jul 2026 TO UPI SUNRISE BAKERY 317363871943 414.00 DR 39,914.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 46,
+    "date": "2026-07-28",
+    "narration": "TO UPI SHREE GANESH KIRANA 893195777447",
+    "debit": "246.00",
+    "credit": "0",
+    "balance": "39668.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "28 Jul 2026 TO UPI SHREE GANESH KIRANA 893195777447 246.00 DR 39,668.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 47,
+    "date": "2026-07-29",
+    "narration": "TO UPI MANOJ DAIRY 189966462838",
+    "debit": "520.00",
+    "credit": "0",
+    "balance": "39148.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "29 Jul 2026 TO UPI MANOJ DAIRY 189966462838 520.00 DR 39,148.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 48,
+    "date": "2026-07-31",
+    "narration": "TO UPI METRO CAFE 653930041483",
+    "debit": "476.00",
+    "credit": "0",
+    "balance": "38672.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "31 Jul 2026 TO UPI METRO CAFE 653930041483 476.00 DR 38,672.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 49,
+    "date": "2026-08-03",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-AUG26",
+    "debit": "0",
+    "credit": "40000.00",
+    "balance": "78672.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "03 Aug 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 78,672.94 LTD-SALARY-AUG26"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 50,
+    "date": "2026-08-03",
+    "narration": "ATW-498771XXXXXX4872-ZZ ATM C31",
+    "debit": "2000.00",
+    "credit": "0",
+    "balance": "76672.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "03 Aug 2026 ATW-498771XXXXXX4872-ZZ ATM C31 2,000.00 DR 76,672.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 51,
+    "date": "2026-08-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0",
+    "balance": "71672.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "04 Aug 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 71,672.94"
+    },
+    "label": "emi",
+    "lender": "HEARTH APPLIANCES FINANCE"
+   },
+   {
+    "index": 52,
+    "date": "2026-08-05",
+    "narration": "TO UPI GREEN LEAF VEGETABLES 405730753142",
+    "debit": "322.00",
+    "credit": "0",
+    "balance": "71350.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "05 Aug 2026 TO UPI GREEN LEAF VEGETABLES 405730753142 322.00 DR 71,350.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 53,
+    "date": "2026-08-06",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 442364508902",
+    "debit": "6000.00",
+    "credit": "0",
+    "balance": "65350.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "06 Aug 2026 TO UPI RAMESH PROPERTIES RENT 442364508902 6,000.00 DR 65,350.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 54,
+    "date": "2026-08-07",
+    "narration": "TO UPI FRESHMART GROCERS 821970820395",
+    "debit": "639.00",
+    "credit": "0",
+    "balance": "64711.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "07 Aug 2026 TO UPI FRESHMART GROCERS 821970820395 639.00 DR 64,711.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 55,
+    "date": "2026-08-07",
+    "narration": "TO UPI CITY MEDICOS 591929601508",
+    "debit": "344.00",
+    "credit": "0",
+    "balance": "64367.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "07 Aug 2026 TO UPI CITY MEDICOS 591929601508 344.00 DR 64,367.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 56,
+    "date": "2026-08-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0",
+    "balance": "54867.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "08 Aug 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 54,867.94"
+    },
+    "label": "emi",
+    "lender": "QUICKRUPEE FINTECH PVT"
+   },
+   {
+    "index": 57,
+    "date": "2026-08-08",
+    "narration": "TO UPI QUICKBITE FOODS 550144771997",
+    "debit": "316.00",
+    "credit": "0",
+    "balance": "54551.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "08 Aug 2026 TO UPI QUICKBITE FOODS 550144771997 316.00 DR 54,551.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 58,
+    "date": "2026-08-14",
+    "narration": "TO UPI RAJ AUTO STAND 552790822417",
+    "debit": "660.00",
+    "credit": "0",
+    "balance": "53891.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "14 Aug 2026 TO UPI RAJ AUTO STAND 552790822417 660.00 DR 53,891.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 59,
+    "date": "2026-08-15",
+    "narration": "TO UPI SHREE GANESH KIRANA 820151617123",
+    "debit": "308.00",
+    "credit": "0",
+    "balance": "53583.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "15 Aug 2026 TO UPI SHREE GANESH KIRANA 820151617123 308.00 DR 53,583.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 60,
+    "date": "2026-08-15",
+    "narration": "TO UPI CITY MEDICOS 585655080082",
+    "debit": "504.00",
+    "credit": "0",
+    "balance": "53079.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "15 Aug 2026 TO UPI CITY MEDICOS 585655080082 504.00 DR 53,079.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 61,
+    "date": "2026-08-16",
+    "narration": "TO UPI CITY MEDICOS 244049912883",
+    "debit": "454.00",
+    "credit": "0",
+    "balance": "52625.94",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "16 Aug 2026 TO UPI CITY MEDICOS 244049912883 454.00 DR 52,625.94"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 62,
+    "date": "2026-08-16",
+    "narration": "POS 452565XXXXXX1960 STYLEHUB FASHION",
+    "debit": "1516.48",
+    "credit": "0",
+    "balance": "51109.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "16 Aug 2026 POS 452565XXXXXX1960 STYLEHUB FASHION 1,516.48 DR 51,109.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 63,
+    "date": "2026-08-17",
+    "narration": "BBPS-STATE POWER DISCOM-CA797801251",
+    "debit": "1517.00",
+    "credit": "0",
+    "balance": "49592.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "17 Aug 2026 BBPS-STATE POWER DISCOM-CA797801251 1,517.00 DR 49,592.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 64,
+    "date": "2026-08-18",
+    "narration": "BY UPI FRIEND SPLIT REPAY 529433631560",
+    "debit": "0",
+    "credit": "2163.00",
+    "balance": "51755.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "18 Aug 2026 BY UPI FRIEND SPLIT REPAY 529433631560 2,163.00 CR 51,755.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 65,
+    "date": "2026-08-21",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 670799496139",
+    "debit": "599.00",
+    "credit": "0",
+    "balance": "51156.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "21 Aug 2026 TO UPI SKYLINE MOBILE RECHARGE 670799496139 599.00 DR 51,156.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 66,
+    "date": "2026-08-21",
+    "narration": "TO UPI FRESHMART GROCERS 542641960943",
+    "debit": "733.00",
+    "credit": "0",
+    "balance": "50423.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "21 Aug 2026 TO UPI FRESHMART GROCERS 542641960943 733.00 DR 50,423.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 67,
+    "date": "2026-08-21",
+    "narration": "TO UPI SUNRISE BAKERY 116475613040",
+    "debit": "472.00",
+    "credit": "0",
+    "balance": "49951.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "21 Aug 2026 TO UPI SUNRISE BAKERY 116475613040 472.00 DR 49,951.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 68,
+    "date": "2026-08-24",
+    "narration": "TO UPI MANOJ DAIRY 622165852995",
+    "debit": "342.00",
+    "credit": "0",
+    "balance": "49609.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "24 Aug 2026 TO UPI MANOJ DAIRY 622165852995 342.00 DR 49,609.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 69,
+    "date": "2026-08-24",
+    "narration": "TO UPI RAJ AUTO STAND 371052246567",
+    "debit": "339.00",
+    "credit": "0",
+    "balance": "49270.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "24 Aug 2026 TO UPI RAJ AUTO STAND 371052246567 339.00 DR 49,270.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 70,
+    "date": "2026-08-26",
+    "narration": "TO UPI SUNRISE BAKERY 151960122341",
+    "debit": "615.00",
+    "credit": "0",
+    "balance": "48655.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "26 Aug 2026 TO UPI SUNRISE BAKERY 151960122341 615.00 DR 48,655.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 71,
+    "date": "2026-09-02",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-SEP26",
+    "debit": "0",
+    "credit": "40000.00",
+    "balance": "88655.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "02 Sep 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 88,655.46 LTD-SALARY-SEP26"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 72,
+    "date": "2026-09-03",
+    "narration": "ATW-490573XXXXXX3442-ZZ ATM C79",
+    "debit": "1000.00",
+    "credit": "0",
+    "balance": "87655.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "03 Sep 2026 ATW-490573XXXXXX3442-ZZ ATM C79 1,000.00 DR 87,655.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 73,
+    "date": "2026-09-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0",
+    "balance": "82655.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "04 Sep 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 82,655.46"
+    },
+    "label": "emi",
+    "lender": "HEARTH APPLIANCES FINANCE"
+   },
+   {
+    "index": 74,
+    "date": "2026-09-04",
+    "narration": "TO UPI FRESHMART GROCERS 334237356171",
+    "debit": "387.00",
+    "credit": "0",
+    "balance": "82268.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "04 Sep 2026 TO UPI FRESHMART GROCERS 334237356171 387.00 DR 82,268.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 75,
+    "date": "2026-09-04",
+    "narration": "TO UPI FRESHMART GROCERS 708779044123",
+    "debit": "511.00",
+    "credit": "0",
+    "balance": "81757.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "04 Sep 2026 TO UPI FRESHMART GROCERS 708779044123 511.00 DR 81,757.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 76,
+    "date": "2026-09-05",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 713249868174",
+    "debit": "6000.00",
+    "credit": "0",
+    "balance": "75757.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "05 Sep 2026 TO UPI RAMESH PROPERTIES RENT 713249868174 6,000.00 DR 75,757.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 77,
+    "date": "2026-09-05",
+    "narration": "TO UPI METRO CAFE 762635097563",
+    "debit": "339.00",
+    "credit": "0",
+    "balance": "75418.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "05 Sep 2026 TO UPI METRO CAFE 762635097563 339.00 DR 75,418.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 78,
+    "date": "2026-09-07",
+    "narration": "TO UPI RAJ AUTO STAND 852493720587",
+    "debit": "541.00",
+    "credit": "0",
+    "balance": "74877.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "07 Sep 2026 TO UPI RAJ AUTO STAND 852493720587 541.00 DR 74,877.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 79,
+    "date": "2026-09-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0",
+    "balance": "65377.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "08 Sep 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 65,377.46"
+    },
+    "label": "emi",
+    "lender": "QUICKRUPEE FINTECH PVT"
+   },
+   {
+    "index": 80,
+    "date": "2026-09-09",
+    "narration": "TO UPI SHREE GANESH KIRANA 796181120841",
+    "debit": "405.00",
+    "credit": "0",
+    "balance": "64972.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "09 Sep 2026 TO UPI SHREE GANESH KIRANA 796181120841 405.00 DR 64,972.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 81,
+    "date": "2026-09-10",
+    "narration": "TO UPI QUICKBITE FOODS 108901504899",
+    "debit": "367.00",
+    "credit": "0",
+    "balance": "64605.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "10 Sep 2026 TO UPI QUICKBITE FOODS 108901504899 367.00 DR 64,605.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 82,
+    "date": "2026-09-10",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 875427216652",
+    "debit": "378.00",
+    "credit": "0",
+    "balance": "64227.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "10 Sep 2026 TO UPI ANNAPURNA TIFFIN SERVICE 875427216652 378.00 DR 64,227.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 83,
+    "date": "2026-09-10",
+    "narration": "TO UPI MANOJ DAIRY 820726006289",
+    "debit": "507.00",
+    "credit": "0",
+    "balance": "63720.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "10 Sep 2026 TO UPI MANOJ DAIRY 820726006289 507.00 DR 63,720.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 84,
+    "date": "2026-09-11",
+    "narration": "BY UPI FRIEND SPLIT REPAY 500755918055",
+    "debit": "0",
+    "credit": "1765.00",
+    "balance": "65485.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "11 Sep 2026 BY UPI FRIEND SPLIT REPAY 500755918055 1,765.00 CR 65,485.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 85,
+    "date": "2026-09-11",
+    "narration": "TO UPI METRO CAFE 835316694200",
+    "debit": "211.00",
+    "credit": "0",
+    "balance": "65274.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "11 Sep 2026 TO UPI METRO CAFE 835316694200 211.00 DR 65,274.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 86,
+    "date": "2026-09-11",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 277218748445",
+    "debit": "218.00",
+    "credit": "0",
+    "balance": "65056.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "11 Sep 2026 TO UPI ANNAPURNA TIFFIN SERVICE 277218748445 218.00 DR 65,056.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 87,
+    "date": "2026-09-13",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 811554491388",
+    "debit": "206.00",
+    "credit": "0",
+    "balance": "64850.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "13 Sep 2026 TO UPI ANNAPURNA TIFFIN SERVICE 811554491388 206.00 DR 64,850.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 88,
+    "date": "2026-09-14",
+    "narration": "TO UPI METRO CAFE 100189351213",
+    "debit": "203.00",
+    "credit": "0",
+    "balance": "64647.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "14 Sep 2026 TO UPI METRO CAFE 100189351213 203.00 DR 64,647.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 89,
+    "date": "2026-09-14",
+    "narration": "TO UPI SUNRISE BAKERY 220300615334",
+    "debit": "400.00",
+    "credit": "0",
+    "balance": "64247.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "14 Sep 2026 TO UPI SUNRISE BAKERY 220300615334 400.00 DR 64,247.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 90,
+    "date": "2026-09-15",
+    "narration": "TO UPI MANOJ DAIRY 722763619778",
+    "debit": "533.00",
+    "credit": "0",
+    "balance": "63714.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "15 Sep 2026 TO UPI MANOJ DAIRY 722763619778 533.00 DR 63,714.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 91,
+    "date": "2026-09-17",
+    "narration": "BBPS-STATE POWER DISCOM-CA622559454",
+    "debit": "2055.00",
+    "credit": "0",
+    "balance": "61659.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "17 Sep 2026 BBPS-STATE POWER DISCOM-CA622559454 2,055.00 DR 61,659.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 92,
+    "date": "2026-09-17",
+    "narration": "TO UPI METRO CAFE 504776119396",
+    "debit": "209.00",
+    "credit": "0",
+    "balance": "61450.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "17 Sep 2026 TO UPI METRO CAFE 504776119396 209.00 DR 61,450.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 93,
+    "date": "2026-09-17",
+    "narration": "TO UPI SHREE GANESH KIRANA 428799513174",
+    "debit": "213.00",
+    "credit": "0",
+    "balance": "61237.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "17 Sep 2026 TO UPI SHREE GANESH KIRANA 428799513174 213.00 DR 61,237.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 94,
+    "date": "2026-09-18",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 337497551698",
+    "debit": "399.00",
+    "credit": "0",
+    "balance": "60838.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "18 Sep 2026 TO UPI SKYLINE MOBILE RECHARGE 337497551698 399.00 DR 60,838.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 95,
+    "date": "2026-09-21",
+    "narration": "TO UPI METRO CAFE 639041627377",
+    "debit": "401.00",
+    "credit": "0",
+    "balance": "60437.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "21 Sep 2026 TO UPI METRO CAFE 639041627377 401.00 DR 60,437.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 96,
+    "date": "2026-09-23",
+    "narration": "TO UPI RAJ AUTO STAND 388787957213",
+    "debit": "305.00",
+    "credit": "0",
+    "balance": "60132.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "23 Sep 2026 TO UPI RAJ AUTO STAND 388787957213 305.00 DR 60,132.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 97,
+    "date": "2026-09-24",
+    "narration": "TO UPI QUICKBITE FOODS 875463562649",
+    "debit": "434.00",
+    "credit": "0",
+    "balance": "59698.46",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "24 Sep 2026 TO UPI QUICKBITE FOODS 875463562649 434.00 DR 59,698.46"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 98,
+    "date": "2026-09-27",
+    "narration": "POS 472420XXXXXX3426 STYLEHUB FASHION",
+    "debit": "938.37",
+    "credit": "0",
+    "balance": "58760.09",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "27 Sep 2026 POS 472420XXXXXX3426 STYLEHUB FASHION 938.37 DR 58,760.09"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 99,
+    "date": "2026-09-30",
+    "narration": "SB INTEREST CREDIT",
+    "debit": "0",
+    "credit": "98.82",
+    "balance": "58858.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "30 Sep 2026 SB INTEREST CREDIT 98.82 CR 58,858.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 100,
+    "date": "2026-09-30",
+    "narration": "TO UPI FRESHMART GROCERS 388339584783",
+    "debit": "213.00",
+    "credit": "0",
+    "balance": "58645.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "30 Sep 2026 TO UPI FRESHMART GROCERS 388339584783 213.00 DR 58,645.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 101,
+    "date": "2026-10-01",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-OCT26",
+    "debit": "0",
+    "credit": "40000.00",
+    "balance": "98645.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "01 Oct 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 98,645.91 LTD-SALARY-OCT26"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 102,
+    "date": "2026-10-01",
+    "narration": "TO UPI SUNRISE BAKERY 988738578038",
+    "debit": "570.00",
+    "credit": "0",
+    "balance": "98075.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "01 Oct 2026 TO UPI SUNRISE BAKERY 988738578038 570.00 DR 98,075.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 103,
+    "date": "2026-10-03",
+    "narration": "ATW-487062XXXXXX6409-ZZ ATM C89",
+    "debit": "1500.00",
+    "credit": "0",
+    "balance": "96575.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "03 Oct 2026 ATW-487062XXXXXX6409-ZZ ATM C89 1,500.00 DR 96,575.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 104,
+    "date": "2026-10-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0",
+    "balance": "91575.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "04 Oct 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 91,575.91"
+    },
+    "label": "emi",
+    "lender": "HEARTH APPLIANCES FINANCE"
+   },
+   {
+    "index": 105,
+    "date": "2026-10-04",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 486988551875",
+    "debit": "6000.00",
+    "credit": "0",
+    "balance": "85575.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "04 Oct 2026 TO UPI RAMESH PROPERTIES RENT 486988551875 6,000.00 DR 85,575.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 106,
+    "date": "2026-10-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0",
+    "balance": "76075.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "08 Oct 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 76,075.91"
+    },
+    "label": "emi",
+    "lender": "QUICKRUPEE FINTECH PVT"
+   },
+   {
+    "index": 107,
+    "date": "2026-10-09",
+    "narration": "TO UPI FRESHMART GROCERS 950261314384",
+    "debit": "349.00",
+    "credit": "0",
+    "balance": "75726.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "09 Oct 2026 TO UPI FRESHMART GROCERS 950261314384 349.00 DR 75,726.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 108,
+    "date": "2026-10-09",
+    "narration": "TO UPI RAJ AUTO STAND 661100891573",
+    "debit": "600.00",
+    "credit": "0",
+    "balance": "75126.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "09 Oct 2026 TO UPI RAJ AUTO STAND 661100891573 600.00 DR 75,126.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 109,
+    "date": "2026-10-09",
+    "narration": "TO UPI SHREE GANESH KIRANA 579785579472",
+    "debit": "575.00",
+    "credit": "0",
+    "balance": "74551.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "09 Oct 2026 TO UPI SHREE GANESH KIRANA 579785579472 575.00 DR 74,551.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 110,
+    "date": "2026-10-13",
+    "narration": "TO UPI SUNRISE BAKERY 224672594992",
+    "debit": "546.00",
+    "credit": "0",
+    "balance": "74005.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "13 Oct 2026 TO UPI SUNRISE BAKERY 224672594992 546.00 DR 74,005.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 111,
+    "date": "2026-10-16",
+    "narration": "BBPS-STATE POWER DISCOM-CA536344399",
+    "debit": "2297.00",
+    "credit": "0",
+    "balance": "71708.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "16 Oct 2026 BBPS-STATE POWER DISCOM-CA536344399 2,297.00 DR 71,708.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 112,
+    "date": "2026-10-17",
+    "narration": "TO UPI FRESHMART GROCERS 308634857005",
+    "debit": "255.00",
+    "credit": "0",
+    "balance": "71453.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "17 Oct 2026 TO UPI FRESHMART GROCERS 308634857005 255.00 DR 71,453.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 113,
+    "date": "2026-10-18",
+    "narration": "TO UPI CITY MEDICOS 574010721878",
+    "debit": "303.00",
+    "credit": "0",
+    "balance": "71150.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "18 Oct 2026 TO UPI CITY MEDICOS 574010721878 303.00 DR 71,150.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 114,
+    "date": "2026-10-20",
+    "narration": "TO UPI GREEN LEAF VEGETABLES 900348631876",
+    "debit": "322.00",
+    "credit": "0",
+    "balance": "70828.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "20 Oct 2026 TO UPI GREEN LEAF VEGETABLES 900348631876 322.00 DR 70,828.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 115,
+    "date": "2026-10-22",
+    "narration": "BY UPI FRIEND SPLIT REPAY 458236319765",
+    "debit": "0",
+    "credit": "1511.00",
+    "balance": "72339.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "22 Oct 2026 BY UPI FRIEND SPLIT REPAY 458236319765 1,511.00 CR 72,339.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 116,
+    "date": "2026-10-22",
+    "narration": "TO UPI CITY MEDICOS 462488651216",
+    "debit": "518.00",
+    "credit": "0",
+    "balance": "71821.91",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "22 Oct 2026 TO UPI CITY MEDICOS 462488651216 518.00 DR 71,821.91"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 117,
+    "date": "2026-10-22",
+    "narration": "POS 494339XXXXXX5920 STYLEHUB FASHION",
+    "debit": "1048.84",
+    "credit": "0",
+    "balance": "70773.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "22 Oct 2026 POS 494339XXXXXX5920 STYLEHUB FASHION 1,048.84 DR 70,773.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 118,
+    "date": "2026-10-24",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 279807112340",
+    "debit": "399.00",
+    "credit": "0",
+    "balance": "70374.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "24 Oct 2026 TO UPI SKYLINE MOBILE RECHARGE 279807112340 399.00 DR 70,374.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 119,
+    "date": "2026-10-26",
+    "narration": "TO UPI RAJ AUTO STAND 767594228337",
+    "debit": "540.00",
+    "credit": "0",
+    "balance": "69834.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "26 Oct 2026 TO UPI RAJ AUTO STAND 767594228337 540.00 DR 69,834.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 120,
+    "date": "2026-10-27",
+    "narration": "TO UPI QUICKBITE FOODS 436509220579",
+    "debit": "579.00",
+    "credit": "0",
+    "balance": "69255.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "27 Oct 2026 TO UPI QUICKBITE FOODS 436509220579 579.00 DR 69,255.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 121,
+    "date": "2026-10-27",
+    "narration": "TO UPI CITY MEDICOS 126727253143",
+    "debit": "220.00",
+    "credit": "0",
+    "balance": "69035.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "27 Oct 2026 TO UPI CITY MEDICOS 126727253143 220.00 DR 69,035.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 122,
+    "date": "2026-10-29",
+    "narration": "TO UPI METRO CAFE 736422102747",
+    "debit": "572.00",
+    "credit": "0",
+    "balance": "68463.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "29 Oct 2026 TO UPI METRO CAFE 736422102747 572.00 DR 68,463.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 123,
+    "date": "2026-10-31",
+    "narration": "TO UPI METRO CAFE 216128430402",
+    "debit": "550.00",
+    "credit": "0",
+    "balance": "67913.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "31 Oct 2026 TO UPI METRO CAFE 216128430402 550.00 DR 67,913.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 124,
+    "date": "2026-11-01",
+    "narration": "TO UPI FRESHMART GROCERS 567199758169",
+    "debit": "307.00",
+    "credit": "0",
+    "balance": "67606.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "01 Nov 2026 TO UPI FRESHMART GROCERS 567199758169 307.00 DR 67,606.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 125,
+    "date": "2026-11-02",
+    "narration": "TO UPI CITY MEDICOS 623917015844",
+    "debit": "262.00",
+    "credit": "0",
+    "balance": "67344.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "02 Nov 2026 TO UPI CITY MEDICOS 623917015844 262.00 DR 67,344.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 126,
+    "date": "2026-11-03",
+    "narration": "BY TRANSFER-NEFT-VYOM TELECOM SERVICES LTD-SALARY-NOV26",
+    "debit": "0",
+    "credit": "40000.00",
+    "balance": "107344.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "03 Nov 2026 BY TRANSFER-NEFT-VYOM TELECOM SERVICES 40,000.00 CR 107,344.07 LTD-SALARY-NOV26"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 127,
+    "date": "2026-11-03",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 354050883222",
+    "debit": "264.00",
+    "credit": "0",
+    "balance": "107080.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "03 Nov 2026 TO UPI ANNAPURNA TIFFIN SERVICE 354050883222 264.00 DR 107,080.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 128,
+    "date": "2026-11-04",
+    "narration": "TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345",
+    "debit": "5000.00",
+    "credit": "0",
+    "balance": "102080.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "04 Nov 2026 TO NACH-HEARTH APPLIANCES FINANCE-ZZHE7000012345 5,000.00 DR 102,080.07"
+    },
+    "label": "emi",
+    "lender": "HEARTH APPLIANCES FINANCE"
+   },
+   {
+    "index": 129,
+    "date": "2026-11-06",
+    "narration": "TO UPI RAMESH PROPERTIES RENT 560385447606",
+    "debit": "6000.00",
+    "credit": "0",
+    "balance": "96080.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "06 Nov 2026 TO UPI RAMESH PROPERTIES RENT 560385447606 6,000.00 DR 96,080.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 130,
+    "date": "2026-11-08",
+    "narration": "TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456",
+    "debit": "9500.00",
+    "credit": "0",
+    "balance": "86580.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "08 Nov 2026 TO NACH-QUICKRUPEE FINTECH PVT-ZZQU7000013456 9,500.00 DR 86,580.07"
+    },
+    "label": "emi",
+    "lender": "QUICKRUPEE FINTECH PVT"
+   },
+   {
+    "index": 131,
+    "date": "2026-11-08",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 858731991785",
+    "debit": "268.00",
+    "credit": "0",
+    "balance": "86312.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "08 Nov 2026 TO UPI ANNAPURNA TIFFIN SERVICE 858731991785 268.00 DR 86,312.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 132,
+    "date": "2026-11-08",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 669924601388",
+    "debit": "383.00",
+    "credit": "0",
+    "balance": "85929.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "08 Nov 2026 TO UPI ANNAPURNA TIFFIN SERVICE 669924601388 383.00 DR 85,929.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 133,
+    "date": "2026-11-08",
+    "narration": "TO UPI METRO CAFE 183493617047",
+    "debit": "193.00",
+    "credit": "0",
+    "balance": "85736.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "08 Nov 2026 TO UPI METRO CAFE 183493617047 193.00 DR 85,736.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 134,
+    "date": "2026-11-09",
+    "narration": "TO UPI CITY MEDICOS 803686852877",
+    "debit": "380.00",
+    "credit": "0",
+    "balance": "85356.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "09 Nov 2026 TO UPI CITY MEDICOS 803686852877 380.00 DR 85,356.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 135,
+    "date": "2026-11-09",
+    "narration": "TO UPI SUNRISE BAKERY 789276095704",
+    "debit": "365.00",
+    "credit": "0",
+    "balance": "84991.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "09 Nov 2026 TO UPI SUNRISE BAKERY 789276095704 365.00 DR 84,991.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 136,
+    "date": "2026-11-11",
+    "narration": "TO UPI RAJ AUTO STAND 696541007901",
+    "debit": "240.00",
+    "credit": "0",
+    "balance": "84751.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "11 Nov 2026 TO UPI RAJ AUTO STAND 696541007901 240.00 DR 84,751.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 137,
+    "date": "2026-11-13",
+    "narration": "ATW-490957XXXXXX3503-ZZ ATM C37",
+    "debit": "1000.00",
+    "credit": "0",
+    "balance": "83751.07",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "13 Nov 2026 ATW-490957XXXXXX3503-ZZ ATM C37 1,000.00 DR 83,751.07"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 138,
+    "date": "2026-11-14",
+    "narration": "POS 471121XXXXXX8633 STYLEHUB FASHION",
+    "debit": "815.40",
+    "credit": "0",
+    "balance": "82935.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "14 Nov 2026 POS 471121XXXXXX8633 STYLEHUB FASHION 815.40 DR 82,935.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 139,
+    "date": "2026-11-15",
+    "narration": "BBPS-STATE POWER DISCOM-CA827264603",
+    "debit": "2061.00",
+    "credit": "0",
+    "balance": "80874.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "15 Nov 2026 BBPS-STATE POWER DISCOM-CA827264603 2,061.00 DR 80,874.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 140,
+    "date": "2026-11-15",
+    "narration": "TO UPI SHREE GANESH KIRANA 372976979321",
+    "debit": "330.00",
+    "credit": "0",
+    "balance": "80544.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "15 Nov 2026 TO UPI SHREE GANESH KIRANA 372976979321 330.00 DR 80,544.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 141,
+    "date": "2026-11-15",
+    "narration": "TO UPI ANNAPURNA TIFFIN SERVICE 595959950216",
+    "debit": "256.00",
+    "credit": "0",
+    "balance": "80288.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "15 Nov 2026 TO UPI ANNAPURNA TIFFIN SERVICE 595959950216 256.00 DR 80,288.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 142,
+    "date": "2026-11-18",
+    "narration": "TO UPI MANOJ DAIRY 771915736564",
+    "debit": "403.00",
+    "credit": "0",
+    "balance": "79885.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "18 Nov 2026 TO UPI MANOJ DAIRY 771915736564 403.00 DR 79,885.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 143,
+    "date": "2026-11-20",
+    "narration": "TO UPI FRESHMART GROCERS 557222530916",
+    "debit": "232.00",
+    "credit": "0",
+    "balance": "79653.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "20 Nov 2026 TO UPI FRESHMART GROCERS 557222530916 232.00 DR 79,653.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 144,
+    "date": "2026-11-21",
+    "narration": "TO UPI SKYLINE MOBILE RECHARGE 433156770265",
+    "debit": "799.00",
+    "credit": "0",
+    "balance": "78854.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "21 Nov 2026 TO UPI SKYLINE MOBILE RECHARGE 433156770265 799.00 DR 78,854.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 145,
+    "date": "2026-11-22",
+    "narration": "BY UPI FRIEND SPLIT REPAY 563138741006",
+    "debit": "0",
+    "credit": "380.00",
+    "balance": "79234.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "22 Nov 2026 BY UPI FRIEND SPLIT REPAY 563138741006 380.00 CR 79,234.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 146,
+    "date": "2026-11-23",
+    "narration": "TO UPI GREEN LEAF VEGETABLES 540209997973",
+    "debit": "361.00",
+    "credit": "0",
+    "balance": "78873.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "23 Nov 2026 TO UPI GREEN LEAF VEGETABLES 540209997973 361.00 DR 78,873.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 147,
+    "date": "2026-11-23",
+    "narration": "TO UPI METRO CAFE 397359885684",
+    "debit": "473.00",
+    "credit": "0",
+    "balance": "78400.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "23 Nov 2026 TO UPI METRO CAFE 397359885684 473.00 DR 78,400.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 148,
+    "date": "2026-11-26",
+    "narration": "TO UPI CITY MEDICOS 126402684235",
+    "debit": "435.00",
+    "credit": "0",
+    "balance": "77965.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "26 Nov 2026 TO UPI CITY MEDICOS 126402684235 435.00 DR 77,965.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 149,
+    "date": "2026-11-26",
+    "narration": "TO UPI QUICKBITE FOODS 682687809473",
+    "debit": "476.00",
+    "credit": "0",
+    "balance": "77489.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "26 Nov 2026 TO UPI QUICKBITE FOODS 682687809473 476.00 DR 77,489.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 150,
+    "date": "2026-11-27",
+    "narration": "TO UPI SUNRISE BAKERY 705190332857",
+    "debit": "378.00",
+    "credit": "0",
+    "balance": "77111.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "27 Nov 2026 TO UPI SUNRISE BAKERY 705190332857 378.00 DR 77,111.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 151,
+    "date": "2026-11-29",
+    "narration": "TO UPI MANOJ DAIRY 886814108140",
+    "debit": "419.00",
+    "credit": "0",
+    "balance": "76692.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "29 Nov 2026 TO UPI MANOJ DAIRY 886814108140 419.00 DR 76,692.67"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 152,
+    "date": "2026-11-30",
+    "narration": "TO UPI FRESHMART GROCERS 247989376703",
+    "debit": "422.00",
+    "credit": "0",
+    "balance": "76270.67",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "30 Nov 2026 TO UPI FRESHMART GROCERS 247989376703 422.00 DR 76,270.67"
+    },
+    "label": "other",
+    "lender": null
+   }
+  ],
+  "seconds": 4.43,
+  "tokens": 2719,
+  "draft_id": "7769bbaadb17"
+ }
+}

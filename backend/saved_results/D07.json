@@ -1,0 +1,2454 @@
+{
+ "saved_at": "2026-12-31 18:14",
+ "version": "frozen-before-test (3f3a351)",
+ "result": {
+  "applicant_id": "D07",
+  "applicant_name": "Priya Deshmukh",
+  "decision": "REFER",
+  "facts": [
+   {
+    "name": "Net monthly income (median salary credit)",
+    "value": "Rs 67,000.00",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "01/06/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY JUN26 | ZZHDN6773852905 | 01/06/26 | 67,000.00 | 1,02,500.00"
+     },
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "02/07/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY JUL26 | ZZHDN1499507868 | 02/07/26 | 67,000.00 | 1,23,237.78"
+     },
+     {
+      "document": "bank_statement",
+      "page": 2,
+      "line_text": "01/08/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY AUG26 | ZZHDN5027084254 | 01/08/26 | 67,000.00 | 1,43,479.26"
+     },
+     {
+      "document": "bank_statement",
+      "page": 3,
+      "line_text": "03/09/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY SEP26 | ZZHDN6806282703 | 03/09/26 | 67,000.00 | 1,97,685.22"
+     },
+     {
+      "document": "bank_statement",
+      "page": 4,
+      "line_text": "02/10/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY OCT26 | ZZHDN6649337112 | 02/10/26 | 67,000.00 | 1,80,474.35"
+     },
+     {
+      "document": "bank_statement",
+      "page": 4,
+      "line_text": "01/11/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY NOV26 | ZZHDN7767522449 | 01/11/26 | 67,000.00 | 2,04,044.35"
+     }
+    ],
+    "note": "Salary by month: 2026-06: 67,000.00, 2026-07: 67,000.00, 2026-08: 67,000.00, 2026-09: 67,000.00, 2026-10: 67,000.00, 2026-11: 67,000.00",
+    "working": "Median of the monthly salary totals (2026-06: 67,000, 2026-07: 67,000, 2026-08: 67,000, 2026-09: 67,000, 2026-10: 67,000, 2026-11: 67,000) = 67,000"
+   },
+   {
+    "name": "Salary slip net pay",
+    "value": "Rs 67,000.00",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "salary_slip",
+      "page": 1,
+      "line_text": "Net Pay: Rs 67,000.00"
+     }
+    ],
+    "note": "",
+    "working": ""
+   },
+   {
+    "name": "Existing EMIs (statement + declared elsewhere)",
+    "value": "Rs 0.00",
+    "status": "ok",
+    "sources": [],
+    "note": "",
+    "working": "No EMIs in the statement and none declared elsewhere = 0"
+   },
+   {
+    "name": "New EMI (16% a year)",
+    "value": "Rs 11,336.00",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "application",
+      "page": null,
+      "line_text": "Loan Rs 4,00,000.00 over 48 months"
+     }
+    ],
+    "note": "",
+    "working": "EMI = P x r x (1+r)^n / ((1+r)^n - 1), with P = 4,00,000, r = 16% / 12 = 1.3333% a month, n = 48 months = 11,336 (rounded to the rupee)"
+   },
+   {
+    "name": "FOIR",
+    "value": "16.92%",
+    "status": "ok",
+    "sources": [],
+    "note": "",
+    "working": "11,336 / 67,000 = 16.92%   (existing EMIs + new EMI) / monthly income"
+   },
+   {
+    "name": "Average daily balance",
+    "value": "Rs 1,27,108.84",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "OPENING BALANCE | 35,500.00"
+     }
+    ],
+    "note": "",
+    "working": "Mean of the closing balance on each of the 183 days from 2026-06-01 to 2026-11-30 (days without a transaction keep the previous balance) = 1,27,108.84"
+   },
+   {
+    "name": "Bounces",
+    "value": "0",
+    "status": "ok",
+    "sources": [],
+    "note": "",
+    "working": ""
+   },
+   {
+    "name": "Months covered",
+    "value": "2026-06, 2026-07, 2026-08, 2026-09, 2026-10, 2026-11",
+    "status": "ok",
+    "sources": [],
+    "note": "",
+    "working": ""
+   },
+   {
+    "name": "Identity check (form, slip, statement)",
+    "value": "Names and account digits match",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "application",
+      "page": null,
+      "line_text": "Name: Priya Deshmukh"
+     },
+     {
+      "document": "bank_statement",
+      "page": 1,
+      "line_text": "Account holder: PRIYA DESHMUKH, account 50100288561340"
+     },
+     {
+      "document": "salary_slip",
+      "page": null,
+      "line_text": "Employee: Priya Deshmukh, account ending 1340"
+     }
+    ],
+    "note": "",
+    "working": ""
+   },
+   {
+    "name": "Running-balance breaks",
+    "value": "2",
+    "status": "ok",
+    "sources": [
+     {
+      "document": "bank_statement",
+      "page": 3,
+      "line_text": "01/09/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-862851485594 | 862851485594 | 01/09/26 | 1,094.00 | 1,30,685.22"
+     },
+     {
+      "document": "bank_statement",
+      "page": 4,
+      "line_text": "01/10/26 | POS 476064XXXXXX4746 STYLEHUB FASHION | POS4380 | 01/10/26 | 3,396.00 | 1,13,474.35"
+     }
+    ],
+    "note": "",
+    "working": ""
+   }
+  ],
+  "rules": [
+   {
+    "rule_id": "R1",
+    "title": "Net income at least Rs 25,000",
+    "status": "PASS",
+    "if_failed": "REJECT",
+    "detail": "Net monthly income Rs 67,000.00 >= Rs 25,000.00."
+   },
+   {
+    "rule_id": "R2",
+    "title": "FOIR at most 50%",
+    "status": "PASS",
+    "if_failed": "REJECT",
+    "detail": "FOIR 16.92% <= 50%."
+   },
+   {
+    "rule_id": "R3",
+    "title": "At most 2 bounces in 6 months",
+    "status": "PASS",
+    "if_failed": "REJECT",
+    "detail": "0 bounce(s) found; limit 2."
+   },
+   {
+    "rule_id": "R4",
+    "title": "Average balance at least 1 new EMI",
+    "status": "PASS",
+    "if_failed": "REFER",
+    "detail": "Average daily balance Rs 1,27,108.84 >= new EMI Rs 11,336.00."
+   },
+   {
+    "rule_id": "R5",
+    "title": "Salary slip matches bank salary within 5%",
+    "status": "PASS",
+    "if_failed": "REFER",
+    "detail": "Slip net pay Rs 67,000.00 vs bank salary Rs 67,000.00: 0.00% apart."
+   },
+   {
+    "rule_id": "R6",
+    "title": "6 full months of statements",
+    "status": "PASS",
+    "if_failed": "REFER",
+    "detail": "Needed 2026-06, 2026-07, 2026-08, 2026-09, 2026-10, 2026-11. All present."
+   },
+   {
+    "rule_id": "R7",
+    "title": "Running balances add up",
+    "status": "FAIL",
+    "if_failed": "REFER",
+    "detail": "2 line(s) do not add up: possible tampering."
+   },
+   {
+    "rule_id": "R8",
+    "title": "All EMIs in the statement were declared",
+    "status": "PASS",
+    "if_failed": "REFER",
+    "detail": "All EMIs found were declared."
+   }
+  ],
+  "note": {
+   "text": "Recommendation: REFER. Rule R7 failed as running balances add up inconsistently with 2 line(s) not adding up, indicating possible tampering (R7). Income Rs 67,000.00, FOIR 16.92%, average daily balance Rs 1,27,108.84 and 0 bounces are noted, but the figures cannot be relied on until verified. Final decision rests with the credit officer.",
+   "written_by": "ai",
+   "check_problems": []
+  },
+  "warnings": [],
+  "checks": [],
+  "alerts": [
+   {
+    "kind": "tampering",
+    "title": "Possible tampering: running balance does not add up (R7)",
+    "lines": [
+     "2026-09-01: expected balance Rs 95,685.22, printed Rs 1,30,685.22, difference +Rs 35,000.00",
+     "2026-10-01: expected balance Rs 1,48,474.35, printed Rs 1,13,474.35, difference -Rs 35,000.00"
+    ],
+    "sources": [
+     {
+      "document": "bank_statement",
+      "page": 3,
+      "line_text": "01/09/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-862851485594 | 862851485594 | 01/09/26 | 1,094.00 | 1,30,685.22"
+     },
+     {
+      "document": "bank_statement",
+      "page": 4,
+      "line_text": "01/10/26 | POS 476064XXXXXX4746 STYLEHUB FASHION | POS4380 | 01/10/26 | 3,396.00 | 1,13,474.35"
+     }
+    ]
+   }
+  ],
+  "suggestion": null,
+  "key_facts": {
+   "monthly_income": "67000.00",
+   "slip_net_pay": "67000.00",
+   "existing_emis_total": "0",
+   "new_emi": "11336",
+   "foir_percent": "16.92",
+   "average_balance": "127108.84",
+   "bounce_count": 0,
+   "months_covered": [
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "balance_breaks": 2,
+   "undeclared_emis": []
+  },
+  "transactions": [
+   {
+    "index": 0,
+    "date": "2026-06-01",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY JUN26",
+    "debit": "0",
+    "credit": "67000.00",
+    "balance": "102500.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "01/06/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY JUN26 | ZZHDN6773852905 | 01/06/26 | 67,000.00 | 1,02,500.00"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 1,
+    "date": "2026-06-02",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-828832364361",
+    "debit": "1190.00",
+    "credit": "0",
+    "balance": "101310.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "02/06/26 | UPI-RAJ AUTO STAND-rajauto@zzupi-828832364361 | 828832364361 | 02/06/26 | 1,190.00 | 1,01,310.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 2,
+    "date": "2026-06-02",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-460151230282",
+    "debit": "1728.00",
+    "credit": "0",
+    "balance": "99582.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "02/06/26 | UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-460151230282 | 460151230282 | 02/06/26 | 1,728.00 | 99,582.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 3,
+    "date": "2026-06-04",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-224267671939",
+    "debit": "16000.00",
+    "credit": "0",
+    "balance": "83582.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "04/06/26 | UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-224267671939 | 224267671939 | 04/06/26 | 16,000.00 | 83,582.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 4,
+    "date": "2026-06-05",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-344544785059",
+    "debit": "1842.00",
+    "credit": "0",
+    "balance": "81740.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "05/06/26 | UPI-QUICKBITE FOODS-quickbite@zzupi-344544785059 | 344544785059 | 05/06/26 | 1,842.00 | 81,740.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 5,
+    "date": "2026-06-07",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-381591924826",
+    "debit": "1535.00",
+    "credit": "0",
+    "balance": "80205.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "07/06/26 | UPI-FRESHMART GROCERS-freshmart@zzupi-381591924826 | 381591924826 | 07/06/26 | 1,535.00 | 80,205.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 6,
+    "date": "2026-06-11",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-579243439311",
+    "debit": "1498.00",
+    "credit": "0",
+    "balance": "78707.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "11/06/26 | UPI-METRO CAFE-metrocafe@zzupi-579243439311 | 579243439311 | 11/06/26 | 1,498.00 | 78,707.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 7,
+    "date": "2026-06-11",
+    "narration": "ATW-413644XXXXXX2684-ZZ ATM A62",
+    "debit": "4000.00",
+    "credit": "0",
+    "balance": "74707.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "11/06/26 | ATW-413644XXXXXX2684-ZZ ATM A62 | ATM9094 | 11/06/26 | 4,000.00 | 74,707.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 8,
+    "date": "2026-06-16",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-954350212087",
+    "debit": "1223.00",
+    "credit": "0",
+    "balance": "73484.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "16/06/26 | UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-954350212087 | 954350212087 | 16/06/26 | 1,223.00 | 73,484.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 9,
+    "date": "2026-06-16",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-582158452047",
+    "debit": "1964.00",
+    "credit": "0",
+    "balance": "71520.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "16/06/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-582158452047 | 582158452047 | 16/06/26 | 1,964.00 | 71,520.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 10,
+    "date": "2026-06-18",
+    "narration": "BBPS-STATE POWER DISCOM-CA695234473",
+    "debit": "1362.00",
+    "credit": "0",
+    "balance": "70158.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "18/06/26 | BBPS-STATE POWER DISCOM-CA695234473 | BBPS9577940 | 18/06/26 | 1,362.00 | 70,158.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 11,
+    "date": "2026-06-18",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-450180580268",
+    "debit": "1364.00",
+    "credit": "0",
+    "balance": "68794.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "18/06/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-450180580268 | 450180580268 | 18/06/26 | 1,364.00 | 68,794.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 12,
+    "date": "2026-06-20",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-553811647683",
+    "debit": "889.00",
+    "credit": "0",
+    "balance": "67905.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "20/06/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-553811647683 | 553811647683 | 20/06/26 | 889.00 | 67,905.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 13,
+    "date": "2026-06-20",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-871775643204",
+    "debit": "1458.00",
+    "credit": "0",
+    "balance": "66447.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "20/06/26 | UPI-QUICKBITE FOODS-quickbite@zzupi-871775643204 | 871775643204 | 20/06/26 | 1,458.00 | 66,447.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 14,
+    "date": "2026-06-23",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-778218778342",
+    "debit": "1676.00",
+    "credit": "0",
+    "balance": "64771.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "23/06/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-778218778342 | 778218778342 | 23/06/26 | 1,676.00 | 64,771.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 15,
+    "date": "2026-06-23",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-692801073184",
+    "debit": "1017.00",
+    "credit": "0",
+    "balance": "63754.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "23/06/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-692801073184 | 692801073184 | 23/06/26 | 1,017.00 | 63,754.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 16,
+    "date": "2026-06-24",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-150164622615",
+    "debit": "299.00",
+    "credit": "0",
+    "balance": "63455.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "24/06/26 | UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-150164622615 | 150164622615 | 24/06/26 | 299.00 | 63,455.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 17,
+    "date": "2026-06-25",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-887258171371",
+    "debit": "1221.00",
+    "credit": "0",
+    "balance": "62234.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "25/06/26 | UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-887258171371 | 887258171371 | 25/06/26 | 1,221.00 | 62,234.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 18,
+    "date": "2026-06-27",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-312495548925",
+    "debit": "1044.00",
+    "credit": "0",
+    "balance": "61190.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "27/06/26 | UPI-FRESHMART GROCERS-freshmart@zzupi-312495548925 | 312495548925 | 27/06/26 | 1,044.00 | 61,190.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 19,
+    "date": "2026-06-28",
+    "narration": "UPI-FRIEND SPLIT REPAY-friend@zzupi-676982628304",
+    "debit": "0",
+    "credit": "338.00",
+    "balance": "61528.00",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "28/06/26 | UPI-FRIEND SPLIT REPAY-friend@zzupi-676982628304 | 676982628304 | 28/06/26 | 338.00 | 61,528.00"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 20,
+    "date": "2026-06-28",
+    "narration": "POS 411882XXXXXX2169 STYLEHUB FASHION",
+    "debit": "3396.45",
+    "credit": "0",
+    "balance": "58131.55",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "28/06/26 | POS 411882XXXXXX2169 STYLEHUB FASHION | POS4794 | 28/06/26 | 3,396.45 | 58,131.55"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 21,
+    "date": "2026-06-30",
+    "narration": "SB INTEREST CREDIT",
+    "debit": "0",
+    "credit": "227.23",
+    "balance": "58358.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "30/06/26 | SB INTEREST CREDIT | INT | 30/06/26 | 227.23 | 58,358.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 22,
+    "date": "2026-06-30",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-319093343500",
+    "debit": "867.00",
+    "credit": "0",
+    "balance": "57491.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "30/06/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-319093343500 | 319093343500 | 30/06/26 | 867.00 | 57,491.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 23,
+    "date": "2026-06-30",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-170023002628",
+    "debit": "1254.00",
+    "credit": "0",
+    "balance": "56237.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "30/06/26 | UPI-FRESHMART GROCERS-freshmart@zzupi-170023002628 | 170023002628 | 30/06/26 | 1,254.00 | 56,237.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 24,
+    "date": "2026-07-02",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY JUL26",
+    "debit": "0",
+    "credit": "67000.00",
+    "balance": "123237.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "02/07/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY JUL26 | ZZHDN1499507868 | 02/07/26 | 67,000.00 | 1,23,237.78"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 25,
+    "date": "2026-07-02",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-632910247590",
+    "debit": "1279.00",
+    "credit": "0",
+    "balance": "121958.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "02/07/26 | UPI-RAJ AUTO STAND-rajauto@zzupi-632910247590 | 632910247590 | 02/07/26 | 1,279.00 | 1,21,958.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 26,
+    "date": "2026-07-02",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-473300018503",
+    "debit": "1485.00",
+    "credit": "0",
+    "balance": "120473.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "02/07/26 | UPI-FRESHMART GROCERS-freshmart@zzupi-473300018503 | 473300018503 | 02/07/26 | 1,485.00 | 1,20,473.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 27,
+    "date": "2026-07-03",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-570330644683",
+    "debit": "1116.00",
+    "credit": "0",
+    "balance": "119357.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "03/07/26 | UPI-FRESHMART GROCERS-freshmart@zzupi-570330644683 | 570330644683 | 03/07/26 | 1,116.00 | 1,19,357.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 28,
+    "date": "2026-07-04",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-559359864485",
+    "debit": "532.00",
+    "credit": "0",
+    "balance": "118825.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 1,
+     "line_text": "04/07/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-559359864485 | 559359864485 | 04/07/26 | 532.00 | 1,18,825.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 29,
+    "date": "2026-07-05",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-390312879109",
+    "debit": "16000.00",
+    "credit": "0",
+    "balance": "102825.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "05/07/26 | UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-390312879109 | 390312879109 | 05/07/26 | 16,000.00 | 1,02,825.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 30,
+    "date": "2026-07-06",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-743973383339",
+    "debit": "1298.00",
+    "credit": "0",
+    "balance": "101527.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "06/07/26 | UPI-METRO CAFE-metrocafe@zzupi-743973383339 | 743973383339 | 06/07/26 | 1,298.00 | 1,01,527.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 31,
+    "date": "2026-07-08",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-627772410779",
+    "debit": "1473.00",
+    "credit": "0",
+    "balance": "100054.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "08/07/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-627772410779 | 627772410779 | 08/07/26 | 1,473.00 | 1,00,054.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 32,
+    "date": "2026-07-08",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-344205692198",
+    "debit": "918.00",
+    "credit": "0",
+    "balance": "99136.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "08/07/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-344205692198 | 344205692198 | 08/07/26 | 918.00 | 99,136.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 33,
+    "date": "2026-07-09",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-616217369202",
+    "debit": "1518.00",
+    "credit": "0",
+    "balance": "97618.78",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "09/07/26 | UPI-METRO CAFE-metrocafe@zzupi-616217369202 | 616217369202 | 09/07/26 | 1,518.00 | 97,618.78"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 34,
+    "date": "2026-07-12",
+    "narration": "POS 410771XXXXXX3156 STYLEHUB FASHION",
+    "debit": "2618.52",
+    "credit": "0",
+    "balance": "95000.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "12/07/26 | POS 410771XXXXXX3156 STYLEHUB FASHION | POS6527 | 12/07/26 | 2,618.52 | 95,000.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 35,
+    "date": "2026-07-14",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-236155875970",
+    "debit": "883.00",
+    "credit": "0",
+    "balance": "94117.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "14/07/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-236155875970 | 236155875970 | 14/07/26 | 883.00 | 94,117.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 36,
+    "date": "2026-07-15",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-993299637149",
+    "debit": "1001.00",
+    "credit": "0",
+    "balance": "93116.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "15/07/26 | UPI-METRO CAFE-metrocafe@zzupi-993299637149 | 993299637149 | 15/07/26 | 1,001.00 | 93,116.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 37,
+    "date": "2026-07-15",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-895911384872",
+    "debit": "1481.00",
+    "credit": "0",
+    "balance": "91635.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "15/07/26 | UPI-METRO CAFE-metrocafe@zzupi-895911384872 | 895911384872 | 15/07/26 | 1,481.00 | 91,635.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 38,
+    "date": "2026-07-16",
+    "narration": "BBPS-STATE POWER DISCOM-CA560281119",
+    "debit": "2250.00",
+    "credit": "0",
+    "balance": "89385.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "16/07/26 | BBPS-STATE POWER DISCOM-CA560281119 | BBPS2363006 | 16/07/26 | 2,250.00 | 89,385.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 39,
+    "date": "2026-07-19",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-539208661855",
+    "debit": "1122.00",
+    "credit": "0",
+    "balance": "88263.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "19/07/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-539208661855 | 539208661855 | 19/07/26 | 1,122.00 | 88,263.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 40,
+    "date": "2026-07-20",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-495123764467",
+    "debit": "551.00",
+    "credit": "0",
+    "balance": "87712.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "20/07/26 | UPI-METRO CAFE-metrocafe@zzupi-495123764467 | 495123764467 | 20/07/26 | 551.00 | 87,712.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 41,
+    "date": "2026-07-21",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-225534880560",
+    "debit": "1088.00",
+    "credit": "0",
+    "balance": "86624.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "21/07/26 | UPI-RAJ AUTO STAND-rajauto@zzupi-225534880560 | 225534880560 | 21/07/26 | 1,088.00 | 86,624.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 42,
+    "date": "2026-07-22",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-240996342206",
+    "debit": "1075.00",
+    "credit": "0",
+    "balance": "85549.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "22/07/26 | UPI-CITY MEDICOS-citymedicos@zzupi-240996342206 | 240996342206 | 22/07/26 | 1,075.00 | 85,549.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 43,
+    "date": "2026-07-23",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-846070091319",
+    "debit": "499.00",
+    "credit": "0",
+    "balance": "85050.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "23/07/26 | UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-846070091319 | 846070091319 | 23/07/26 | 499.00 | 85,050.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 44,
+    "date": "2026-07-23",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-581538010713",
+    "debit": "1116.00",
+    "credit": "0",
+    "balance": "83934.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "23/07/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-581538010713 | 581538010713 | 23/07/26 | 1,116.00 | 83,934.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 45,
+    "date": "2026-07-25",
+    "narration": "ATW-482667XXXXXX4854-ZZ ATM A16",
+    "debit": "3000.00",
+    "credit": "0",
+    "balance": "80934.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "25/07/26 | ATW-482667XXXXXX4854-ZZ ATM A16 | ATM4746 | 25/07/26 | 3,000.00 | 80,934.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 46,
+    "date": "2026-07-28",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-840031731201",
+    "debit": "1203.00",
+    "credit": "0",
+    "balance": "79731.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "28/07/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-840031731201 | 840031731201 | 28/07/26 | 1,203.00 | 79,731.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 47,
+    "date": "2026-07-29",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-896344240421",
+    "debit": "651.00",
+    "credit": "0",
+    "balance": "79080.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "29/07/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-896344240421 | 896344240421 | 29/07/26 | 651.00 | 79,080.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 48,
+    "date": "2026-07-30",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-224751877646",
+    "debit": "1059.00",
+    "credit": "0",
+    "balance": "78021.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "30/07/26 | UPI-CITY MEDICOS-citymedicos@zzupi-224751877646 | 224751877646 | 30/07/26 | 1,059.00 | 78,021.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 49,
+    "date": "2026-07-31",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-858104203141",
+    "debit": "1542.00",
+    "credit": "0",
+    "balance": "76479.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "31/07/26 | UPI-CITY MEDICOS-citymedicos@zzupi-858104203141 | 858104203141 | 31/07/26 | 1,542.00 | 76,479.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 50,
+    "date": "2026-08-01",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY AUG26",
+    "debit": "0",
+    "credit": "67000.00",
+    "balance": "143479.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "01/08/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY AUG26 | ZZHDN5027084254 | 01/08/26 | 67,000.00 | 1,43,479.26"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 51,
+    "date": "2026-08-01",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-280529715746",
+    "debit": "1706.00",
+    "credit": "0",
+    "balance": "141773.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "01/08/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-280529715746 | 280529715746 | 01/08/26 | 1,706.00 | 1,41,773.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 52,
+    "date": "2026-08-03",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-162372749904",
+    "debit": "1578.00",
+    "credit": "0",
+    "balance": "140195.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "03/08/26 | UPI-METRO CAFE-metrocafe@zzupi-162372749904 | 162372749904 | 03/08/26 | 1,578.00 | 1,40,195.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 53,
+    "date": "2026-08-04",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-203349440550",
+    "debit": "16000.00",
+    "credit": "0",
+    "balance": "124195.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "04/08/26 | UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-203349440550 | 203349440550 | 04/08/26 | 16,000.00 | 1,24,195.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 54,
+    "date": "2026-08-04",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-329056006917",
+    "debit": "977.00",
+    "credit": "0",
+    "balance": "123218.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "04/08/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-329056006917 | 329056006917 | 04/08/26 | 977.00 | 1,23,218.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 55,
+    "date": "2026-08-06",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-902919127927",
+    "debit": "889.00",
+    "credit": "0",
+    "balance": "122329.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "06/08/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-902919127927 | 902919127927 | 06/08/26 | 889.00 | 1,22,329.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 56,
+    "date": "2026-08-07",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-802288983450",
+    "debit": "1783.00",
+    "credit": "0",
+    "balance": "120546.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "07/08/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-802288983450 | 802288983450 | 07/08/26 | 1,783.00 | 1,20,546.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 57,
+    "date": "2026-08-08",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-536526869405",
+    "debit": "1111.00",
+    "credit": "0",
+    "balance": "119435.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "08/08/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-536526869405 | 536526869405 | 08/08/26 | 1,111.00 | 1,19,435.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 58,
+    "date": "2026-08-09",
+    "narration": "ATW-492465XXXXXX9835-ZZ ATM A33",
+    "debit": "4000.00",
+    "credit": "0",
+    "balance": "115435.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "09/08/26 | ATW-492465XXXXXX9835-ZZ ATM A33 | ATM9095 | 09/08/26 | 4,000.00 | 1,15,435.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 59,
+    "date": "2026-08-10",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-520484661470",
+    "debit": "1203.00",
+    "credit": "0",
+    "balance": "114232.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "10/08/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-520484661470 | 520484661470 | 10/08/26 | 1,203.00 | 1,14,232.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 60,
+    "date": "2026-08-10",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-770847358484",
+    "debit": "823.00",
+    "credit": "0",
+    "balance": "113409.26",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "10/08/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-770847358484 | 770847358484 | 10/08/26 | 823.00 | 1,13,409.26"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 61,
+    "date": "2026-08-13",
+    "narration": "POS 462078XXXXXX8106 STYLEHUB FASHION",
+    "debit": "3502.04",
+    "credit": "0",
+    "balance": "109907.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "13/08/26 | POS 462078XXXXXX8106 STYLEHUB FASHION | POS8686 | 13/08/26 | 3,502.04 | 1,09,907.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 62,
+    "date": "2026-08-15",
+    "narration": "BBPS-STATE POWER DISCOM-CA190859259",
+    "debit": "840.00",
+    "credit": "0",
+    "balance": "109067.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 2,
+     "line_text": "15/08/26 | BBPS-STATE POWER DISCOM-CA190859259 | BBPS5107016 | 15/08/26 | 840.00 | 1,09,067.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 63,
+    "date": "2026-08-16",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-399730723461",
+    "debit": "951.00",
+    "credit": "0",
+    "balance": "108116.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "16/08/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-399730723461 | 399730723461 | 16/08/26 | 951.00 | 1,08,116.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 64,
+    "date": "2026-08-16",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-121026458177",
+    "debit": "790.00",
+    "credit": "0",
+    "balance": "107326.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "16/08/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-121026458177 | 121026458177 | 16/08/26 | 790.00 | 1,07,326.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 65,
+    "date": "2026-08-16",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-430254473998",
+    "debit": "1338.00",
+    "credit": "0",
+    "balance": "105988.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "16/08/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-430254473998 | 430254473998 | 16/08/26 | 1,338.00 | 1,05,988.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 66,
+    "date": "2026-08-16",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-615843903232",
+    "debit": "1288.00",
+    "credit": "0",
+    "balance": "104700.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "16/08/26 | UPI-QUICKBITE FOODS-quickbite@zzupi-615843903232 | 615843903232 | 16/08/26 | 1,288.00 | 1,04,700.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 67,
+    "date": "2026-08-16",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-200864889066",
+    "debit": "716.00",
+    "credit": "0",
+    "balance": "103984.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "16/08/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-200864889066 | 200864889066 | 16/08/26 | 716.00 | 1,03,984.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 68,
+    "date": "2026-08-21",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-646887814734",
+    "debit": "399.00",
+    "credit": "0",
+    "balance": "103585.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "21/08/26 | UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-646887814734 | 646887814734 | 21/08/26 | 399.00 | 1,03,585.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 69,
+    "date": "2026-08-26",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-787120624271",
+    "debit": "1745.00",
+    "credit": "0",
+    "balance": "101840.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "26/08/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-787120624271 | 787120624271 | 26/08/26 | 1,745.00 | 1,01,840.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 70,
+    "date": "2026-08-29",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-230628177510",
+    "debit": "1983.00",
+    "credit": "0",
+    "balance": "99857.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "29/08/26 | UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-230628177510 | 230628177510 | 29/08/26 | 1,983.00 | 99,857.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 71,
+    "date": "2026-08-30",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-466681054398",
+    "debit": "1478.00",
+    "credit": "0",
+    "balance": "98379.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "30/08/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-466681054398 | 466681054398 | 30/08/26 | 1,478.00 | 98,379.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 72,
+    "date": "2026-08-31",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-310664749037",
+    "debit": "1600.00",
+    "credit": "0",
+    "balance": "96779.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "31/08/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-310664749037 | 310664749037 | 31/08/26 | 1,600.00 | 96,779.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 73,
+    "date": "2026-09-01",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-862851485594",
+    "debit": "1094.00",
+    "credit": "0",
+    "balance": "130685.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "01/09/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-862851485594 | 862851485594 | 01/09/26 | 1,094.00 | 1,30,685.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 74,
+    "date": "2026-09-03",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY SEP26",
+    "debit": "0",
+    "credit": "67000.00",
+    "balance": "197685.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "03/09/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY SEP26 | ZZHDN6806282703 | 03/09/26 | 67,000.00 | 1,97,685.22"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 75,
+    "date": "2026-09-04",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-721483533488",
+    "debit": "1563.00",
+    "credit": "0",
+    "balance": "196122.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "04/09/26 | UPI-METRO CAFE-metrocafe@zzupi-721483533488 | 721483533488 | 04/09/26 | 1,563.00 | 1,96,122.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 76,
+    "date": "2026-09-05",
+    "narration": "ATW-454775XXXXXX8809-ZZ ATM A14",
+    "debit": "4000.00",
+    "credit": "0",
+    "balance": "192122.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "05/09/26 | ATW-454775XXXXXX8809-ZZ ATM A14 | ATM2780 | 05/09/26 | 4,000.00 | 1,92,122.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 77,
+    "date": "2026-09-06",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-378906365977",
+    "debit": "16000.00",
+    "credit": "0",
+    "balance": "176122.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "06/09/26 | UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-378906365977 | 378906365977 | 06/09/26 | 16,000.00 | 1,76,122.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 78,
+    "date": "2026-09-06",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-917791658059",
+    "debit": "916.00",
+    "credit": "0",
+    "balance": "175206.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "06/09/26 | UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-917791658059 | 917791658059 | 06/09/26 | 916.00 | 1,75,206.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 79,
+    "date": "2026-09-07",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-693642730696",
+    "debit": "659.00",
+    "credit": "0",
+    "balance": "174547.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "07/09/26 | UPI-CITY MEDICOS-citymedicos@zzupi-693642730696 | 693642730696 | 07/09/26 | 659.00 | 1,74,547.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 80,
+    "date": "2026-09-10",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-398653889884",
+    "debit": "886.00",
+    "credit": "0",
+    "balance": "173661.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "10/09/26 | UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-398653889884 | 398653889884 | 10/09/26 | 886.00 | 1,73,661.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 81,
+    "date": "2026-09-10",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-703229461121",
+    "debit": "877.00",
+    "credit": "0",
+    "balance": "172784.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "10/09/26 | UPI-RAJ AUTO STAND-rajauto@zzupi-703229461121 | 703229461121 | 10/09/26 | 877.00 | 1,72,784.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 82,
+    "date": "2026-09-11",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-680285236362",
+    "debit": "1316.00",
+    "credit": "0",
+    "balance": "171468.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "11/09/26 | UPI-QUICKBITE FOODS-quickbite@zzupi-680285236362 | 680285236362 | 11/09/26 | 1,316.00 | 1,71,468.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 83,
+    "date": "2026-09-12",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-178848119043",
+    "debit": "1319.00",
+    "credit": "0",
+    "balance": "170149.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "12/09/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-178848119043 | 178848119043 | 12/09/26 | 1,319.00 | 1,70,149.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 84,
+    "date": "2026-09-13",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-547053481608",
+    "debit": "1268.00",
+    "credit": "0",
+    "balance": "168881.22",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "13/09/26 | UPI-RAJ AUTO STAND-rajauto@zzupi-547053481608 | 547053481608 | 13/09/26 | 1,268.00 | 1,68,881.22"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 85,
+    "date": "2026-09-13",
+    "narration": "POS 492891XXXXXX7078 STYLEHUB FASHION",
+    "debit": "3206.66",
+    "credit": "0",
+    "balance": "165674.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "13/09/26 | POS 492891XXXXXX7078 STYLEHUB FASHION | POS2059 | 13/09/26 | 3,206.66 | 1,65,674.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 86,
+    "date": "2026-09-16",
+    "narration": "BBPS-STATE POWER DISCOM-CA909561828",
+    "debit": "1201.00",
+    "credit": "0",
+    "balance": "164473.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "16/09/26 | BBPS-STATE POWER DISCOM-CA909561828 | BBPS4672290 | 16/09/26 | 1,201.00 | 1,64,473.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 87,
+    "date": "2026-09-17",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-425771158512",
+    "debit": "1366.00",
+    "credit": "0",
+    "balance": "163107.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "17/09/26 | UPI-CITY MEDICOS-citymedicos@zzupi-425771158512 | 425771158512 | 17/09/26 | 1,366.00 | 1,63,107.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 88,
+    "date": "2026-09-19",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-805291434451",
+    "debit": "1401.00",
+    "credit": "0",
+    "balance": "161706.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "19/09/26 | UPI-METRO CAFE-metrocafe@zzupi-805291434451 | 805291434451 | 19/09/26 | 1,401.00 | 1,61,706.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 89,
+    "date": "2026-09-20",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-187037509967",
+    "debit": "399.00",
+    "credit": "0",
+    "balance": "161307.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "20/09/26 | UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-187037509967 | 187037509967 | 20/09/26 | 399.00 | 1,61,307.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 90,
+    "date": "2026-09-20",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-132443975309",
+    "debit": "1298.00",
+    "credit": "0",
+    "balance": "160009.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "20/09/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-132443975309 | 132443975309 | 20/09/26 | 1,298.00 | 1,60,009.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 91,
+    "date": "2026-09-20",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-343241508351",
+    "debit": "1583.00",
+    "credit": "0",
+    "balance": "158426.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "20/09/26 | UPI-RAJ AUTO STAND-rajauto@zzupi-343241508351 | 343241508351 | 20/09/26 | 1,583.00 | 1,58,426.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 92,
+    "date": "2026-09-20",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-986058000331",
+    "debit": "1577.00",
+    "credit": "0",
+    "balance": "156849.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "20/09/26 | UPI-QUICKBITE FOODS-quickbite@zzupi-986058000331 | 986058000331 | 20/09/26 | 1,577.00 | 1,56,849.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 93,
+    "date": "2026-09-22",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-981667658874",
+    "debit": "1325.00",
+    "credit": "0",
+    "balance": "155524.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "22/09/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-981667658874 | 981667658874 | 22/09/26 | 1,325.00 | 1,55,524.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 94,
+    "date": "2026-09-26",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-344572366520",
+    "debit": "1066.00",
+    "credit": "0",
+    "balance": "154458.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "26/09/26 | UPI-QUICKBITE FOODS-quickbite@zzupi-344572366520 | 344572366520 | 26/09/26 | 1,066.00 | 1,54,458.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 95,
+    "date": "2026-09-28",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-333337905050",
+    "debit": "1511.00",
+    "credit": "0",
+    "balance": "152947.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 3,
+     "line_text": "28/09/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-333337905050 | 333337905050 | 28/09/26 | 1,511.00 | 1,52,947.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 96,
+    "date": "2026-09-29",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-468689217625",
+    "debit": "1221.00",
+    "credit": "0",
+    "balance": "151726.56",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "29/09/26 | UPI-FRESHMART GROCERS-freshmart@zzupi-468689217625 | 468689217625 | 29/09/26 | 1,221.00 | 1,51,726.56"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 97,
+    "date": "2026-09-30",
+    "narration": "SB INTEREST CREDIT",
+    "debit": "0",
+    "credit": "143.79",
+    "balance": "151870.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "30/09/26 | SB INTEREST CREDIT | INT | 30/09/26 | 143.79 | 1,51,870.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 98,
+    "date": "2026-10-01",
+    "narration": "POS 476064XXXXXX4746 STYLEHUB FASHION",
+    "debit": "3396.00",
+    "credit": "0",
+    "balance": "113474.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "01/10/26 | POS 476064XXXXXX4746 STYLEHUB FASHION | POS4380 | 01/10/26 | 3,396.00 | 1,13,474.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 99,
+    "date": "2026-10-02",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY OCT26",
+    "debit": "0",
+    "credit": "67000.00",
+    "balance": "180474.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "02/10/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY OCT26 | ZZHDN6649337112 | 02/10/26 | 67,000.00 | 1,80,474.35"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 100,
+    "date": "2026-10-02",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-245680880787",
+    "debit": "1163.00",
+    "credit": "0",
+    "balance": "179311.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "02/10/26 | UPI-FRESHMART GROCERS-freshmart@zzupi-245680880787 | 245680880787 | 02/10/26 | 1,163.00 | 1,79,311.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 101,
+    "date": "2026-10-05",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-848479576016",
+    "debit": "16000.00",
+    "credit": "0",
+    "balance": "163311.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "05/10/26 | UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-848479576016 | 848479576016 | 05/10/26 | 16,000.00 | 1,63,311.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 102,
+    "date": "2026-10-05",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-127639611586",
+    "debit": "1734.00",
+    "credit": "0",
+    "balance": "161577.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "05/10/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-127639611586 | 127639611586 | 05/10/26 | 1,734.00 | 1,61,577.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 103,
+    "date": "2026-10-05",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-195067564644",
+    "debit": "1091.00",
+    "credit": "0",
+    "balance": "160486.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "05/10/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-195067564644 | 195067564644 | 05/10/26 | 1,091.00 | 1,60,486.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 104,
+    "date": "2026-10-07",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-449149731986",
+    "debit": "821.00",
+    "credit": "0",
+    "balance": "159665.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "07/10/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-449149731986 | 449149731986 | 07/10/26 | 821.00 | 1,59,665.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 105,
+    "date": "2026-10-08",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-647504867511",
+    "debit": "959.00",
+    "credit": "0",
+    "balance": "158706.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "08/10/26 | UPI-RAJ AUTO STAND-rajauto@zzupi-647504867511 | 647504867511 | 08/10/26 | 959.00 | 1,58,706.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 106,
+    "date": "2026-10-09",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-197169716452",
+    "debit": "1544.00",
+    "credit": "0",
+    "balance": "157162.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "09/10/26 | UPI-RAJ AUTO STAND-rajauto@zzupi-197169716452 | 197169716452 | 09/10/26 | 1,544.00 | 1,57,162.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 107,
+    "date": "2026-10-09",
+    "narration": "ATW-417270XXXXXX4743-ZZ ATM A35",
+    "debit": "4000.00",
+    "credit": "0",
+    "balance": "153162.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "09/10/26 | ATW-417270XXXXXX4743-ZZ ATM A35 | ATM8877 | 09/10/26 | 4,000.00 | 1,53,162.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 108,
+    "date": "2026-10-11",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-256498445767",
+    "debit": "2029.00",
+    "credit": "0",
+    "balance": "151133.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "11/10/26 | UPI-RAJ AUTO STAND-rajauto@zzupi-256498445767 | 256498445767 | 11/10/26 | 2,029.00 | 1,51,133.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 109,
+    "date": "2026-10-12",
+    "narration": "BBPS-STATE POWER DISCOM-CA998785723",
+    "debit": "2266.00",
+    "credit": "0",
+    "balance": "148867.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "12/10/26 | BBPS-STATE POWER DISCOM-CA998785723 | BBPS6508112 | 12/10/26 | 2,266.00 | 1,48,867.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 110,
+    "date": "2026-10-12",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-985510091192",
+    "debit": "1619.00",
+    "credit": "0",
+    "balance": "147248.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "12/10/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-985510091192 | 985510091192 | 12/10/26 | 1,619.00 | 1,47,248.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 111,
+    "date": "2026-10-21",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-937131336241",
+    "debit": "799.00",
+    "credit": "0",
+    "balance": "146449.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "21/10/26 | UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-937131336241 | 937131336241 | 21/10/26 | 799.00 | 1,46,449.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 112,
+    "date": "2026-10-22",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-297392716362",
+    "debit": "1101.00",
+    "credit": "0",
+    "balance": "145348.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "22/10/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-297392716362 | 297392716362 | 22/10/26 | 1,101.00 | 1,45,348.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 113,
+    "date": "2026-10-24",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-876873773461",
+    "debit": "1762.00",
+    "credit": "0",
+    "balance": "143586.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "24/10/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-876873773461 | 876873773461 | 24/10/26 | 1,762.00 | 1,43,586.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 114,
+    "date": "2026-10-25",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-975092947119",
+    "debit": "739.00",
+    "credit": "0",
+    "balance": "142847.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "25/10/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-975092947119 | 975092947119 | 25/10/26 | 739.00 | 1,42,847.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 115,
+    "date": "2026-10-26",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-545940589226",
+    "debit": "1235.00",
+    "credit": "0",
+    "balance": "141612.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "26/10/26 | UPI-CITY MEDICOS-citymedicos@zzupi-545940589226 | 545940589226 | 26/10/26 | 1,235.00 | 1,41,612.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 116,
+    "date": "2026-10-27",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-798030269295",
+    "debit": "1832.00",
+    "credit": "0",
+    "balance": "139780.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "27/10/26 | UPI-FRESHMART GROCERS-freshmart@zzupi-798030269295 | 798030269295 | 27/10/26 | 1,832.00 | 1,39,780.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 117,
+    "date": "2026-10-30",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-845549506715",
+    "debit": "1242.00",
+    "credit": "0",
+    "balance": "138538.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "30/10/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-845549506715 | 845549506715 | 30/10/26 | 1,242.00 | 1,38,538.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 118,
+    "date": "2026-10-31",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-746159846817",
+    "debit": "1494.00",
+    "credit": "0",
+    "balance": "137044.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "31/10/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-746159846817 | 746159846817 | 31/10/26 | 1,494.00 | 1,37,044.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 119,
+    "date": "2026-11-01",
+    "narration": "NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY NOV26",
+    "debit": "0",
+    "credit": "67000.00",
+    "balance": "204044.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "01/11/26 | NEFT CR-ZZHD0001187-BRIGHTLEAF SOFTWARE SERVICES PVT LTD-SALARY NOV26 | ZZHDN7767522449 | 01/11/26 | 67,000.00 | 2,04,044.35"
+    },
+    "label": "salary",
+    "lender": null
+   },
+   {
+    "index": 120,
+    "date": "2026-11-02",
+    "narration": "UPI-FRESHMART GROCERS-freshmart@zzupi-848278772732",
+    "debit": "1106.00",
+    "credit": "0",
+    "balance": "202938.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "02/11/26 | UPI-FRESHMART GROCERS-freshmart@zzupi-848278772732 | 848278772732 | 02/11/26 | 1,106.00 | 2,02,938.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 121,
+    "date": "2026-11-03",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-335038361324",
+    "debit": "944.00",
+    "credit": "0",
+    "balance": "201994.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "03/11/26 | UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-335038361324 | 335038361324 | 03/11/26 | 944.00 | 2,01,994.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 122,
+    "date": "2026-11-04",
+    "narration": "UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-724195678368",
+    "debit": "16000.00",
+    "credit": "0",
+    "balance": "185994.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "04/11/26 | UPI-RAMESH PROPERTIES RENT-rameshprop@zzupi-724195678368 | 724195678368 | 04/11/26 | 16,000.00 | 1,85,994.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 123,
+    "date": "2026-11-04",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-108346826849",
+    "debit": "848.00",
+    "credit": "0",
+    "balance": "185146.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "04/11/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-108346826849 | 108346826849 | 04/11/26 | 848.00 | 1,85,146.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 124,
+    "date": "2026-11-05",
+    "narration": "UPI-METRO CAFE-metrocafe@zzupi-440229387088",
+    "debit": "726.00",
+    "credit": "0",
+    "balance": "184420.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "05/11/26 | UPI-METRO CAFE-metrocafe@zzupi-440229387088 | 440229387088 | 05/11/26 | 726.00 | 1,84,420.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 125,
+    "date": "2026-11-06",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-175847563451",
+    "debit": "1609.00",
+    "credit": "0",
+    "balance": "182811.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "06/11/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-175847563451 | 175847563451 | 06/11/26 | 1,609.00 | 1,82,811.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 126,
+    "date": "2026-11-07",
+    "narration": "ATW-430599XXXXXX7543-ZZ ATM A69",
+    "debit": "3500.00",
+    "credit": "0",
+    "balance": "179311.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "07/11/26 | ATW-430599XXXXXX7543-ZZ ATM A69 | ATM3739 | 07/11/26 | 3,500.00 | 1,79,311.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 127,
+    "date": "2026-11-08",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-202640895286",
+    "debit": "759.00",
+    "credit": "0",
+    "balance": "178552.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "08/11/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-202640895286 | 202640895286 | 08/11/26 | 759.00 | 1,78,552.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 128,
+    "date": "2026-11-10",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-751406811890",
+    "debit": "892.00",
+    "credit": "0",
+    "balance": "177660.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 4,
+     "line_text": "10/11/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-751406811890 | 751406811890 | 10/11/26 | 892.00 | 1,77,660.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 129,
+    "date": "2026-11-11",
+    "narration": "UPI-SUNRISE BAKERY-sunrise@zzupi-976945879635",
+    "debit": "1112.00",
+    "credit": "0",
+    "balance": "176548.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "11/11/26 | UPI-SUNRISE BAKERY-sunrise@zzupi-976945879635 | 976945879635 | 11/11/26 | 1,112.00 | 1,76,548.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 130,
+    "date": "2026-11-12",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-573421522674",
+    "debit": "1097.00",
+    "credit": "0",
+    "balance": "175451.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "12/11/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-573421522674 | 573421522674 | 12/11/26 | 1,097.00 | 1,75,451.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 131,
+    "date": "2026-11-14",
+    "narration": "BBPS-STATE POWER DISCOM-CA409291082",
+    "debit": "2264.00",
+    "credit": "0",
+    "balance": "173187.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "14/11/26 | BBPS-STATE POWER DISCOM-CA409291082 | BBPS1809342 | 14/11/26 | 2,264.00 | 1,73,187.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 132,
+    "date": "2026-11-14",
+    "narration": "UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-687145267370",
+    "debit": "823.00",
+    "credit": "0",
+    "balance": "172364.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "14/11/26 | UPI-ANNAPURNA TIFFIN SERVICE-annapurna@zzupi-687145267370 | 687145267370 | 14/11/26 | 823.00 | 1,72,364.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 133,
+    "date": "2026-11-18",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-317478150123",
+    "debit": "1642.00",
+    "credit": "0",
+    "balance": "170722.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "18/11/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-317478150123 | 317478150123 | 18/11/26 | 1,642.00 | 1,70,722.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 134,
+    "date": "2026-11-18",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-550922818168",
+    "debit": "1195.00",
+    "credit": "0",
+    "balance": "169527.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "18/11/26 | UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-550922818168 | 550922818168 | 18/11/26 | 1,195.00 | 1,69,527.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 135,
+    "date": "2026-11-21",
+    "narration": "UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-427010626274",
+    "debit": "799.00",
+    "credit": "0",
+    "balance": "168728.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "21/11/26 | UPI-SKYLINE MOBILE RECHARGE-skyline@zzupi-427010626274 | 427010626274 | 21/11/26 | 799.00 | 1,68,728.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 136,
+    "date": "2026-11-21",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-867889311325",
+    "debit": "1478.00",
+    "credit": "0",
+    "balance": "167250.35",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "21/11/26 | UPI-QUICKBITE FOODS-quickbite@zzupi-867889311325 | 867889311325 | 21/11/26 | 1,478.00 | 1,67,250.35"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 137,
+    "date": "2026-11-24",
+    "narration": "POS 471015XXXXXX7511 STYLEHUB FASHION",
+    "debit": "3109.08",
+    "credit": "0",
+    "balance": "164141.27",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "24/11/26 | POS 471015XXXXXX7511 STYLEHUB FASHION | POS1407 | 24/11/26 | 3,109.08 | 1,64,141.27"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 138,
+    "date": "2026-11-25",
+    "narration": "UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-924164095425",
+    "debit": "1256.00",
+    "credit": "0",
+    "balance": "162885.27",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "25/11/26 | UPI-SHREE GANESH KIRANA-shreeganesh@zzupi-924164095425 | 924164095425 | 25/11/26 | 1,256.00 | 1,62,885.27"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 139,
+    "date": "2026-11-25",
+    "narration": "UPI-QUICKBITE FOODS-quickbite@zzupi-786672949939",
+    "debit": "1382.00",
+    "credit": "0",
+    "balance": "161503.27",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "25/11/26 | UPI-QUICKBITE FOODS-quickbite@zzupi-786672949939 | 786672949939 | 25/11/26 | 1,382.00 | 1,61,503.27"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 140,
+    "date": "2026-11-27",
+    "narration": "UPI-RAJ AUTO STAND-rajauto@zzupi-333066154334",
+    "debit": "1323.00",
+    "credit": "0",
+    "balance": "160180.27",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "27/11/26 | UPI-RAJ AUTO STAND-rajauto@zzupi-333066154334 | 333066154334 | 27/11/26 | 1,323.00 | 1,60,180.27"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 141,
+    "date": "2026-11-27",
+    "narration": "UPI-MANOJ DAIRY-manojdairy@zzupi-304909831301",
+    "debit": "734.00",
+    "credit": "0",
+    "balance": "159446.27",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "27/11/26 | UPI-MANOJ DAIRY-manojdairy@zzupi-304909831301 | 304909831301 | 27/11/26 | 734.00 | 1,59,446.27"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 142,
+    "date": "2026-11-28",
+    "narration": "UPI-CITY MEDICOS-citymedicos@zzupi-602372922559",
+    "debit": "685.00",
+    "credit": "0",
+    "balance": "158761.27",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "28/11/26 | UPI-CITY MEDICOS-citymedicos@zzupi-602372922559 | 602372922559 | 28/11/26 | 685.00 | 1,58,761.27"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 143,
+    "date": "2026-11-29",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-242840812137",
+    "debit": "680.00",
+    "credit": "0",
+    "balance": "158081.27",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "29/11/26 | UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-242840812137 | 242840812137 | 29/11/26 | 680.00 | 1,58,081.27"
+    },
+    "label": "other",
+    "lender": null
+   },
+   {
+    "index": 144,
+    "date": "2026-11-30",
+    "narration": "UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-327914773387",
+    "debit": "708.00",
+    "credit": "0",
+    "balance": "157373.27",
+    "source": {
+     "document": "bank_statement",
+     "page": 5,
+     "line_text": "30/11/26 | UPI-GREEN LEAF VEGETABLES-greenleaf@zzupi-327914773387 | 327914773387 | 30/11/26 | 708.00 | 1,57,373.27"
+    },
+    "label": "other",
+    "lender": null
+   }
+  ],
+  "seconds": 4.9,
+  "tokens": 2605,
+  "draft_id": "ea0f9ffc297c"
+ }
+}
