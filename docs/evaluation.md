@@ -205,3 +205,63 @@ Before the final test, the dev set was run once more with `--fresh`, so every AI
 | Tokens per applicant | mean 2,660, total 26,605 |
 
 This version is tagged `frozen-before-test` in git. The test set is run once on it.
+
+## 5. Final test (data/test, run once)
+
+**How it was run.**
+- **Version:** the code tagged `frozen-before-test` (commit `3f3a351`). No code, prompt, policy or expected answer changed before or after.
+- **Command:** `python evaluate.py --set test --final-test --fresh --patient`, so every AI call was new. It ran once, on 2026-12-31 at 18:16. All 5 applicants finished in that one run (the free quota did not run out).
+- **Raw output:** saved exactly as produced:
+  - [summary](eval-runs/test-20261231-181649.md)
+  - [JSON](eval-runs/test-20261231-181649.json)
+  - [console log](eval-runs/test-20261231-181649-console.txt)
+
+| Measure | Result |
+|---|---|
+| Decision accuracy | **5/5** |
+| **Wrong approvals** | **0** |
+| Fact accuracy | 42/50 (84%): T01-T04 10/10 each, T05 2/10 |
+| Label accuracy | 553/553 lines read (100%). T05's 157 lines were not read at all, so they are not in this count |
+| Rule accuracy | 32/40 (80%): T01-T04 8/8 each, T05 0/8 |
+| AI notes that passed the code checks | 4/5 (T05 used the template) |
+| Time per applicant | mean 4.8 s, max 5.3 s |
+| Tokens per applicant | mean 2,452, total 12,260 |
+
+| ID | Decision | Expected | Facts | Rules | Time | Tokens |
+|---|---|---|---|---|---|---|
+| T01 | APPROVE | APPROVE | 10/10 | 8/8 | 5.3 s | 2,594 |
+| T02 | APPROVE | APPROVE | 10/10 | 8/8 | 4.49 s | 2,648 |
+| T03 | REFER | REFER | 10/10 | 8/8 | 4.9 s | 2,630 |
+| T04 | REJECT | REJECT | 10/10 | 8/8 | 5.18 s | 2,732 |
+| T05 | REFER | REFER | 2/10 | 0/8 | 4.32 s | 1,656 |
+
+### Right decision for the wrong reason: T05
+
+**T05 is right only by accident of the safety rule.**
+- **Expected:** REFER, because the statement shows an EMI the applicant did not declare (R8 FAIL), while every other rule passes.
+- **What the app did:** T05 uses the fourth bank layout (D), which never appears in the development set. The app could not read a single transaction line from it. It said so ("No transaction lines could be read from the bank statement. Its layout is not supported yet, so the file needs a manual review."), and every statement-based rule became UNKNOWN, which gives REFER.
+- **So the app did not read the file and did not find the hidden EMI.** It referred the file only because the layout is unsupported. An officer would get the right recommendation, but would still have to do the whole bank-statement review by hand, and would not be told about the hidden EMI.
+- **What still worked:**
+  - The salary slip was read correctly (slip net pay right).
+  - The new EMI was right; it comes from the form, not the statement.
+  - The app did not crash or guess: no income, FOIR or EMI was invented.
+- **The note:** the AI note listed the unknown rules but left out R8, so the code check rejected it and the fixed template was used. This is the check working as designed.
+
+T01-T04 got every fact and every rule right, so their decisions are right for the right reasons.
+
+### Every failure, in plain words
+
+1. **T05, the bank statement could not be read** (8 facts, 8 rules). The statement parser recognises the column layouts seen in development. Layout D's lines did not match any of them, so it found no transactions.
+   - As a result, income, existing EMIs, FOIR, average balance, bounces, months covered, balance breaks and undeclared EMIs are all missing, and R1-R8 are all UNKNOWN.
+   - The expected answers had R1-R7 PASS and R8 FAIL.
+   - This is the one real weakness the test found: a new bank format is not read at all. The app fails safely (REFER, with a clear message), but it gives the officer no help on that file.
+2. **T05, AI note not used.** The AI note did not mention R8 (UNKNOWN here), so code replaced it with the template. This is not a wrong answer, but it counts as 1 of 5 notes not worded by the AI.
+
+Nothing was fixed after the test, as agreed.
+
+### How much this test shows (read before trusting the numbers)
+
+- **The test is very small.** Five files is too few to estimate accuracy: one more mistake would move decision accuracy from 100% to 80%.
+- **T01-T04 only test new applicants, not new formats.** They use bank layouts A-C, the same formats as the development set. They show the app works on applicants it was not tuned on, but they do not show it handles new documents.
+- **T05's layout is held out, not truly unseen.** Claude designed the T05 layout (with a checker that confirmed it extracts correctly), and it was kept out of development and debugging. Real bank statements will differ in ways this one does not.
+- **The safe direction held:** across the development and test runs there were no wrong approvals, and the file the app could not read was referred, not approved. That is the property the design was built around, and it held here. Five files cannot prove it in general.
