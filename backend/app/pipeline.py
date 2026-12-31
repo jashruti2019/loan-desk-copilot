@@ -22,6 +22,7 @@ from app import config
 from app.ai_extractor import label_transactions, read_salary_slip
 from app import working as w
 from app.alerts import build_alerts
+from app.suggestion import largest_loan
 from app.formatting import indian_digits, inr
 from app.identity import check_identity
 from app.llm_client import AIError
@@ -116,15 +117,17 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
                           slip.net_pay, identity_problems)
 
     # 5. Rules and recommendation
-    rules = check_rules(RuleInputs(
+    inputs = RuleInputs(
         income=income, foir=foir, bounce_count=len(bounces) if bounces is not None else None,
         average_balance=average, new_emi=new_emi, slip_net_pay=slip.net_pay,
         months_covered=months_covered, months_required=months_required,
         balance_break_count=len(breaks) if breaks is not None else None,
         undeclared_emis=[calc.emi_label(e) for e in undeclared] if undeclared is not None else None,
         identity_problems=identity_problems,
-    ))
+    )
+    rules = check_rules(inputs)
     decision = decide(rules)
+    suggestion = largest_loan(inputs, rules, existing_total, application.tenure_months)
 
     # Facts shown to the officer, each with its sources
     def lines_of(items):
@@ -206,6 +209,6 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
                        sort_keys=True)
     return AnalysisResult(
         applicant_id=application.applicant_id, applicant_name=application.name, decision=decision,
-        facts=facts, rules=rules, note=note, warnings=warnings, checks=checks, alerts=alerts,
+        facts=facts, rules=rules, note=note, warnings=warnings, checks=checks, alerts=alerts, suggestion=suggestion,
         key_facts=key_facts, transactions=txns, seconds=seconds, tokens=tokens,
         draft_id=hashlib.sha256(draft.encode()).hexdigest()[:12])

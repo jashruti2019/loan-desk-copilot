@@ -166,3 +166,17 @@ def test_alerts_in_the_result(with_fake_ai):
     [alert] = result.alerts
     assert alert.kind == "hidden_emi" and "PINNACLE AUTO FINANCE" in alert.lines[0]
     assert "FOIR with it: 23.54%; without it: 18.06%" in alert.lines[-1]
+
+
+def test_suggestion_only_when_foir_is_the_only_failure(with_fake_ai):
+    from decimal import Decimal
+    with_fake_ai()
+    application, slip, statement = load_d01()
+    assert analyse(application, slip, statement).suggestion is None            # approved: nothing to suggest
+    too_big = application.model_copy(update={"loan_amount": Decimal("1500000")})
+    result = analyse(too_big, slip, statement)
+    assert [r.rule_id for r in result.rules if r.status != "PASS"] == ["R2"]
+    s = result.suggestion
+    assert s and s.loan_amount % 1000 == 0 and s.loan_amount < Decimal("1500000") and s.foir <= Decimal("0.50")
+    assert s.tenure_months == application.tenure_months
+    assert result.decision == "REJECT"                                        # the suggestion changes nothing

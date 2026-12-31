@@ -97,6 +97,14 @@ class Alert(BaseModel):
     sources: list[Source] = []
 
 
+class Suggestion(BaseModel):
+    """Largest loan that fits when FOIR is the only failed rule. A suggestion, never an approval."""
+    loan_amount: Decimal
+    tenure_months: int
+    emi: Decimal
+    foir: Decimal
+
+
 class Note(BaseModel):
     text: str
     written_by: Literal["ai", "template"]
@@ -113,6 +121,7 @@ class AnalysisResult(BaseModel):
     warnings: list[str] = []
     checks: list[str] = []        # things the officer should look at; they do not change the decision
     alerts: list[Alert] = []      # serious findings shown in a box above the policy findings
+    suggestion: Optional[Suggestion] = None   # only when FOIR is the only failed rule
     key_facts: dict = {}          # the main numbers in machine-readable form (for evaluation and export)
     transactions: list[Transaction] = []   # every statement line with its label and source
     seconds: float = 0

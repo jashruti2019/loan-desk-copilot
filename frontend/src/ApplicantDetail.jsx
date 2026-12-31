@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge } from "./ApplicantList.jsx";
+import { Badge, rupees } from "./ApplicantList.jsx";
 import { checkDecision, isOutdated, MIN_REASON, saveDecision } from "./decisions.js";
 import { linkParts } from "./numbers.js";
 
@@ -34,6 +34,14 @@ export default function ApplicantDetail({ result, decision, onBack, onDecision }
             {result.note.check_problems.length > 0 && ` AI note not used: ${result.note.check_problems.join("; ")}`}
             {" "}Time {result.seconds} s, AI tokens {result.tokens}. Click a figure to see its source.
           </p>
+          {result.suggestion && (
+            <div className="suggestion">
+              <b>Suggestion, not an approval.</b> FOIR is the only failed rule. The largest loan that fits at
+              the same tenure is <b>{rupees(result.suggestion.loan_amount)}</b> over {result.suggestion.tenure_months} months
+              (EMI {rupees(result.suggestion.emi)}, FOIR {(result.suggestion.foir * 100).toFixed(2)}%), rounded down
+              to Rs 1,000 and rechecked against all eight rules. The officer decides whether to offer it.
+            </div>
+          )}
         </section>
         <section>
           <OfficerDecisionForm result={result} decision={decision} onDecision={onDecision} />

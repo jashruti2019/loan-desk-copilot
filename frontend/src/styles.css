@@ -30,3 +30,4 @@ tr.source-row td { background: #f3f6fc; }
 .alerts { margin: 16px 0; }
 .alert { background: #fdecea; border: 2px solid #b42318; border-radius: 4px; padding: 0 12px 8px; margin-bottom: 8px; }
 .alert h3 { color: #9b1c1c; margin: 8px 0 4px; }
+.suggestion { background: #eef4ff; border-left: 4px solid #2754c5; padding: 8px 12px; margin-bottom: 8px; }
