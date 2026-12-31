@@ -6,7 +6,8 @@ import { exactPercent, linkParts } from "./numbers.js";
 // Screen 2: one applicant. The officer reads the draft, the findings and the facts,
 // then accepts the draft or overrides it with a reason. Every money or % figure can be
 // clicked to show where it was read (document, page, exact line) and how it was worked out.
-export default function ApplicantDetail({ result, decision, onBack, onDecision }) {
+export default function ApplicantDetail({ entry, decision, busy, onBack, onDecision, onRunLive }) {
+  const result = entry.result;
   const [openFacts, setOpenFacts] = useState([]);
 
   function toggleFact(name) {
@@ -24,6 +25,17 @@ export default function ApplicantDetail({ result, decision, onBack, onDecision }
     <>
       <button onClick={onBack}>&larr; Back to applicants</button>
       <h2>{result.applicant_name} <span className="muted">({result.applicant_id})</span></h2>
+      <div className={`origin ${entry.origin}`}>
+        {entry.origin === "saved"
+          ? <><b>Saved result</b> from {entry.savedAt}: the real AI result of the version frozen before the
+              final test ({entry.version}). Opening it used no AI quota.</>
+          : <><b>Live result</b>: analysed just now with the AI ({result.tokens} tokens, {result.seconds} s).</>}
+        {onRunLive && (
+          <button onClick={onRunLive} disabled={busy}>
+            {busy ? "Running live... (usually under 15 seconds)" : entry.origin === "saved" ? "Run live" : "Run live again"}
+          </button>
+        )}
+      </div>
 
       <div className="columns">
         <section>

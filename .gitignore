@@ -33,3 +33,6 @@ logs/
 
 # Saved AI replies (may contain document text)
 .ai_cache/
+
+# Copy of data/dev made at deploy time (see vercel.json)
+backend/samples/

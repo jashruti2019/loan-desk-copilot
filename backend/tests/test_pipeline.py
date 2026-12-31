@@ -180,3 +180,14 @@ def test_suggestion_only_when_foir_is_the_only_failure(with_fake_ai):
     assert s and s.loan_amount % 1000 == 0 and s.loan_amount < Decimal("1500000") and s.foir <= Decimal("0.50")
     assert s.tenure_months == application.tenure_months
     assert result.decision == "REJECT"                                        # the suggestion changes nothing
+
+
+def test_out_of_quota_is_not_turned_into_a_refer(monkeypatch):
+    """A live run that hits the daily quota must say so, not return a REFER draft."""
+    from app.llm_client import QuotaExceeded
+
+    def out_of_quota(*args, **kwargs):
+        raise QuotaExceeded("quota used up")
+    monkeypatch.setattr(ai_extractor, "chat_json", out_of_quota)
+    with pytest.raises(QuotaExceeded):
+        analyse(*load_d01())

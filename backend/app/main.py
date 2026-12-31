@@ -3,11 +3,14 @@
 Endpoints:
   GET  /api/health                  - is the server up, is an AI key set
   GET  /api/samples                 - sample applicants (development set only)
-  POST /api/analyze/sample/{id}     - analyse a sample applicant's files
+  GET  /api/saved/{id}              - a sample's saved result from the frozen version (no AI call)
+  POST /api/analyze/sample/{id}     - analyse a sample applicant's files live
   POST /api/analyze                 - analyse uploaded files (application JSON + 2 PDFs)
 
 Officer decisions (accept / override) are kept in the visitor's browser, not on
 the server: visitors never see each other's decisions, and Vercel keeps no files.
+If the free AI quota is used up, a live run returns 429 with a clear message;
+saved results keep working because they need no AI call.
 """
 
 import json
@@ -16,9 +19,11 @@ import re
 import uuid
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from app import config
+from app.llm_client import QuotaExceeded
 from app.models import AnalysisResult, Application
 from app.pipeline import analyse
 
@@ -57,30 +62,60 @@ def health():
     return {"ok": True, "ai_key_set": bool(config.GROQ_API_KEY), "model": config.GROQ_MODEL}
 
 
+def valid_id(sample_id: str) -> bool:
+    return bool(re.fullmatch(r"[A-Za-z0-9_-]+", sample_id))
+
+
+def load_saved(sample_id: str) -> dict | None:
+    path = config.SAVED_RESULTS_DIR / f"{sample_id}.json"
+    if not valid_id(sample_id) or not path.is_file():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def run_analysis(application: Application, slip: bytes, statement: bytes) -> AnalysisResult:
+    try:
+        return analyse(application, slip, statement)
+    except QuotaExceeded as exc:
+        raise HTTPException(429, f"{exc} Saved results still work.")
+
+
 @app.get("/api/samples")
 def samples():
     """List development applicants. Only application.json is read (never expected answers)."""
     result = []
-    for folder in sorted(config.SAMPLES_DIR.iterdir()):
+    folders = sorted(config.SAMPLES_DIR.iterdir()) if config.SAMPLES_DIR.is_dir() else []
+    for folder in folders:
         form = folder / "application.json"
         if form.exists():
             app_form = json.loads(form.read_text(encoding="utf-8"))
+            saved = load_saved(folder.name)
             result.append({"id": folder.name, "name": app_form.get("name"),
-                           "loan_amount": app_form.get("loan_amount"), "tenure_months": app_form.get("tenure_months")})
+                           "loan_amount": app_form.get("loan_amount"), "tenure_months": app_form.get("tenure_months"),
+                           "saved_at": saved["saved_at"] if saved else None})
     return result
+
+
+@app.get("/api/saved/{sample_id}")
+def saved_result(sample_id: str):
+    """The real result of the frozen version for a sample (no AI call, no quota)."""
+    saved = load_saved(sample_id)
+    if saved is None:
+        raise HTTPException(404, "No saved result for this applicant.")
+    return saved
 
 
 @app.post("/api/analyze/sample/{sample_id}", response_model=AnalysisResult)
 def analyze_sample(sample_id: str):
-    if not re.fullmatch(r"[A-Za-z0-9_-]+", sample_id) or not (config.SAMPLES_DIR / sample_id).is_dir():
+    if not valid_id(sample_id) or not (config.SAMPLES_DIR / sample_id).is_dir():
         raise HTTPException(404, "No such sample applicant.")
     folder = config.SAMPLES_DIR / sample_id
     try:
         application = load_application((folder / "application.json").read_bytes())
-        return analyse(application, (folder / "salary_slip.pdf").read_bytes(),
-                       (folder / "bank_statement.pdf").read_bytes())
+        slip, statement = (folder / "salary_slip.pdf").read_bytes(), (folder / "bank_statement.pdf").read_bytes()
     except FileNotFoundError:
         raise HTTPException(404, "This sample is missing one of its files.")
+    return run_analysis(application, slip, statement)
 
 
 @app.post("/api/analyze", response_model=AnalysisResult)
@@ -90,11 +125,16 @@ async def analyze_upload(application: UploadFile = File(...), salary_slip: Uploa
     for name, upload in {"application": application, "salary_slip": salary_slip,
                          "bank_statement": bank_statement}.items():
         files[name] = await upload.read()
-        if len(files[name]) > config.MAX_UPLOAD_BYTES:
-            raise HTTPException(413, f"{name} is larger than 5 MB.")
+    if sum(len(data) for data in files.values()) > config.MAX_UPLOAD_TOTAL_BYTES:
+        raise HTTPException(413, "The three files are larger than 4 MB in total. Please upload smaller files.")
     form = load_application(files["application"])
     # The app gives every upload its own ID, whatever the form says, so an upload can
     # never replace a sample or pick up another file's recorded decision.
     form.applicant_id = f"U-{uuid.uuid4().hex[:8].upper()}"
-    return analyse(form, files["salary_slip"], files["bank_statement"])
+    return run_analysis(form, files["salary_slip"], files["bank_statement"])
+
+
+# In Docker, the built screens are served from the same server (on Vercel, by Vercel itself).
+if config.FRONTEND_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=config.FRONTEND_DIST, html=True), name="screens")
 

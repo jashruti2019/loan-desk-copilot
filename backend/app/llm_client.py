@@ -12,6 +12,7 @@ never reuses an old answer. A cached answer costs 0 tokens.
 
 import hashlib
 import json
+import math
 import time
 from pathlib import Path
 
@@ -22,6 +23,11 @@ from app import config
 
 class AIError(Exception):
     """The AI step failed (no key, timeout, rate limit, bad reply)."""
+
+
+class QuotaExceeded(AIError):
+    """The free AI quota is used up for now. A live run stops with this message instead of
+    returning a REFER draft made without the AI; saved results keep working."""
 
 
 def chat_json(system: str, user: str, schema: dict, schema_name: str, max_tokens: int = 4000) -> tuple[dict, int]:
@@ -55,9 +61,10 @@ def chat_json(system: str, user: str, schema: dict, schema_name: str, max_tokens
 
         if response.status_code == 429:      # rate limited: wait as told, if the wait is short
             wait = float(response.headers.get("retry-after", "5"))
-            problem = "the free AI quota is used up for now (rate limit)"
             if wait > config.GROQ_MAX_WAIT_SECONDS or attempt == config.GROQ_MAX_RETRIES:
-                break
+                minutes = max(1, math.ceil(wait / 60))
+                raise QuotaExceeded(f"The free AI quota is used up for now (rate limit). "
+                                    f"Try again in about {minutes} minute{'s' if minutes > 1 else ''}.")
             time.sleep(wait)
             continue
         if response.status_code >= 400:

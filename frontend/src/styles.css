@@ -31,3 +31,7 @@ tr.source-row td { background: #f3f6fc; }
 .alert { background: #fdecea; border: 2px solid #b42318; border-radius: 4px; padding: 0 12px 8px; margin-bottom: 8px; }
 .alert h3 { color: #9b1c1c; margin: 8px 0 4px; }
 .suggestion { background: #eef4ff; border-left: 4px solid #2754c5; padding: 8px 12px; margin-bottom: 8px; }
+.origin { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 12px;
+  margin-bottom: 12px; border-radius: 4px; }
+.origin.saved { background: #eef1f5; border: 1px solid #c5ccd6; }
+.origin.live { background: #e8f5ec; border: 1px solid #9ccfab; }

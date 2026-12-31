@@ -26,6 +26,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from app import config
+from app.llm_client import QuotaExceeded
 from app.models import Application
 from app.pipeline import analyse
 
@@ -157,17 +158,24 @@ def main():
     folders = sorted(p for p in (ROOT / "data" / args.set).iterdir() if (p / "expected.json").exists())
     if args.only:
         folders = [f for f in folders if f.name in args.only]
-    runs = []
+    runs, stopped = [], ""
     for i, folder in enumerate(folders):
         if i and args.pause:
             time.sleep(args.pause)
         print(f"running {folder.name} ...", flush=True)
-        runs.append(evaluate_one(folder))
+        try:
+            runs.append(evaluate_one(folder))
+        except QuotaExceeded as exc:     # finish the missing ones later with --only
+            stopped = f"Stopped at {folder.name}: {exc} Run the rest later with --only."
+            print(stopped, flush=True)
+            break
         print(f"  {runs[-1]['decision']} (expected {runs[-1]['expected_decision']}) "
               f"{runs[-1]['seconds']} s {runs[-1]['tokens']} tokens", flush=True)
 
     # save first, then print (so a console problem can never lose the results)
-    text = report(runs, args)
+    if not runs:
+        sys.exit("No applicant finished, nothing saved.")
+    text = report(runs, args) + (f"\n\n**Incomplete run.** {stopped}" if stopped else "")
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     (RESULTS_DIR / f"{args.set}-{stamp}.md").write_text(text + "\n", encoding="utf-8")

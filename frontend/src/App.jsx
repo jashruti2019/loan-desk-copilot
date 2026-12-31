@@ -5,10 +5,11 @@ import { loadDecisions } from "./decisions.js";
 
 // Two screens: the applicant list, and one applicant's detail (address #D01 or #U-...,
 // so the browser's back button returns to the list).
-// Results are kept here, so going back to the list does not lose them.
+// Opening a sample shows its SAVED result (real AI result of the frozen version; no AI
+// quota used). "Run live" analyses it again with the AI. Uploads are always live.
 export default function App() {
   const [samples, setSamples] = useState([]);
-  const [results, setResults] = useState({});       // applicant id -> analysis result
+  const [results, setResults] = useState({});       // applicant id -> {result, origin: "saved"|"live", savedAt}
   const [decisions, setDecisions] = useState(() => loadDecisions(window.localStorage));  // this browser only
   const [openId, setOpenIdState] = useState(window.location.hash.slice(1) || null);   // null = list screen
   const [busyId, setBusyId] = useState(null);
@@ -27,33 +28,43 @@ export default function App() {
   function setOpenId(id) {
     window.location.hash = id || "";
     setOpenIdState(id);
+    setError("");
   }
 
-  // Opening #D03 directly (a link or a refresh) analyses that sample.
+  // Opening #D03 directly (a link or a refresh) opens that sample's saved result.
   useEffect(() => {
-    if (openId && !results[openId] && !busyId && samples.some((s) => s.id === openId)) analyseSample(openId);
+    if (openId && !results[openId] && !busyId && samples.some((s) => s.id === openId)) openSample(openId);
   }, [openId, samples]);
 
-  async function analyse(id, request) {
+  async function request(id, call, toEntry) {
     setBusyId(id); setError("");
     try {
-      const response = await request();
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.detail || `Server error ${response.status}`);
-      const key = body.applicant_id;   // samples: D01...; uploads: a new U-... id from the server
-      setResults((old) => ({ ...old, [key]: body }));
-      setOpenId(key);
+      const response = await call();
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const detail = typeof body.detail === "string" ? body.detail : `Server error ${response.status}`;
+        throw new Error(response.status === 413 && !body.detail ? "The files are too large (limit 4 MB in total)." : detail);
+      }
+      const entry = toEntry(body);
+      setResults((old) => ({ ...old, [entry.result.applicant_id]: entry }));
+      setOpenId(entry.result.applicant_id);
     } catch (e) {
-      setError(e.message);
+      setError(e.message === "Failed to fetch" ? "Cannot reach the server." : e.message);
     } finally {
       setBusyId(null);
     }
   }
 
-  const analyseSample = (id) => analyse(id, () => fetch(`/api/analyze/sample/${id}`, { method: "POST" }));
-  const analyseUpload = (form) => analyse("upload", () => fetch("/api/analyze", { method: "POST", body: form }));
+  const openSample = (id) => (results[id] ? setOpenId(id)
+    : request(id, () => fetch(`/api/saved/${id}`),
+      (body) => ({ result: body.result, origin: "saved", savedAt: body.saved_at, version: body.version })));
+  const runLive = (id) => request(id, () => fetch(`/api/analyze/sample/${id}`, { method: "POST" }),
+    (body) => ({ result: body, origin: "live" }));
+  const analyseUpload = (form) => request("upload", () => fetch("/api/analyze", { method: "POST", body: form }),
+    (body) => ({ result: body, origin: "live" }));
   const saveDecision = (saved) => setDecisions((old) => ({ ...old, [saved.applicant_id]: saved }));
-  const uploads = Object.values(results).filter((r) => r.applicant_id.startsWith("U-"));
+  const uploads = Object.values(results).map((e) => e.result).filter((r) => r.applicant_id.startsWith("U-"));
+  const isSample = (id) => samples.some((s) => s.id === id);
 
   return (
     <div className="page">
@@ -65,12 +76,12 @@ export default function App() {
       {error && <p className="error"><b>Error:</b> {error}</p>}
 
       {openId && results[openId] ? (
-        <ApplicantDetail result={results[openId]} decision={decisions[openId]}
-                         onBack={() => setOpenId(null)} onDecision={saveDecision} />
+        <ApplicantDetail entry={results[openId]} decision={decisions[openId]} busy={busyId === openId}
+                         onBack={() => setOpenId(null)} onDecision={saveDecision}
+                         onRunLive={isSample(openId) ? () => runLive(openId) : null} />
       ) : (
         <ApplicantList samples={samples} uploads={uploads} results={results} decisions={decisions} busyId={busyId}
-                       onAnalyse={analyseSample} onOpen={setOpenId} onUpload={analyseUpload}
-                       onError={setError} />
+                       onOpen={openSample} onUpload={analyseUpload} onError={setError} />
       )}
     </div>
   );

@@ -82,3 +82,27 @@ def test_changing_one_prompt_version_keeps_other_prompts_cached(setup, monkeypat
     chat_json("s", "doc", SCHEMA, "statement_labels")                      # still cached
     chat_json("s", "doc", SCHEMA, "decision_note")                         # new call
     assert len(calls) == 3
+
+
+# ---------- Public demo: quota and read-only disk ----------
+from app.llm_client import QuotaExceeded
+
+
+def test_long_rate_limit_raises_quota_exceeded_with_the_wait(setup):
+    setup(reply(429, headers={"retry-after": "840"}))
+    with pytest.raises(QuotaExceeded, match="14 minutes"):
+        chat_json("s", "u", SCHEMA, "t")
+
+
+def test_quota_exceeded_is_still_an_ai_error(setup):
+    setup(reply(429, headers={"retry-after": "840"}))
+    with pytest.raises(AIError):
+        chat_json("s", "u", SCHEMA, "t")
+
+
+def test_answer_still_returned_when_the_cache_cannot_be_written(setup, monkeypatch, tmp_path):
+    blocker = tmp_path / "a-file"
+    blocker.write_text("x")
+    monkeypatch.setattr(config, "AI_CACHE_DIR", blocker / "cache")    # mkdir under a file fails
+    setup(reply())
+    assert chat_json("s", "u", SCHEMA, "t") == ({"x": 1}, 42)

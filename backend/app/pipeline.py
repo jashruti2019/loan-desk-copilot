@@ -25,7 +25,7 @@ from app.alerts import build_alerts
 from app.suggestion import largest_loan
 from app.formatting import indian_digits, inr
 from app.identity import check_identity
-from app.llm_client import AIError
+from app.llm_client import AIError, QuotaExceeded
 from app.models import AnalysisResult, Application, Fact, SlipFacts, Source, Statement
 from app.note_writer import write_note
 from app.pdf_reader import PdfReadError, read_pdf
@@ -59,6 +59,8 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
         tokens += used
     except PdfReadError as exc:
         warnings.append(str(exc))
+    except QuotaExceeded:
+        raise                     # out of quota: say so; never a REFER draft made without the AI
     except AIError as exc:
         warnings.append(f"Salary slip not read: {exc}")
 
@@ -70,6 +72,8 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
             warnings += label_warnings
             tokens += used
             labelled = True
+        except QuotaExceeded:
+            raise
         except AIError as exc:
             warnings.append(f"Statement lines not labelled: {exc}")
 

@@ -40,3 +40,52 @@ def test_two_uploads_never_share_an_id():
 
 def test_officer_decisions_are_not_stored_on_the_server():
     assert client.get("/api/decisions").status_code in (404, 405)
+
+
+# ---------- Public demo ----------
+from app import config
+from app.llm_client import QuotaExceeded
+
+
+def test_saved_result_is_served_without_any_ai_call(monkeypatch):
+    def no_ai(*args, **kwargs):
+        raise AssertionError("the saved result must not run the pipeline")
+    monkeypatch.setattr(main, "analyse", no_ai)
+    body = client.get("/api/saved/D01").json()
+    assert body["saved_at"] == "2026-12-31 18:14" and "frozen-before-test" in body["version"]
+    assert body["result"]["applicant_id"] == "D01" and body["result"]["decision"] == "APPROVE"
+
+
+def test_unknown_saved_result_is_404():
+    assert client.get("/api/saved/D99").status_code == 404
+    assert client.get("/api/saved/..%2Fsecret").status_code == 404
+
+
+def test_samples_say_when_their_saved_result_is_from():
+    samples = {s["id"]: s for s in client.get("/api/samples").json()}
+    assert samples["D01"]["saved_at"] == "2026-12-31 18:14"
+
+
+def test_live_run_out_of_quota_gives_a_clear_429(monkeypatch):
+    def out_of_quota(*args, **kwargs):
+        raise QuotaExceeded("The free AI quota is used up for now. Try again in about 14 minutes.")
+    monkeypatch.setattr(main, "analyse", out_of_quota)
+    response = client.post("/api/analyze/sample/D01")
+    assert response.status_code == 429
+    assert "quota" in response.json()["detail"] and "Saved results still work" in response.json()["detail"]
+
+
+def test_uploads_over_4_mb_in_total_are_refused(monkeypatch):
+    monkeypatch.setattr(config, "MAX_UPLOAD_TOTAL_BYTES", 1000)
+    form = {"name": "X", "loan_amount": "1000", "tenure_months": 12, "application_date": "2026-12-15"}
+    files = {"application": ("a.json", json.dumps(form)), "salary_slip": ("s.pdf", b"%PDF" + b"0" * 600),
+             "bank_statement": ("b.pdf", b"%PDF" + b"0" * 600)}
+    response = client.post("/api/analyze", files=files)
+    assert response.status_code == 413 and "4 MB" in response.json()["detail"]
+
+
+def test_usage_log_setup_survives_a_read_only_disk(monkeypatch, tmp_path):
+    blocker = tmp_path / "a-file"
+    blocker.write_text("x")
+    monkeypatch.setattr(config, "USAGE_LOG", blocker / "logs" / "usage.log")
+    main.setup_usage_log()      # must not raise
