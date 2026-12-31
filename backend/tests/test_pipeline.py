@@ -103,3 +103,31 @@ def test_d01_sip_is_shown_as_recurring_debit_to_check_without_changing_decision(
     result = analyse(*load_d01())
     assert result.decision == "APPROVE"
     assert any("Recurring debit not counted as an EMI" in c and "MUTUAL FUND SIP" in c for c in result.checks)
+
+
+def test_draft_id_is_stable_and_changes_when_the_draft_changes(with_fake_ai):
+    with_fake_ai()
+    application, slip, statement = load_d01()
+    first, again = analyse(application, slip, statement), analyse(application, slip, statement)
+    assert first.draft_id and first.draft_id == again.draft_id
+    bigger = application.model_copy(update={"loan_amount": application.loan_amount * 3})
+    assert analyse(bigger, slip, statement).draft_id != first.draft_id
+
+
+def test_officer_sees_a_note_when_the_old_emi_amount_was_declared(with_fake_ai, monkeypatch):
+    """D01 declares Rs 3,200; pretend the last three debits rose to Rs 3,300."""
+    from decimal import Decimal
+    from app import pipeline
+    with_fake_ai()
+    real = pipeline.calc.find_existing_emis
+
+    def raised(txns):
+        emi_lines = [t for t in txns if t.label == "emi"]
+        for t in emi_lines[3:]:
+            t.debit = Decimal("3300.00")   # parsed amounts carry 2 decimals
+        return real(txns)
+    monkeypatch.setattr(pipeline.calc, "find_existing_emis", raised)
+    result = analyse(*load_d01())
+    assert any("declared EMI Rs 3,200.00" in c and "FOIR uses Rs 3,300.00" in c for c in result.checks)
+    assert next(r for r in result.rules if r.rule_id == "R8").status == "PASS"
+    assert result.key_facts["existing_emis_total"] == "3300.00"

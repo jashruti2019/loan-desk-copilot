@@ -198,6 +198,8 @@ def join_changed_emis(emis: list[dict]) -> list[dict]:
                           f"{inr(nxt['monthly_amount'])} in {min(months(nxt))}; counted once, at the latest amount")
                 current = {"lender": lender, "monthly_amount": nxt["monthly_amount"],
                            "lines": current["lines"] + nxt["lines"],
+                           "previous_amounts": current.get("previous_amounts", []) + [current["monthly_amount"]],
+                           "changed_in": min(months(nxt)),
                            "changed": "; ".join(filter(None, [current.get("changed"), change]))}
             else:
                 if not months(current) & months(nxt):                # no shared month, but interleaved
@@ -241,13 +243,26 @@ def compare_with_declared(found: list[dict], declared: list[DeclaredEmi]) -> tup
     """Return (EMIs in the statement that were not declared, declared EMIs not seen in the statement).
 
     Each declared EMI can match only one statement EMI, by amount within 1%.
+    First pass: the current amount. Second pass: for a loan whose EMI changed,
+    an OLD amount also counts as declared (the form was filled in before the
+    change). Its entry gets "declared_old_amount" so the officer sees a note;
+    FOIR still uses the latest amount.
     """
     unmatched_declared = list(declared)
-    undeclared = []
+    left = []
     for emi in found:
         match = next((d for d in unmatched_declared if amounts_match(emi["monthly_amount"], d.monthly_amount)), None)
         if match:
             unmatched_declared.remove(match)
+        else:
+            left.append(emi)
+    undeclared = []
+    for emi in left:
+        match = next((d for d in unmatched_declared
+                      if any(amounts_match(old, d.monthly_amount) for old in emi.get("previous_amounts", []))), None)
+        if match:
+            unmatched_declared.remove(match)
+            emi["declared_old_amount"] = match.monthly_amount
         else:
             undeclared.append(emi)
     return undeclared, unmatched_declared

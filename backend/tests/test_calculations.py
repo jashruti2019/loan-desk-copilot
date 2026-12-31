@@ -255,6 +255,32 @@ def test_unclear_amount_pattern_keeps_both_and_warns_the_officer():
     assert any("please check" in (e.get("warning") or "") for e in found)
 
 
+# ---------- Declared at the old amount after the EMI changed ----------
+def changed_loan():
+    return monthly("PINNACLE", "5000", months=(6, 7, 8)) + monthly("PINNACLE", "5200", months=(9, 10, 11), start_index=10)
+
+
+def test_old_declared_amount_counts_as_declared_and_foir_uses_latest():
+    found = find_existing_emis(changed_loan())
+    declared = [DeclaredEmi(lender="Pinnacle Auto", monthly_amount=D("5000"))]
+    undeclared, declared_missing = compare_with_declared(found, declared)
+    assert undeclared == [] and declared_missing == []          # not undeclared, not counted twice
+    assert existing_emi_total(found, declared_missing) == D("5200")
+    assert found[0]["declared_old_amount"] == D("5000")         # the pipeline shows the officer a note
+
+
+def test_declared_latest_amount_needs_no_note():
+    found = find_existing_emis(changed_loan())
+    undeclared, _ = compare_with_declared(found, [DeclaredEmi(lender="Pinnacle", monthly_amount=D("5200"))])
+    assert undeclared == [] and "declared_old_amount" not in found[0]
+
+
+def test_old_amount_match_does_not_steal_a_declaration_from_an_exact_match():
+    found = find_existing_emis(changed_loan() + monthly("SWIFTCASH", "5000", months=(6, 7, 8, 9, 10, 11), day=9, start_index=30))
+    undeclared, _ = compare_with_declared(found, [DeclaredEmi(lender="SwiftCash", monthly_amount=D("5000"))])
+    assert [e["lender"] for e in undeclared] == ["PINNACLE"]    # the Rs 5,000 declaration belongs to SWIFTCASH
+
+
 # ---------- review fix 5: recurring debits not counted as EMI ----------
 from app.calculations import recurring_debits_not_emi
 

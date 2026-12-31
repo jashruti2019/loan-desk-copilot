@@ -11,6 +11,8 @@ A failure in any step becomes a warning and the affected facts become
 unknown, which leads to REFER. Nothing is guessed.
 """
 
+import hashlib
+import json
 import logging
 import time
 from decimal import Decimal
@@ -87,7 +89,10 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
     checks = [f"Recurring debit not counted as an EMI, please check: {r['narration']} "
               f"({inr(r['amount'])} in {r['months']} months)"
               for r in (calc.recurring_debits_not_emi(txns) if labelled else [])]
-    checks += [e["changed"] for e in found_emis if e.get("changed")]
+    checks += [e["changed"] for e in found_emis if e.get("changed") and not e.get("declared_old_amount")]
+    checks += [f"{e['lender']}: declared EMI {inr(e['declared_old_amount'])}, but the statement shows "
+               f"{inr(e['monthly_amount'])} since {e['changed_in']}. Treated as declared; FOIR uses "
+               f"{inr(e['monthly_amount'])}" for e in found_emis if e.get("declared_old_amount")]
     warnings += sorted({e["warning"] for e in found_emis if e.get("warning")})
 
     average = breaks = None
@@ -167,19 +172,24 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
     # Usage log: tokens per applicant (cached AI answers count 0). Never logs the key or documents.
     log.info("applicant=%s model=%s tokens=%d seconds=%.2f decision=%s note=%s",
              application.applicant_id or "upload", config.GROQ_MODEL, tokens, seconds, decision, note.written_by)
+    key_facts = {
+        "monthly_income": str(income) if income is not None else None,
+        "slip_net_pay": str(slip.net_pay) if slip.net_pay is not None else None,
+        "existing_emis_total": str(existing_total) if existing_total is not None else None,
+        "new_emi": str(new_emi),
+        "foir_percent": f"{foir * 100:.2f}" if foir is not None else None,
+        "average_balance": str(average) if average is not None else None,
+        "bounce_count": len(bounces) if bounces is not None else None,
+        "months_covered": months_covered,
+        "balance_breaks": len(breaks) if breaks is not None else None,
+        "undeclared_emis": [e["lender"] for e in undeclared] if undeclared is not None else None,
+    }
+    # Fingerprint of the draft: if the file is analysed again and this changes, an
+    # officer decision recorded against the old draft is shown as outdated.
+    draft = json.dumps({"decision": decision, "rules": [r.status for r in rules], "key_facts": key_facts},
+                       sort_keys=True)
     return AnalysisResult(
         applicant_id=application.applicant_id, applicant_name=application.name, decision=decision,
         facts=facts, rules=rules, note=note, warnings=warnings, checks=checks,
-        key_facts={
-            "monthly_income": str(income) if income is not None else None,
-            "slip_net_pay": str(slip.net_pay) if slip.net_pay is not None else None,
-            "existing_emis_total": str(existing_total) if existing_total is not None else None,
-            "new_emi": str(new_emi),
-            "foir_percent": f"{foir * 100:.2f}" if foir is not None else None,
-            "average_balance": str(average) if average is not None else None,
-            "bounce_count": len(bounces) if bounces is not None else None,
-            "months_covered": months_covered,
-            "balance_breaks": len(breaks) if breaks is not None else None,
-            "undeclared_emis": [e["lender"] for e in undeclared] if undeclared is not None else None,
-        },
-        transactions=txns, seconds=seconds, tokens=tokens)
+        key_facts=key_facts, transactions=txns, seconds=seconds, tokens=tokens,
+        draft_id=hashlib.sha256(draft.encode()).hexdigest()[:12])
