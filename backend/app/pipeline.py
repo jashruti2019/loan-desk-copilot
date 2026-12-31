@@ -87,6 +87,8 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
     checks = [f"Recurring debit not counted as an EMI, please check: {r['narration']} "
               f"({inr(r['amount'])} in {r['months']} months)"
               for r in (calc.recurring_debits_not_emi(txns) if labelled else [])]
+    checks += [e["changed"] for e in found_emis if e.get("changed")]
+    warnings += sorted({e["warning"] for e in found_emis if e.get("warning")})
 
     average = breaks = None
     if statement and statement.opening_balance is not None:

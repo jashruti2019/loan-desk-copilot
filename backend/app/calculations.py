@@ -11,6 +11,7 @@ from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 
 from app import config
+from app.formatting import inr
 from app.models import DeclaredEmi, Transaction
 from app.narration import clean_narration
 
@@ -142,6 +143,9 @@ def find_existing_emis(transactions: list[Transaction]) -> list[dict]:
     loans is the most common count of debits per month (ties: the larger), so two
     loans with the SAME amount give 2. Months with a bounce are left out of that
     count, because a retry after a bounce adds an extra debit in that month.
+
+    Then one loan whose EMI changed midway is joined back together: see
+    join_changed_emis.
     """
     bounce_months = {month_of(t) for t in transactions if t.label == "bounce"}
     groups: dict[tuple[str, Decimal], list[Transaction]] = defaultdict(list)
@@ -156,10 +160,54 @@ def find_existing_emis(transactions: list[Transaction]) -> list[dict]:
         how_often = Counter(clean_months)            # e.g. {1: 5} -> one debit a month in 5 months
         top = max(how_often.values())
         loans = max(count for count, n in how_often.items() if n == top)
-        for k in range(loans):
-            name = lender if loans == 1 else f"{lender} (loan {k + 1} of {loans})"
-            emis.append({"lender": name, "monthly_amount": amount, "lines": lines})
-    return emis
+        if loans == 1:
+            emis.append({"lender": lender, "monthly_amount": amount, "lines": lines})
+        else:
+            for k in range(loans):
+                emis.append({"lender": f"{lender} (loan {k + 1} of {loans})", "monthly_amount": amount,
+                             "lines": lines})
+    return join_changed_emis(emis)
+
+
+def join_changed_emis(emis: list[dict]) -> list[dict]:
+    """Same lender, different amounts, never in the same month: one loan whose EMI changed.
+
+    - Clean change (every month of the old amount comes before every month of the new
+      one): one loan at the LATEST amount, with a "changed" note for the officer.
+    - Amounts in the same months: two loans running together, kept as two.
+    - Anything else (e.g. amounts alternating month by month) is unclear: both are
+      kept, which gives the higher and safer FOIR, with a "warning" for the officer.
+    Only single-loan entries are joined; same-amount pairs are left as they are.
+    """
+    def months(e):
+        return {month_of(t) for t in e["lines"]}
+
+    result, by_lender = [], defaultdict(list)
+    for e in emis:
+        if " (loan " in e["lender"]:
+            result.append(e)
+        else:
+            by_lender[e["lender"]].append(e)
+
+    for lender, items in by_lender.items():
+        items.sort(key=lambda e: min(months(e)))
+        current = items[0]
+        for nxt in items[1:]:
+            if max(months(current)) < min(months(nxt)):              # clean change
+                change = (f"EMI for {lender} changed from {inr(current['monthly_amount'])} to "
+                          f"{inr(nxt['monthly_amount'])} in {min(months(nxt))}; counted once, at the latest amount")
+                current = {"lender": lender, "monthly_amount": nxt["monthly_amount"],
+                           "lines": current["lines"] + nxt["lines"],
+                           "changed": "; ".join(filter(None, [current.get("changed"), change]))}
+            else:
+                if not months(current) & months(nxt):                # no shared month, but interleaved
+                    note = (f"{lender}: debits of {inr(current['monthly_amount'])} and {inr(nxt['monthly_amount'])} "
+                            "alternate between months; counted as two loans, please check")
+                    current["warning"] = nxt["warning"] = note
+                result.append(current)
+                current = nxt
+        result.append(current)
+    return result
 
 
 MANDATE = re.compile(r"\b(NACH|ACH|ECS)\b")

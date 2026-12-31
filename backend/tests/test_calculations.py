@@ -223,6 +223,38 @@ def test_retry_after_bounce_is_not_a_second_loan():
     assert len(found) == 1 and found[0]["monthly_amount"] == D("8400")
 
 
+# ---------- One loan whose EMI changes midway ----------
+def test_emi_that_changes_midway_is_one_loan_at_the_latest_amount():
+    lines = monthly("PINNACLE", "5000", months=(6, 7, 8)) + monthly("PINNACLE", "5200", months=(9, 10, 11), start_index=10)
+    found = find_existing_emis(lines)
+    assert len(found) == 1
+    assert found[0]["monthly_amount"] == D("5200")
+    assert len(found[0]["lines"]) == 6                      # every debit stays as evidence
+    assert "5,000" in found[0]["changed"] and "2026-09" in found[0]["changed"]
+    assert existing_emi_total(found, []) == D("5200")
+
+
+def test_two_loans_from_same_lender_in_the_same_months_are_still_two():
+    lines = monthly("PINNACLE", "5000", months=(6, 7, 8, 9, 10, 11))
+    lines += monthly("PINNACLE", "5200", months=(9, 10, 11), day=20, start_index=10)   # second loan started in Sep
+    found = find_existing_emis(lines)
+    assert sorted(e["monthly_amount"] for e in found) == [D("5000"), D("5200")]
+    assert not any(e.get("warning") for e in found)
+
+
+def test_different_lenders_are_never_merged():
+    lines = monthly("PINNACLE", "5000", months=(6, 7, 8)) + monthly("SWIFTCASH", "5200", months=(9, 10, 11), start_index=10)
+    assert len(find_existing_emis(lines)) == 2
+
+
+def test_unclear_amount_pattern_keeps_both_and_warns_the_officer():
+    # amounts alternate month by month: neither a clean change nor two loans running together
+    lines = monthly("PINNACLE", "5000", months=(6, 8, 10)) + monthly("PINNACLE", "5200", months=(7, 9, 11), start_index=10)
+    found = find_existing_emis(lines)
+    assert len(found) == 2                                  # counted separately: the safer (higher) FOIR
+    assert any("please check" in (e.get("warning") or "") for e in found)
+
+
 # ---------- review fix 5: recurring debits not counted as EMI ----------
 from app.calculations import recurring_debits_not_emi
 
