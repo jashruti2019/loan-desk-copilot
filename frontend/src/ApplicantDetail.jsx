@@ -1,10 +1,25 @@
 import { useState } from "react";
 import { Badge } from "./ApplicantList.jsx";
 import { checkDecision, isOutdated, MIN_REASON, saveDecision } from "./decisions.js";
+import { linkParts } from "./numbers.js";
 
 // Screen 2: one applicant. The officer reads the draft, the findings and the facts,
-// then accepts the draft or overrides it with a reason.
+// then accepts the draft or overrides it with a reason. Every money or % figure can be
+// clicked to show where it was read (document, page, exact line) and how it was worked out.
 export default function ApplicantDetail({ result, decision, onBack, onDecision }) {
+  const [openFacts, setOpenFacts] = useState([]);
+
+  function toggleFact(name) {
+    setOpenFacts((open) => (open.includes(name) ? open.filter((n) => n !== name) : [...open, name]));
+  }
+
+  function showFact(name) {        // from a number in the note or a rule: open its row and go there
+    setOpenFacts((open) => (open.includes(name) ? open : [...open, name]));
+    setTimeout(() => document.getElementById(factId(name))?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
+  }
+
+  const linked = (text) => <Linked text={text} facts={result.facts} onPick={showFact} />;
+
   return (
     <>
       <button onClick={onBack}>&larr; Back to applicants</button>
@@ -13,11 +28,11 @@ export default function ApplicantDetail({ result, decision, onBack, onDecision }
       <div className="columns">
         <section>
           <h3>Copilot draft: <Badge value={result.decision} /></h3>
-          <p className="note">{result.note.text}</p>
+          <p className="note">{linked(result.note.text)}</p>
           <p className="muted small">
             {result.note.written_by === "ai" ? "Worded by AI; numbers and rule IDs checked by code." : "Fixed template."}
             {result.note.check_problems.length > 0 && ` AI note not used: ${result.note.check_problems.join("; ")}`}
-            {" "}Time {result.seconds} s, AI tokens {result.tokens}.
+            {" "}Time {result.seconds} s, AI tokens {result.tokens}. Click a figure to see its source.
           </p>
         </section>
         <section>
@@ -34,28 +49,73 @@ export default function ApplicantDetail({ result, decision, onBack, onDecision }
         <tbody>
           {result.rules.map((r) => (
             <tr key={r.rule_id} className={r.status.toLowerCase()}>
-              <td>{r.rule_id} {r.title}</td><td><b>{r.status}</b></td><td>{r.detail}</td><td>{r.if_failed}</td>
+              <td>{r.rule_id} {r.title}</td><td><b>{r.status}</b></td><td>{linked(r.detail)}</td><td>{r.if_failed}</td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      <h3>Facts and where they were read</h3>
+      <h3>Facts (click a value for its source and working)</h3>
       <table>
-        <thead><tr><th>Fact</th><th>Value</th><th>Source (document, page, line)</th></tr></thead>
+        <thead><tr><th>Fact</th><th>Value</th><th>Sources</th></tr></thead>
         <tbody>
           {result.facts.map((f) => (
-            <tr key={f.name}>
-              <td>{f.name}</td>
-              <td>{f.value ?? <i>{f.status}</i>}{f.note && <div className="muted small">{f.note}</div>}</td>
-              <td className="small">{f.sources.map((s, i) => (
-                <div key={i}>{s.document.replace("_", " ")}{s.page ? ` p.${s.page}` : ""}: {s.line_text}</div>
-              ))}</td>
-            </tr>
+            <FactRow key={f.name} fact={f} open={openFacts.includes(f.name)} onToggle={() => toggleFact(f.name)} />
           ))}
         </tbody>
       </table>
     </>
+  );
+}
+
+const factId = (name) => "fact-" + name.replace(/[^A-Za-z0-9]+/g, "-");
+
+function Linked({ text, facts, onPick }) {
+  return linkParts(text, facts).map((part, i) => (part.fact
+    ? <button key={i} className="num" onClick={() => onPick(part.fact)} title="Show source">{part.text}</button>
+    : <span key={i}>{part.text}</span>));
+}
+
+const SHOWN_SOURCES = 3;   // longer lists stay closed until clicked
+
+function FactRow({ fact, open, onToggle }) {
+  const sources = fact.sources;
+  const hasDetail = sources.length > 0 || fact.working;
+  return (
+    <>
+      <tr id={factId(fact.name)} className={open ? "open" : ""}>
+        <td>{fact.name}</td>
+        <td>
+          {fact.value === null ? <i>{fact.status}</i>
+            : hasDetail ? <button className="num" onClick={onToggle}>{fact.value}</button> : fact.value}
+          {fact.note && <div className="muted small">{fact.note}</div>}
+        </td>
+        <td className="small muted">{sources.length ? `${sources.length} line${sources.length > 1 ? "s" : ""}` : "-"}</td>
+      </tr>
+      {open && hasDetail && (
+        <tr className="source-row">
+          <td colSpan={3}>
+            {fact.working && <div className="working"><b>Working:</b> {fact.working}</div>}
+            {sources.slice(0, SHOWN_SOURCES).map((s, i) => <SourceLine key={i} source={s} />)}
+            {sources.length > SHOWN_SOURCES && (
+              <details>
+                <summary>Show all {sources.length} source lines</summary>
+                {sources.slice(SHOWN_SOURCES).map((s, i) => <SourceLine key={i} source={s} />)}
+              </details>
+            )}
+          </td>
+        </tr>
+      )}
+    </>
+  );
+}
+
+function SourceLine({ source }) {
+  return (
+    <div className="source">
+      <span className="muted">{source.document.replace("_", " ")}{source.page ? `, page ${source.page}` : ""}:</span>{" "}
+      <code>{source.line_text}</code>
+    </div>
   );
 }
 

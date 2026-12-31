@@ -22,3 +22,8 @@ tr.unknown td { background: #fff4e0; }
 .upload, .override { display: flex; flex-direction: column; gap: 8px; max-width: 480px; }
 .upload label, .override label { display: flex; flex-direction: column; gap: 4px; }
 .outdated { color: #9b1c1c; font-weight: bold; }
+button.num { padding: 0 3px; border: none; border-bottom: 1px dashed #2754c5; background: none; color: #2754c5;
+  font: inherit; cursor: pointer; }
+tr.source-row td { background: #f3f6fc; }
+.working { margin-bottom: 6px; }
+.source code { font-size: 0.85em; }

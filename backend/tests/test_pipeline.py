@@ -145,3 +145,14 @@ def test_lender_names_are_clean_and_show_the_monthly_amount(with_fake_ai):
     assert "PINNACLE AUTO FINANCE (Rs 3,200.00 a month)" in emis.note
     assert any("ASHOKA MUTUAL FUND SIP" in c and "NACH" not in c for c in result.checks)
     assert result.key_facts["undeclared_emis"] == ["PINNACLE AUTO FINANCE"]
+
+
+def test_calculated_facts_carry_their_working(with_fake_ai):
+    with_fake_ai()
+    result = analyse(*load_d01())
+    working = {f.name: f.working for f in result.facts}
+    assert working["FOIR"].startswith("(3,200 + 10,547) / 58,400 = 23.54%")
+    assert working["Existing EMIs (statement + declared elsewhere)"] == "3,200 (PINNACLE AUTO FINANCE) = 3,200"
+    assert working["New EMI (16% a year)"].endswith("10,547 (rounded to the rupee)")
+    assert working["Net monthly income (median salary credit)"].startswith("Median")
+    assert "days" in working["Average daily balance"]

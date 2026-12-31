@@ -78,6 +78,7 @@ class Fact(BaseModel):
     status: Literal["ok", "missing", "uncertain"] = "ok"
     sources: list[Source] = []
     note: str = ""
+    working: str = ""            # how a calculated number was worked out, with the real inputs
 
 
 class RuleResult(BaseModel):

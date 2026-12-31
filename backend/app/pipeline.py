@@ -20,6 +20,7 @@ from decimal import Decimal
 from app import calculations as calc
 from app import config
 from app.ai_extractor import label_transactions, read_salary_slip
+from app import working as w
 from app.formatting import indian_digits, inr
 from app.identity import check_identity
 from app.llm_client import AIError
@@ -127,7 +128,8 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
         Fact(name="Net monthly income (median salary credit)", value=money(income),
              status="ok" if income is not None else "missing",
              sources=lines_of(t for t in txns if t.label == "salary"),
-             note="Salary by month: " + ", ".join(f"{m}: {indian_digits(v)}" for m, v in salary_by_month.items())),
+             note="Salary by month: " + ", ".join(f"{m}: {indian_digits(v)}" for m, v in salary_by_month.items()),
+             working=w.income_working(salary_by_month, income) if income is not None else ""),
         Fact(name="Salary slip net pay", value=money(slip.net_pay),
              status="ok" if slip.net_pay is not None else "missing",
              sources=[slip.net_pay_source] if slip.net_pay_source else []),
@@ -136,14 +138,21 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
              sources=[s for e in found_emis for s in lines_of(e["lines"])],
              note="; ".join([calc.emi_label(e) for e in found_emis] +
                             [f"{d.lender} ({inr(d.monthly_amount)} a month, declared, not in statement)"
-                             for d in declared_missing])),
+                             for d in declared_missing]),
+             working=w.emis_working(found_emis, declared_missing, existing_total) if existing_total is not None else ""),
         Fact(name="New EMI (16% a year)", value=money(new_emi),
              sources=[Source(document="application", line_text=
-                             f"Loan {inr(application.loan_amount)} over {application.tenure_months} months")]),
+                             f"Loan {inr(application.loan_amount)} over {application.tenure_months} months")],
+             working=w.new_emi_working(application.loan_amount, application.tenure_months, new_emi)),
         Fact(name="FOIR", value=f"{foir * 100:.2f}%" if foir is not None else None,
-             status="ok" if foir is not None else "missing"),
+             status="ok" if foir is not None else "missing",
+             working=w.foir_working([e["monthly_amount"] for e in found_emis] +
+                                    [d.monthly_amount for d in declared_missing], new_emi, income, foir)
+             if foir is not None else ""),
         Fact(name="Average daily balance", value=money(average), status="ok" if average is not None else "missing",
-             sources=[statement.opening_source] if statement and statement.opening_source else []),
+             sources=[statement.opening_source] if statement and statement.opening_source else [],
+             working=w.average_working(statement.period_start, statement.period_end, average)
+             if average is not None else ""),
         Fact(name="Bounces", value=str(len(bounces)) if bounces is not None else None,
              status="ok" if bounces is not None else "missing",
              sources=[s for g in (bounces or []) for s in lines_of(g)]),
