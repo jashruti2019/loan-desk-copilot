@@ -91,3 +91,66 @@ answer changed.
 data, so a perfect development score partly reflects tuning to it. Only the held-out
 test set (Phase 5) shows whether the fix generalises. One test file uses a bank layout
 that never appears in development.
+
+### Fix 2: short officer-style note and Indian number format (note prompt v4, then v5)
+
+**Change.**
+- Money shown to the officer uses Indian grouping (Rs 1,33,097.51).
+- The note prompt asks for what an officer writes:
+  - the recommendation first;
+  - only the failed or unknown rules, with their IDs and numbers;
+  - one sentence with the other key figures;
+  - for R5/R6/R7 problems, a warning that the figures cannot be relied on;
+  - the closing line that the officer decides.
+- It must not go through R1 to R8 one by one.
+- v4 still produced an R1-R8 walk-through for APPROVE files, so v5 adds: "cite rule IDs only for failed or unknown rules; if everything passed, say all policy checks passed".
+- The code checks on the note did not change: numbers, rule IDs, statuses and decision words are still checked, and the template is used if the note fails.
+
+**New score.**
+
+| Measure | After fix 1 | After fix 2 (v4 note, fresh) | After fix 2 (v5 note) |
+|---|---|---|---|
+| Fact accuracy | 100/100 | 100/100 | 100/100 |
+| Label accuracy | 100% | 100% | 100% |
+| Rule accuracy | 80/80 | 80/80 | 80/80 |
+| Decision accuracy | 10/10 | 10/10 | 10/10 |
+| Wrong approvals | 0 | 0 | 0 |
+| AI notes that passed the code checks | 10/10 | 10/10 | 10/10 |
+| Mean time / tokens per applicant | 6.2 s / 2,617 | 6.8 s / 2,796 | not comparable (see below) |
+
+- **v4 note, fresh.** [Run file](eval-runs/dev-20261231-032902.md): every AI call was new.
+- **v5 note.** [Run file](eval-runs/dev-20261231-172901.md): run with `--patient`, without `--fresh`. Only the note was asked again; the slip and label answers are the saved v4-run replies from the same prompt versions. Its time and token figures therefore cover only the note calls (about 990 tokens per note) and cannot be compared with the fresh runs.
+- **Example (D01, APPROVE, 24 words).** "Recommendation: APPROVE. All policy checks passed. Income Rs 58,400.00, FOIR 23.54%, average balance Rs 1,33,097.51, bounces 0. Final decision rests with the credit officer."
+
+**Remaining weaknesses in the v5 notes** (all 10 passed the code checks; these are wording issues, not wrong facts):
+- D02 states the income twice.
+- D08 (R6 failed) does not add the "cannot be relied on until verified" sentence that D07 and D09 do.
+- Note length varies from 24 to 72 words.
+
+**The 03:33 run is NOT a real score.** [`dev-20261231-033354`](eval-runs/dev-20261231-033354.md)
+- **What happened.** The free Groq limit of 100 requests a day ran out during this run. 8 of 10 applicants got rate-limit errors, so their slip and labels were never read and they fell to UNKNOWN/REFER. It shows 5/10 decisions and 53/100 facts, but that measures the quota, not the copilot.
+- **The file.** It is kept for the record and marked as not a real score inside the file.
+- **What changed because of it.** AI replies are now cached per prompt, so changing the note prompt re-asks only the note. `evaluate.py --patient` waits out rate limits instead of failing.
+
+### Code fixes made during this phase (no score change on the dev set)
+
+These came from review findings. Each was written test-first.
+- Separate loans from the same lender.
+- Bounces from different lenders on the same day.
+- Identity check (R5).
+- Note status and contradiction checks.
+- Recurring NACH/ACH/ECS debit check.
+- Net pay only from a net pay line.
+- **One loan whose EMI changes midway** (e.g. Rs 5,000 then Rs 5,200) is counted once, at the latest amount, with a note for the officer. Two loans in the same months still count as two, and an unclear pattern keeps both (the safer, higher FOIR) and shows a warning. No dev file has this pattern, so it is covered by unit tests only.
+
+### Summary
+
+| | First result | Final (dev) |
+|---|---|---|
+| Decision accuracy | 8/10 | 10/10 |
+| Fact accuracy | 94/100 | 100/100 |
+| Label accuracy | 98.4% | 100% |
+| Rule accuracy | 71/80 | 80/80 |
+| Wrong approvals | 0 | 0 |
+
+These are development-set numbers after tuning on the development set. The held-out test set has not been run.
