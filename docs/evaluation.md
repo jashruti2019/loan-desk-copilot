@@ -1,8 +1,22 @@
 # Evaluation
 
-How the copilot scores against the hand-written expected answers. All runs use the
-**development set only** (`data/dev`, 10 applicants). The final test set (`data/test`)
-has not been run.
+## Results in short
+
+| | Decisions | Wrong approvals | Facts | Rules |
+|---|---|---|---|---|
+| First real-AI run, dev set (before any prompt change) | 8/10 | 0 | 94/100 | 71/80 |
+| Final dev run, fresh AI calls, frozen version | 10/10 | 0 | 100/100 | 80/80 |
+| **Test set, run once on the frozen version** | **5/5** | **0** | 42/50 | 32/40 |
+
+- **T05 is right for the wrong reason.** Its bank statement uses a layout never seen in development. The app could not read any of its transaction lines, so every statement rule became UNKNOWN and the file was referred. The expected REFER was for a hidden EMI, which the app did not find. See [section 5](#5-final-test-datatest-run-once).
+- T01-T04 got every fact and rule right.
+- **Limits:** 5 test files is a very small test. The dev score was reached after tuning on the dev set. The T05 layout was designed by Claude, so it is held out, not truly unseen.
+
+## About this document
+
+How the copilot scores against the hand-written expected answers. Sections 1-4 use the
+**development set** (`data/dev`, 10 applicants). The **test set** (`data/test`, 5
+applicants) was run once, on the version tagged `frozen-before-test`, in section 5.
 
 Produced by `backend/evaluate.py`. Every run's full output is saved in
 [`docs/eval-runs/`](eval-runs/).
@@ -153,7 +167,7 @@ These came from review findings. Each was written test-first.
 | Rule accuracy | 71/80 | 80/80 |
 | Wrong approvals | 0 | 0 |
 
-These are development-set numbers after tuning on the development set. The held-out test set has not been run.
+These are development-set numbers after tuning on the development set. The held-out test set was run later, once; see section 5.
 
 ## 3. Phase 4 (extras) and the score afterwards
 
