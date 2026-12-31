@@ -28,3 +28,13 @@ export function linkParts(text, facts) {
   if (plain) parts.push({ text: plain });
   return parts;
 }
+
+// A ratio as a percentage with up to 3 decimals: "0.4999777..." -> "49.998%".
+// Rounding never carries a value up to the next whole percent (49.9999 shows 49.999%, not 50%),
+// so a figure just under a limit is never shown as the limit.
+export function exactPercent(ratio) {
+  const x = Number(ratio) * 100;
+  let value = Math.round(x * 1000) / 1000;
+  if (Math.floor(value) > Math.floor(x)) value = Math.floor(x * 1000) / 1000;
+  return `${Number(value.toFixed(3))}%`;
+}

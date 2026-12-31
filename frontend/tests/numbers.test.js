@@ -24,3 +24,10 @@ test("a longer number that only starts with a fact value is not linked", () => {
 test("text without fact values is one plain part", () => {
   assert.deepEqual(linkParts("All policy checks passed.", facts), [{ text: "All policy checks passed." }]);
 });
+
+test("suggested FOIR shows its real value, not rounded up to the limit", async () => {
+  const { exactPercent } = await import("../src/numbers.js");
+  assert.equal(exactPercent("0.4999777777777777777777777778"), "49.998%");
+  assert.equal(exactPercent("0.45"), "45%");
+  assert.equal(exactPercent("0.4999999"), "49.999%");     // never shown as 50% while it is below 50%
+});

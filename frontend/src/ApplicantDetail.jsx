@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Badge, rupees } from "./ApplicantList.jsx";
 import { checkDecision, isOutdated, MIN_REASON, saveDecision } from "./decisions.js";
-import { linkParts } from "./numbers.js";
+import { exactPercent, linkParts } from "./numbers.js";
 
 // Screen 2: one applicant. The officer reads the draft, the findings and the facts,
 // then accepts the draft or overrides it with a reason. Every money or % figure can be
@@ -38,7 +38,7 @@ export default function ApplicantDetail({ result, decision, onBack, onDecision }
             <div className="suggestion">
               <b>Suggestion, not an approval.</b> FOIR is the only failed rule. The largest loan that fits at
               the same tenure is <b>{rupees(result.suggestion.loan_amount)}</b> over {result.suggestion.tenure_months} months
-              (EMI {rupees(result.suggestion.emi)}, FOIR {(result.suggestion.foir * 100).toFixed(2)}%), rounded down
+              (EMI {rupees(result.suggestion.emi)}, FOIR {exactPercent(result.suggestion.foir)}), rounded down
               to Rs 1,000 and rechecked against all eight rules. The officer decides whether to offer it.
             </div>
           )}

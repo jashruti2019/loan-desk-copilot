@@ -22,14 +22,21 @@ export function loadDecisions(storage) {
   }
 }
 
-export function saveDecision(storage, result, action, finalDecision, reason) {
+// "2026-12-31 18:07:05" in the officer's own time zone (toISOString would give UTC).
+export function localTimestamp(date) {
+  const two = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())} `
+    + `${two(date.getHours())}:${two(date.getMinutes())}:${two(date.getSeconds())}`;
+}
+
+export function saveDecision(storage, result, action, finalDecision, reason, now = new Date()) {
   const error = checkDecision(result, action, finalDecision, reason);
   if (error) throw new Error(error);
   const decision = {
     applicant_id: result.applicant_id, applicant_name: result.applicant_name,
     draft_decision: result.decision, draft_id: result.draft_id,   // which draft the officer saw
     action, final_decision: finalDecision, reason: reason.trim(),
-    decided_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+    decided_at: localTimestamp(now),
   };
   const all = loadDecisions(storage);
   all[result.applicant_id] = decision;

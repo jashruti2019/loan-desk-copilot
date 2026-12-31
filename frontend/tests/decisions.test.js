@@ -44,3 +44,10 @@ test("broken storage gives no decisions instead of crashing", () => {
   storage.setItem("loanDeskDecisions", "{not json");
   assert.deepEqual(loadDecisions(storage), {});
 });
+
+test("decision time is the officer's local time, not UTC", async () => {
+  const { localTimestamp } = await import("../src/decisions.js");
+  assert.equal(localTimestamp(new Date(2026, 11, 31, 18, 7, 5)), "2026-12-31 18:07:05");   // built in local time
+  const saved = saveDecision(fakeStorage(), result, "accept", "APPROVE", "", new Date(2026, 0, 2, 9, 4, 0));
+  assert.equal(saved.decided_at, "2026-01-02 09:04:00");
+});
