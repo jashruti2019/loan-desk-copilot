@@ -154,3 +154,37 @@ These came from review findings. Each was written test-first.
 | Wrong approvals | 0 | 0 |
 
 These are development-set numbers after tuning on the development set. The held-out test set has not been run.
+
+## 3. Phase 4 (extras) and the score afterwards
+
+**What changed** (code only; no prompt, rule or expected answer changed):
+- Uploads get their own ID from the app.
+- Officer decisions are kept in the browser, and a decision is marked outdated when the draft changes.
+- An old declared EMI amount counts as declared.
+- Lender names are clean and shown with the monthly amount.
+- Clicking a figure shows its source and working.
+- An alert box covers tampering, hidden EMIs and slip or identity mismatches.
+- When FOIR is the only failed rule, the largest loan that fits is shown as a suggestion.
+
+**Score** ([run file](eval-runs/dev-20261231-180206.md)):
+
+| Measure | Before Phase 4 | After Phase 4 |
+|---|---|---|
+| Fact accuracy | 100/100 | 100/100 |
+| Label accuracy | 100% | 100% |
+| Rule accuracy | 80/80 | 80/80 |
+| Decision accuracy | 10/10 | 10/10 |
+| Wrong approvals | 0 | 0 |
+| AI notes that passed the code checks | 10/10 | 10/10 |
+
+**How it was run.**
+- The run used `--patient`, without `--fresh`. The slip and label answers are the saved replies from the earlier fresh run. Phase 4 changed only code that runs after the AI, so this measures the Phase 4 changes. It does not re-measure the AI.
+- Only D06's note was asked again: its R8 detail now reads "QUICKRUPEE FINTECH PVT (Rs 9,500.00 a month)". The other nine notes were served from the cache, because the facts they are given did not change.
+- Time and tokens in this run are therefore not comparable with the fresh runs.
+
+**What the new parts show on the dev set:**
+- **D07 alert:** "2026-09-01: expected balance Rs 95,685.22, printed Rs 1,30,685.22, difference +Rs 35,000.00", and the reverse on 2026-10-01.
+- **D06 alert:** "QUICKRUPEE FINTECH PVT: Rs 9,500.00 a month ..." and "FOIR with it: 53.83%; without it: 30.08%".
+- **D09 alert:** slip Rs 62,000.00 vs bank Rs 51,200.00, 17.42% apart.
+- **D03 suggestion:** FOIR is its only failed rule, so it gets a suggestion of Rs 91,000 over 36 months (EMI Rs 3,199, FOIR 49.998%). This matches the hand calculation. D06 gets no suggestion because R8 also failed.
+- **Untested on dev:** the EMI-change and declared-old-amount paths never occur in the dev data. They are covered by unit tests only.
