@@ -1,0 +1,16 @@
+# Never put secrets or local leftovers into the image
+.env
+.env.*
+.git
+**/node_modules
+**/__pycache__
+backend/.ai_cache
+backend/samples
+logs
+tmp
+frontend/dist
+# The app never reads expected answers or the final test set
+data/test
+data/dev/*/expected.json
+data/dev/*/transactions_truth.json
+docs

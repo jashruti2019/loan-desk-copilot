@@ -1,0 +1,60 @@
+# Free GitHub Actions check on every push: all tests, then the Docker image is built,
+# started and asked for answers. No Groq key is used (live AI calls are not tested here).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Backend tests
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt
+          python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Browser tests and build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+  docker:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the image
+        run: docker compose up -d --build
+      - name: Check that it responds
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:8000/api/health && break
+            sleep 2
+          done
+          echo
+          curl -sf http://localhost:8000/api/health | grep -q '"ok":true'
+          test "$(curl -sf http://localhost:8000/api/samples | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')" = "10"
+          curl -sf http://localhost:8000/api/saved/D01 | grep -q '"decision":"APPROVE"'
+          curl -sf http://localhost:8000/ | grep -q "<title>Loan Desk Copilot</title>"
+          echo "Docker image answers: health, 10 samples, saved result, screens"
+      - name: Show logs if something failed
+        if: failure()
+        run: docker compose logs
+      - name: Stop
+        if: always()
+        run: docker compose down

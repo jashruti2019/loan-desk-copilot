@@ -1,0 +1,10 @@
+# One command:  docker compose up --build   then open http://localhost:8000
+# Works without an AI key (saved results); add GROQ_API_KEY to .env for live runs.
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
