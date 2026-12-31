@@ -188,3 +188,20 @@ These are development-set numbers after tuning on the development set. The held-
 - **D09 alert:** slip Rs 62,000.00 vs bank Rs 51,200.00, 17.42% apart.
 - **D03 suggestion:** FOIR is its only failed rule, so it gets a suggestion of Rs 91,000 over 36 months (EMI Rs 3,199, FOIR 49.998%). This matches the hand calculation. D06 gets no suggestion because R8 also failed.
 - **Untested on dev:** the EMI-change and declared-old-amount paths never occur in the dev data. They are covered by unit tests only.
+
+## 4. Fresh dev run on the version frozen before the test
+
+Before the final test, the dev set was run once more with `--fresh`, so every AI call was new on the exact code that is frozen ([run file](eval-runs/dev-20261231-181420.md)):
+
+| Measure | Result |
+|---|---|
+| Fact accuracy | 100/100 |
+| Label accuracy | 1406/1406 (100%) |
+| Rule accuracy | 80/80 |
+| Decision accuracy | 10/10 |
+| Wrong approvals | 0 |
+| AI notes that passed the code checks | 10/10 |
+| Time per applicant | mean 5.3 s, max 6.3 s (3 AI calls each) |
+| Tokens per applicant | mean 2,660, total 26,605 |
+
+This version is tagged `frozen-before-test` in git. The test set is run once on it.
