@@ -5,19 +5,20 @@ Endpoints:
   GET  /api/samples                 - sample applicants (development set only)
   POST /api/analyze/sample/{id}     - analyse a sample applicant's files
   POST /api/analyze                 - analyse uploaded files (application JSON + 2 PDFs)
-  POST /api/decisions               - save the officer's accept or override (override needs a reason)
-  GET  /api/decisions               - latest officer decision per applicant
+
+Officer decisions (accept / override) are kept in the visitor's browser, not on
+the server: visitors never see each other's decisions, and Vercel keeps no files.
 """
 
 import json
 import logging
 import re
+import uuid
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import ValidationError
 
 from app import config
-from app.decisions import OfficerDecision, latest_decisions, save_decision
 from app.models import AnalysisResult, Application
 from app.pipeline import analyse
 
@@ -92,18 +93,8 @@ async def analyze_upload(application: UploadFile = File(...), salary_slip: Uploa
         if len(files[name]) > config.MAX_UPLOAD_BYTES:
             raise HTTPException(413, f"{name} is larger than 5 MB.")
     form = load_application(files["application"])
+    # The app gives every upload its own ID, whatever the form says, so an upload can
+    # never replace a sample or pick up another file's recorded decision.
+    form.applicant_id = f"U-{uuid.uuid4().hex[:8].upper()}"
     return analyse(form, files["salary_slip"], files["bank_statement"])
 
-
-@app.post("/api/decisions", response_model=OfficerDecision)
-def record_decision(decision: OfficerDecision):
-    """Pydantic has already checked the action (422 if an override has no reason)."""
-    try:
-        return save_decision(decision)
-    except OSError:
-        raise HTTPException(503, "The decision could not be saved on this server.")
-
-
-@app.get("/api/decisions")
-def list_decisions():
-    return latest_decisions()

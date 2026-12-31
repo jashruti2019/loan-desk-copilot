@@ -13,7 +13,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from app import config
 from app.formatting import inr
 from app.models import DeclaredEmi, Transaction
-from app.narration import clean_narration
+from app.narration import clean_narration, lender_name
 
 
 def calculate_emi(principal: Decimal, months: int, annual_rate: Decimal = config.ANNUAL_INTEREST_RATE) -> Decimal:
@@ -230,8 +230,14 @@ def recurring_debits_not_emi(transactions: list[Transaction], min_months: int = 
         months = {month_of(t) for t in lines}
         if len(months) >= min_months:
             amount = Counter(t.debit for t in lines).most_common(1)[0][0]
-            found.append({"narration": narration, "amount": amount, "months": len(months), "lines": lines})
+            found.append({"narration": lender_name(narration), "amount": amount, "months": len(months),
+                          "lines": lines})
     return found
+
+
+def emi_label(emi: dict) -> str:
+    """'QUICKRUPEE FINTECH PVT (Rs 9,500.00 a month)': how an EMI is named everywhere."""
+    return f"{emi['lender']} ({inr(emi['monthly_amount'])} a month)"
 
 
 def amounts_match(a: Decimal, b: Decimal, tolerance: Decimal = config.EMI_MATCH_TOLERANCE) -> bool:

@@ -23,7 +23,7 @@ class RuleInputs:
     months_covered: list[str]
     months_required: list[str]
     balance_break_count: int | None          # None = could not check
-    undeclared_emis: list[str] | None        # lender names; None = could not check
+    undeclared_emis: list[str] | None        # 'LENDER (Rs X a month)'; None = could not check
     identity_problems: list[str] = field(default_factory=list)   # empty = documents belong together
     reasons_unknown: dict[str, str] = field(default_factory=dict)  # optional extra detail
 

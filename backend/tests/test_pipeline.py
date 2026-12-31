@@ -131,3 +131,17 @@ def test_officer_sees_a_note_when_the_old_emi_amount_was_declared(with_fake_ai, 
     assert any("declared EMI Rs 3,200.00" in c and "FOIR uses Rs 3,300.00" in c for c in result.checks)
     assert next(r for r in result.rules if r.rule_id == "R8").status == "PASS"
     assert result.key_facts["existing_emis_total"] == "3300.00"
+
+
+def test_lender_names_are_clean_and_show_the_monthly_amount(with_fake_ai):
+    with_fake_ai()
+    application, slip, statement = load_d01()
+    undeclared = application.model_copy(update={"declared_emis": []})   # D01's EMI is now undeclared
+    result = analyse(undeclared, slip, statement)
+    r8 = next(r for r in result.rules if r.rule_id == "R8")
+    assert r8.status == "FAIL" and "PINNACLE AUTO FINANCE (Rs 3,200.00 a month)" in r8.detail
+    assert "NACH" not in r8.detail
+    emis = next(f for f in result.facts if f.name.startswith("Existing EMIs"))
+    assert "PINNACLE AUTO FINANCE (Rs 3,200.00 a month)" in emis.note
+    assert any("ASHOKA MUTUAL FUND SIP" in c and "NACH" not in c for c in result.checks)
+    assert result.key_facts["undeclared_emis"] == ["PINNACLE AUTO FINANCE"]

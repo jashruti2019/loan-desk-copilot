@@ -39,7 +39,6 @@ GROQ_MAX_WAIT_SECONDS = 30   # longest rate-limit wait before giving up (the eva
 PROMPT_VERSIONS = {"salary_slip": "v4", "statement_labels": "v4", "decision_note": "v5"}
 AI_CACHE_DIR = REPO_ROOT / "backend" / ".ai_cache"   # saved AI replies (not committed)
 AI_CACHE_READ = True    # the evaluation script turns this off for a fresh, honest run
-DECISIONS_LOG = REPO_ROOT / "logs" / "decisions.jsonl"  # officer accept/override, one JSON line each
 USAGE_LOG = REPO_ROOT / "logs" / "usage.log"         # tokens per applicant (never the key)
 
 # ---- Files ----

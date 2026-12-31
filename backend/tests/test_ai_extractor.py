@@ -44,7 +44,7 @@ def test_labels_apply_to_every_line_in_group_and_bad_labels_are_ignored(monkeypa
     monkeypatch.setattr(ai_extractor, "chat_json", lambda *a, **k: (reply, 7))
     warnings, tokens = label_transactions(lines)
     assert [t.label for t in lines] == ["salary", "salary", "other", "emi"]
-    assert lines[3].lender == "NACH DR PINNACLE AUTO UMRN"
+    assert lines[3].lender == "PINNACLE AUTO"   # payment words and UMRN removed
     assert tokens == 7 and len(warnings) == 2
 
 
@@ -79,3 +79,24 @@ def test_net_salary_payable_wording_is_accepted(monkeypatch):
     monkeypatch.setattr(ai_extractor, "chat_json", lambda *a, **k: (slip_reply("23,800.00"), 5))
     facts, _, _ = read_salary_slip([page])
     assert facts.net_pay == D("23800.00")
+
+
+# ---------- Clean lender names ----------
+import pytest
+
+from app.narration import lender_name
+
+
+@pytest.mark.parametrize("narration, name", [
+    ("TO NACH-ACME FINANCE LTD-ZZAC7000012345", "ACME FINANCE LTD"),
+    ("NACH DR-ACME TWO WHEELER FIN-UMRN ZZAC7000012345", "ACME TWO WHEELER FIN"),
+    ("ACH D- ACME CONSUMER FIN-AC4410298", "ACME CONSUMER FIN"),
+    ("ECS DR/ACME HOUSING FINANCE", "ACME HOUSING FINANCE"),
+    ("BY TRANSFER-NEFT-ACME AUTO LOANS", "ACME AUTO LOANS"),
+])
+def test_lender_name_drops_payment_words_and_references(narration, name):
+    assert lender_name(narration) == name
+
+
+def test_lender_name_falls_back_when_nothing_is_left():
+    assert lender_name("NACH DR") == "NACH DR"

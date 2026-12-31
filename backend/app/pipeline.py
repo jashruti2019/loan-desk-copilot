@@ -114,7 +114,7 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
         average_balance=average, new_emi=new_emi, slip_net_pay=slip.net_pay,
         months_covered=months_covered, months_required=months_required,
         balance_break_count=len(breaks) if breaks is not None else None,
-        undeclared_emis=[e["lender"] for e in undeclared] if undeclared is not None else None,
+        undeclared_emis=[calc.emi_label(e) for e in undeclared] if undeclared is not None else None,
         identity_problems=identity_problems,
     ))
     decision = decide(rules)
@@ -134,8 +134,9 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
         Fact(name="Existing EMIs (statement + declared elsewhere)", value=money(existing_total),
              status="ok" if existing_total is not None else "missing",
              sources=[s for e in found_emis for s in lines_of(e["lines"])],
-             note="; ".join([f"{e['lender']}: {indian_digits(e['monthly_amount'])}" for e in found_emis] +
-                            [f"{d.lender} (declared, not in statement): {indian_digits(d.monthly_amount)}" for d in declared_missing])),
+             note="; ".join([calc.emi_label(e) for e in found_emis] +
+                            [f"{d.lender} ({inr(d.monthly_amount)} a month, declared, not in statement)"
+                             for d in declared_missing])),
         Fact(name="New EMI (16% a year)", value=money(new_emi),
              sources=[Source(document="application", line_text=
                              f"Loan {inr(application.loan_amount)} over {application.tenure_months} months")]),

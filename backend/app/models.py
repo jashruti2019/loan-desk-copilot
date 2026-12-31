@@ -107,3 +107,4 @@ class AnalysisResult(BaseModel):
     transactions: list[Transaction] = []   # every statement line with its label and source
     seconds: float = 0
     tokens: int = 0
+    draft_id: str = ""            # changes when the decision, a rule or a key number changes
