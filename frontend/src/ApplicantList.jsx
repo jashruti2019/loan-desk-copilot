@@ -29,7 +29,8 @@ export default function ApplicantList({ samples, uploads, results, decisions, bu
               <tr key={s.id}>
                 <td>{s.id}</td>
                 <td>{s.name}</td>
-                <td>{s.upload ? <span className="muted">uploaded</span> : <>{rupees(s.loan_amount)} / {s.tenure_months} months</>}</td>
+                <td>{s.upload ? <span className="muted">uploaded</span>
+                  : s.loan_amount ? <>{rupees(s.loan_amount)} / {s.tenure_months} months</> : <span className="muted">-</span>}</td>
                 <td>{result ? <><Badge value={result.decision} /> <span className="muted small">{results[s.id].origin}</span></>
                   : s.saved_at ? <span className="muted">saved result ready</span>
                     : <span className="muted">not analysed</span>}</td>

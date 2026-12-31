@@ -64,7 +64,7 @@ export default function App() {
     (body) => ({ result: body, origin: "live" }));
   const saveDecision = (saved) => setDecisions((old) => ({ ...old, [saved.applicant_id]: saved }));
   const uploads = Object.values(results).map((e) => e.result).filter((r) => r.applicant_id.startsWith("U-"));
-  const isSample = (id) => samples.some((s) => s.id === id);
+  const isSample = (id) => samples.some((s) => s.id === id && s.live);   // live needs the sample files
 
   return (
     <div className="page">

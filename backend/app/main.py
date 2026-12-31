@@ -82,7 +82,11 @@ def run_analysis(application: Application, slip: bytes, statement: bytes) -> Ana
 
 @app.get("/api/samples")
 def samples():
-    """List development applicants. Only application.json is read (never expected answers)."""
+    """List development applicants. Only application.json is read (never expected answers).
+
+    If the sample files are not on this server, the saved results are listed instead:
+    they can be opened, but not run live ("live": false).
+    """
     result = []
     folders = sorted(config.SAMPLES_DIR.iterdir()) if config.SAMPLES_DIR.is_dir() else []
     for folder in folders:
@@ -92,7 +96,12 @@ def samples():
             saved = load_saved(folder.name)
             result.append({"id": folder.name, "name": app_form.get("name"),
                            "loan_amount": app_form.get("loan_amount"), "tenure_months": app_form.get("tenure_months"),
-                           "saved_at": saved["saved_at"] if saved else None})
+                           "saved_at": saved["saved_at"] if saved else None, "live": True})
+    if not result and config.SAVED_RESULTS_DIR.is_dir():
+        for path in sorted(config.SAVED_RESULTS_DIR.glob("*.json")):
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            result.append({"id": path.stem, "name": saved["result"]["applicant_name"], "loan_amount": None,
+                           "tenure_months": None, "saved_at": saved["saved_at"], "live": False})
     return result
 
 

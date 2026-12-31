@@ -89,3 +89,14 @@ def test_usage_log_setup_survives_a_read_only_disk(monkeypatch, tmp_path):
     blocker.write_text("x")
     monkeypatch.setattr(config, "USAGE_LOG", blocker / "logs" / "usage.log")
     main.setup_usage_log()      # must not raise
+
+
+def test_samples_listed_from_saved_results_when_the_sample_files_are_missing(monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "SAMPLES_DIR", tmp_path / "not-deployed")
+    samples = {s["id"]: s for s in client.get("/api/samples").json()}
+    assert len(samples) == 10 and samples["D06"]["name"] == "Arjun Mehta"
+    assert samples["D06"]["saved_at"] == "2026-12-31 18:14" and samples["D06"]["live"] is False
+
+
+def test_samples_with_files_can_run_live():
+    assert all(s["live"] for s in client.get("/api/samples").json())
