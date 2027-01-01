@@ -3,7 +3,7 @@
 # Loan Desk Copilot
 
 **Live demo:** https://loan-desk-copilot.vercel.app/ (synthetic documents only)
-**Demo video (4 min):** _link to be added_
+**Demo video (4 min):** https://drive.google.com/file/d/19ys9zmWca99UUsrgyJiMpYWgvlid1Sr7/view?usp=drive_link
 
 An AI copilot for a credit officer at an Indian NBFC. It reads a personal-loan applicant's documents, checks them against a written lending policy and **drafts** a decision note: APPROVE, REJECT or REFER. The officer makes the final decision.
 
