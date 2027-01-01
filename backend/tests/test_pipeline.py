@@ -191,3 +191,11 @@ def test_out_of_quota_is_not_turned_into_a_refer(monkeypatch):
     monkeypatch.setattr(ai_extractor, "chat_json", out_of_quota)
     with pytest.raises(QuotaExceeded):
         analyse(*load_d01())
+
+
+def test_new_emi_fact_names_the_rate_from_config(with_fake_ai, monkeypatch):
+    from decimal import Decimal
+    with_fake_ai()
+    monkeypatch.setattr(config, "ANNUAL_INTEREST_RATE", Decimal("18"))
+    names = [f.name for f in analyse(*load_d01()).facts]
+    assert "New EMI (18% a year)" in names

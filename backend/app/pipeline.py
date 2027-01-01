@@ -153,7 +153,7 @@ def analyse(application: Application, slip_pdf: bytes, statement_pdf: bytes) -> 
                             [f"{d.lender} ({inr(d.monthly_amount)} a month, declared, not in statement)"
                              for d in declared_missing]),
              working=w.emis_working(found_emis, declared_missing, existing_total) if existing_total is not None else ""),
-        Fact(name="New EMI (16% a year)", value=money(new_emi),
+        Fact(name=f"New EMI ({config.ANNUAL_INTEREST_RATE.normalize():f}% a year)", value=money(new_emi),
              sources=[Source(document="application", line_text=
                              f"Loan {inr(application.loan_amount)} over {application.tenure_months} months")],
              working=w.new_emi_working(application.loan_amount, application.tenure_months, new_emi)),

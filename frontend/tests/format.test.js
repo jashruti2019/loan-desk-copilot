@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { counts, display, foirSplit, limits, loanTerms, mainReason, readableDates, rupee, splitRules } from "../src/format.js";
+import { counts, display, foirSplit, interestRate, limits, loanTerms, mainReason, readableDates, rupee, splitRules } from "../src/format.js";
 
 test("rupee sign, Indian grouping kept, zero paise dropped", () => {
   assert.equal(rupee("Income Rs 58,400.00, average Rs 1,33,097.51"), "Income ₹58,400, average ₹1,33,097.51");
@@ -92,4 +92,10 @@ test("policy limits are read from the rule titles, so a change in config.py reac
   const result = { decision: "REJECT", rules: changed.map((r) => (r.rule_id === "R2" ? { ...r, status: "FAIL" } : r)),
     key_facts: { foir_percent: "47.10" } };
   assert.equal(mainReason(result), "FOIR 47.10% (limit 45%)");
+});
+
+test("interest rate is read from the new EMI fact name", () => {
+  assert.equal(interestRate({ facts: [{ name: "New EMI (16% a year)" }] }), "16%");
+  assert.equal(interestRate({ facts: [{ name: "New EMI (18.5% a year)" }] }), "18.5%");
+  assert.equal(interestRate({ facts: [] }), null);
 });

@@ -86,6 +86,12 @@ export function mainReason({ decision, rules, key_facts: kf }) {
   return shown.join(", ") + (reasons.length > 2 ? `, +${reasons.length - 2} more` : "");
 }
 
+// "16%" from the new EMI fact name ("New EMI (16% a year)"), which the backend builds from config.py.
+export function interestRate(result) {
+  const match = result.facts.find((f) => f.name.startsWith("New EMI"))?.name.match(/\(([\d.]+%) a year\)/);
+  return match ? match[1] : null;
+}
+
 // {amount: "₹2,00,000", months: 36} from the new EMI fact's source line, or null.
 export function loanTerms(result) {
   const fact = result.facts.find((f) => f.name.startsWith("New EMI"));

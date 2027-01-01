@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "./ApplicantList.jsx";
 import { checkDecision, isOutdated, MIN_REASON, saveDecision } from "./decisions.js";
-import { display, foirSplit, inr, limits, loanTerms, rupee, splitRules } from "./format.js";
+import { display, foirSplit, inr, interestRate, limits, loanTerms, rupee, splitRules } from "./format.js";
 import { exactPercent, linkParts } from "./numbers.js";
 
 const findFact = (result, prefix) => result.facts.find((f) => f.name.startsWith(prefix));
@@ -67,7 +67,7 @@ export default function ApplicantDetail({ entry, decision, busy, onBack, onDecis
                   onOpen={setPanelFact} />
             <Stat result={result} prefix="Existing EMIs" label="Existing EMIs" onOpen={setPanelFact}
                   sub={(f) => (f.note ? `${f.note.split("; ").length} loan${f.note.split("; ").length > 1 ? "s" : ""} a month` : "None found")} />
-            <Stat result={result} prefix="New EMI" label="New EMI" sub="16% a year, reducing balance" onOpen={setPanelFact} />
+            <Stat result={result} prefix="New EMI" label="New EMI" sub={interestRate(result) ? `${interestRate(result)} a year, reducing balance` : "Reducing balance"} onOpen={setPanelFact} />
             <Stat result={result} prefix="Average daily balance" label="Average balance" sub="Daily, over the statement"
                   onOpen={setPanelFact} />
           </div>
