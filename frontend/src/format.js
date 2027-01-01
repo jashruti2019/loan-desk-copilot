@@ -30,6 +30,20 @@ export function readableDates(text) {
 
 export const display = (text) => readableDates(rupee(text));
 
+// Policy limits, read from the rule titles the backend builds from config.py.
+// Defaults are the current policy, for results without titles.
+export function limits(rules = []) {
+  const title = (id) => rules.find((r) => r.rule_id === id)?.title ?? "";
+  const income = title("R1").match(/Rs ([\d,]+)/);
+  const foir = title("R2").match(/at most ([\d.]+)%/);
+  const bounces = title("R3").match(/At most (\d+) bounces/);
+  return {
+    minIncome: income ? `₹${income[1]}` : "₹25,000",
+    maxFoir: foir ? Number(foir[1]) : 50,
+    maxBounces: bounces ? Number(bounces[1]) : 2,
+  };
+}
+
 // A plain number from the backend ("21500.00") in Indian format with the rupee sign.
 export const inr = (value) => `₹${Number(value).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 const pct = (value) => `${value}%`;   // as the backend wrote it, e.g. "50.00%"
@@ -37,6 +51,7 @@ const pct = (value) => `${value}%`;   // as the backend wrote it, e.g. "50.00%"
 // The main reason for the draft decision in a few words, for the applicant list.
 // Input: {decision, rules: [{rule_id, status, detail}], key_facts}; a full result also works.
 export function mainReason({ decision, rules, key_facts: kf }) {
+  const limit = limits(rules);
   const failed = (id) => rules.some((r) => r.rule_id === id && r.status === "FAIL");
   const detail = (id) => rules.find((r) => r.rule_id === id)?.detail ?? "";
   const reasons = [];
@@ -57,9 +72,9 @@ export function mainReason({ decision, rules, key_facts: kf }) {
     const missing = detail("R6").match(/Missing: (.*?)\.?$/);
     reasons.push(missing ? `Statement missing ${readableDates(missing[1])}` : "Statement months missing");
   }
-  if (failed("R1")) reasons.push(`Income ${inr(kf.monthly_income)} (minimum ₹25,000)`);
-  if (failed("R2")) reasons.push(`FOIR ${pct(kf.foir_percent)} (limit 50%)`);
-  if (failed("R3")) reasons.push(`${kf.bounce_count} bounces (limit 2)`);
+  if (failed("R1")) reasons.push(`Income ${inr(kf.monthly_income)} (minimum ${limit.minIncome})`);
+  if (failed("R2")) reasons.push(`FOIR ${pct(kf.foir_percent)} (limit ${limit.maxFoir}%)`);
+  if (failed("R3")) reasons.push(`${kf.bounce_count} bounces (limit ${limit.maxBounces})`);
   if (failed("R4")) reasons.push(`Average balance ${inr(kf.average_balance)} below new EMI ${inr(kf.new_emi)}`);
   const unknown = rules.filter((r) => r.status === "UNKNOWN").map((r) => r.rule_id);
   if (unknown.length) {

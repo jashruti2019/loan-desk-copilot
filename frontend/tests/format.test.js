@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { counts, display, foirSplit, loanTerms, mainReason, readableDates, rupee, splitRules } from "../src/format.js";
+import { counts, display, foirSplit, limits, loanTerms, mainReason, readableDates, rupee, splitRules } from "../src/format.js";
 
 test("rupee sign, Indian grouping kept, zero paise dropped", () => {
   assert.equal(rupee("Income Rs 58,400.00, average Rs 1,33,097.51"), "Income ₹58,400, average ₹1,33,097.51");
@@ -81,4 +81,15 @@ test("reasons keep the backend's FOIR text and read as one sentence", () => {
   const d02 = { decision: "REJECT", key_facts: { monthly_income: "21500.00", average_balance: "2319.57", new_emi: "4896" },
     rules: [rule("R1", "FAIL"), rule("R4", "FAIL")] };
   assert.equal(mainReason(d02), "Income ₹21,500 (minimum ₹25,000), average balance ₹2,319.57 below new EMI ₹4,896");
+});
+
+test("policy limits are read from the rule titles, so a change in config.py reaches the screen", () => {
+  const titled = (titles) => Object.entries(titles).map(([rule_id, title]) => ({ rule_id, status: "PASS", title }));
+  assert.deepEqual(limits(titled({ R1: "Net income at least Rs 25,000", R2: "FOIR at most 50%", R3: "At most 2 bounces in 6 months" })),
+    { minIncome: "₹25,000", maxFoir: 50, maxBounces: 2 });
+  const changed = titled({ R1: "Net income at least Rs 30,000", R2: "FOIR at most 45%", R3: "At most 1 bounces in 6 months" });
+  assert.deepEqual(limits(changed), { minIncome: "₹30,000", maxFoir: 45, maxBounces: 1 });
+  const result = { decision: "REJECT", rules: changed.map((r) => (r.rule_id === "R2" ? { ...r, status: "FAIL" } : r)),
+    key_facts: { foir_percent: "47.10" } };
+  assert.equal(mainReason(result), "FOIR 47.10% (limit 45%)");
 });

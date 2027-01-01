@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "./ApplicantList.jsx";
 import { checkDecision, isOutdated, MIN_REASON, saveDecision } from "./decisions.js";
-import { display, foirSplit, inr, loanTerms, rupee, splitRules } from "./format.js";
+import { display, foirSplit, inr, limits, loanTerms, rupee, splitRules } from "./format.js";
 import { exactPercent, linkParts } from "./numbers.js";
 
 const findFact = (result, prefix) => result.facts.find((f) => f.name.startsWith(prefix));
@@ -163,28 +163,29 @@ function Stat({ result, prefix, label, sub, onOpen }) {
   );
 }
 
-// FOIR against the 50% limit. With hidden EMIs, the bar shows the part they add in red.
+// FOIR against the limit in config.py (read from the R2 rule title). With hidden EMIs, the bar shows the part they add in red.
 function FoirBar({ result, onOpen }) {
   const split = foirSplit(result);
   if (!split) return null;
+  const limit = limits(result.rules).maxFoir;
   const scale = Math.max(80, Math.ceil((split.foir + 10) / 10) * 10);   // % shown at the right end
   const at = (value) => `${Math.min(value, scale) / scale * 100}%`;
-  const over = split.foir > 50;
+  const over = split.foir > limit;
   const base = split.without ?? split.foir;
   return (
     <section className="card" aria-labelledby="foir-title">
       <div className="foir-head">
         <h2 id="foir-title">FOIR: <button className="fig" onClick={onOpen}>{split.foir.toFixed(2)}%</button></h2>
         <span className={over ? "outdated" : "muted"}>
-          {over ? "Over the 50% limit" : "Within the 50% limit"}
+          {over ? `Over the ${limit}% limit` : `Within the ${limit}% limit`}
         </span>
       </div>
       <p className="muted small">All EMIs, including the new one, as a share of monthly income.</p>
       <div className="foir-track" role="img"
-           aria-label={`FOIR ${split.foir.toFixed(2)}%${split.without != null ? `, ${split.without.toFixed(2)}% without the hidden EMI` : ""}; limit 50%`}>
+           aria-label={`FOIR ${split.foir.toFixed(2)}%${split.without != null ? `, ${split.without.toFixed(2)}% without the hidden EMI` : ""}; limit ${limit}%`}>
         {split.without != null && <div className="foir-fill over" style={{ width: at(split.foir) }} />}
         <div className={`foir-fill ${split.without == null && over ? "over" : "base"}`} style={{ width: at(base) }} />
-        <div className="foir-limit" style={{ left: at(50) }}><span>50% limit</span></div>
+        <div className="foir-limit" style={{ left: at(limit) }}><span>{limit}% limit</span></div>
       </div>
       <div className="foir-scale tabular"><span>0%</span><span>{scale}%</span></div>
       {split.without != null && (
@@ -202,7 +203,7 @@ function RuleItem({ rule, linked }) {
     <li>
       <span className={`status ${rule.status.toLowerCase()}`}>{rule.status}</span>
       <div>
-        <div className="rule-title">{rule.rule_id} · {rule.title.replace("Rs 25,000", "₹25,000")}</div>
+        <div className="rule-title">{rule.rule_id} · {rupee(rule.title)}</div>
         <div className="rule-detail">{linked(rule.detail)}</div>
         {rule.status !== "PASS" && <div className="leads-to">If this check fails: {rule.if_failed}</div>}
       </div>
