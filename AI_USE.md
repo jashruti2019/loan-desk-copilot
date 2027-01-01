@@ -61,3 +61,4 @@ I used AI tools heavily to build this project, and this note says exactly how. I
 - To split a problem into the parts that must be exact (maths, rules, decisions), which belong in plain code, and the parts that need reading or writing language, where an AI helps as long as its output is checked.
 - That an honest evaluation needs test data kept apart, answers decided before running, and a frozen version, and that failures have to be reported as they are, even when the decision happens to look right.
 - How to direct an AI coding assistant well: small phases, clear stop points, tests first, and checking its work myself rather than trusting its summaries.
+
