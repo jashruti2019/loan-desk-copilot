@@ -111,6 +111,7 @@ def test_samples_carry_a_short_summary_of_the_saved_result():
     assert "QUICKRUPEE FINTECH PVT (Rs 9,500.00 a month)" in next(r["detail"] for r in d06["rules"] if r["rule_id"] == "R8")
     assert d06["key_facts"]["foir_percent"] == "53.83"
     assert "facts" not in d06 and "transactions" not in d06          # kept small
+    assert d06["draft_id"]                                          # to mark an old officer decision outdated
 
 
 def test_sample_files_can_be_downloaded():

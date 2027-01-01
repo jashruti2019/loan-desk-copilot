@@ -80,7 +80,7 @@ def summary(saved: dict | None) -> dict | None:
     if not saved:
         return None
     result = saved["result"]
-    return {"decision": result["decision"], "key_facts": result["key_facts"],
+    return {"decision": result["decision"], "draft_id": result["draft_id"], "key_facts": result["key_facts"],
             "rules": [{k: r[k] for k in ("rule_id", "status", "detail")} for r in result["rules"]]}
 
 
