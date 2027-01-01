@@ -159,26 +159,26 @@ see a change on a sample.
 ### Change 2: "Add a rule: loan amount at most ₹10,00,000"
 
 1. `config.py`: add `MAX_LOAN_AMOUNT = Decimal("1000000")` under the other limits (after L26).
-2. `rules.py`: add `loan_amount: Decimal` to `RuleInputs` (the class above `rs`, near L14), a title
+2. `rules.py`: add `loan_amount: Decimal` to `RuleInputs` (L16), a title
    in `rule_titles` (L41), e.g. `"R9": f"Loan at most Rs {indian_digits(config.MAX_LOAN_AMOUNT)...}"`,
    and a check at the end of `check_rules` before `return results` (L132):
    `add("R9", title["R9"], "PASS" if f.loan_amount <= config.MAX_LOAN_AMOUNT else "FAIL", "REJECT", ...)`.
 3. `decide` (L135): add `"R9"` to the REJECT list: `("R1", "R2", "R3", "R9")`.
-4. `pipeline.py`: where `RuleInputs(...)` is built (just above `check_rules`, near L130), pass
-   `loan_amount=application.loan_amount`. `suggestion.py` also builds `RuleInputs` copies; check it.
+4. `pipeline.py` L124, where `RuleInputs(...)` is built: pass `loan_amount=application.loan_amount`.
+   `suggestion.py` copies the inputs with `replace`, so it needs no change.
 5. Tests: add one PASS and one FAIL test in `tests/test_rules.py`. The screen shows the new rule with
    no change.
 
 ### Change 3: "Override reason must be at least 20 characters"
 
 - `frontend/src/decisions.js` L4: `export const MIN_REASON = 10;` → `20`. The form label reads it
-  (`ApplicantDetail.jsx` L331). Update the test in `frontend/tests/decisions.test.js` that uses a
-  short reason, and run `npm test`.
+  (`ApplicantDetail.jsx` L331). I tried it: all 25 browser tests still pass; the test name in
+  `frontend/tests/decisions.test.js` L18 says "10+ characters", so rename it. Run `npm test`.
 
 ### Change 4: "Change the colour of REJECT / the main colour"
 
-- `frontend/src/styles.css`, the `:root` block at the top: `--accent` is the main teal; the
-  approve / reject / refer colours are next to it. Change the value, save; Vite reloads the page.
+- `frontend/src/styles.css`, the `:root` block at the top: `--accent` is the main teal; `--approve`,
+  `--reject` and `--refer` (with `-soft` backgrounds) are just below it. Change the value, save; Vite reloads the page.
 
 ### Change 5: "Use a different Groq model"
 
