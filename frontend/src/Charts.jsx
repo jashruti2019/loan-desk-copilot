@@ -41,7 +41,7 @@ export function FoirGauge({ result, onOpen }) {
         <text x={cx + r} y={cy + 20} className="gauge-end" textAnchor="middle">100%</text>
       </svg>
       <div className="gauge-value">
-        <button className="fig big-fig" onClick={onOpen} aria-label={`FOIR ${split.foir.toFixed(2)}%. Show working.`}>
+        <button className={`fig big-fig${over ? " over" : ""}`} onClick={onOpen} aria-label={`FOIR ${split.foir.toFixed(2)}%. Show working.`}>
           {split.foir.toFixed(2)}%
         </button>
         <span className="muted small">All EMIs, including the new one, as a share of monthly income.</span>

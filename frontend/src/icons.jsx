@@ -1,13 +1,13 @@
-// Plain SVG icons: the logo mark (a document with a tick) and small line icons.
+// Plain SVG icons: the logo mark (a blue document with a white tick) and small line icons.
 // All are decorative (aria-hidden): the words next to them carry the meaning.
 
 export function LogoMark({ size = 30 }) {
   return (
     <svg className="logo-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
       <path d="M8 3.5h11l6.5 6.5v17a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 27V5A1.5 1.5 0 0 1 8 3.5z"
-            fill="#E6F4F1" />
-      <path d="M19 3.5V10h6.5" fill="#B8DDD6" />
-      <path d="M11 18.5l3.6 3.6 6.9-7.6" fill="none" stroke="#0F766E" strokeWidth="2.6"
+            fill="#2457D6" />
+      <path d="M19 3.5V10h6.5" fill="#1B43A8" />
+      <path d="M11 18.5l3.6 3.6 6.9-7.6" fill="none" stroke="#FFFFFF" strokeWidth="2.6"
             strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -33,9 +33,9 @@ export const BalanceIcon = () => (     // bank balance
 export const FileIcon = ({ kind }) => (
   <svg className="file-icon" width="34" height="40" viewBox="0 0 34 40" aria-hidden="true">
     <path d="M4 1.5h18l10 10V37a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 37V3A1.5 1.5 0 0 1 4 1.5z"
-          fill="#fff" stroke="#9FB3B8" strokeWidth="1.5" />
-    <path d="M22 1.5v10h10" fill="#EEF3F4" stroke="#9FB3B8" strokeWidth="1.5" strokeLinejoin="round" />
-    <rect x="5" y="22" width={kind === "json" ? 22 : 20} height="10" rx="2" fill={kind === "json" ? "#0F766E" : "#0B3B40"} />
+          fill="#fff" stroke="#A9B6CC" strokeWidth="1.5" />
+    <path d="M22 1.5v10h10" fill="#EEF2F9" stroke="#A9B6CC" strokeWidth="1.5" strokeLinejoin="round" />
+    <rect x="5" y="22" width={kind === "json" ? 22 : 20} height="10" rx="2" fill={kind === "json" ? "#2457D6" : "#1B3F9C"} />
     <text x={kind === "json" ? 16 : 15} y="29.6" textAnchor="middle" fontSize="7" fontWeight="700" fill="#fff"
           fontFamily="inherit">{kind === "json" ? "JSON" : "PDF"}</text>
   </svg>
