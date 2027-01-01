@@ -13,6 +13,7 @@ client = TestClient(main.app)
 
 @pytest.fixture(autouse=True)
 def stub_pipeline(monkeypatch):
+    monkeypatch.setattr(main.config, "GROQ_API_KEY", "test-key")   # the pipeline is stubbed; no AI call is made
     def fake_analyse(application, slip_pdf, statement_pdf):
         return AnalysisResult(applicant_id=application.applicant_id, applicant_name=application.name,
                               decision="REFER", facts=[], rules=[], note=Note(text="x", written_by="template"))
@@ -125,3 +126,10 @@ def test_only_the_three_input_files_can_be_downloaded():
     assert client.get("/api/sample-file/D01/expected.json").status_code == 404
     assert client.get("/api/sample-file/..%2F..%2F.env/salary_slip.pdf").status_code == 404
     assert client.get("/api/sample-file/D99/salary_slip.pdf").status_code == 404
+
+
+def test_live_run_without_an_ai_key_says_so_clearly(monkeypatch):
+    monkeypatch.setattr(config, "GROQ_API_KEY", "")
+    response = client.post("/api/analyze/sample/D01")
+    assert response.status_code == 503
+    assert "GROQ_API_KEY" in response.json()["detail"] and "Saved results still work" in response.json()["detail"]

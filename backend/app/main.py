@@ -85,6 +85,9 @@ def summary(saved: dict | None) -> dict | None:
 
 
 def run_analysis(application: Application, slip: bytes, statement: bytes) -> AnalysisResult:
+    if not config.GROQ_API_KEY:     # say so instead of returning a REFER draft made without the AI
+        raise HTTPException(503, "Live runs need an AI key: add GROQ_API_KEY to the .env file and restart "
+                                 "the server. Saved results still work.")
     try:
         return analyse(application, slip, statement)
     except QuotaExceeded as exc:
