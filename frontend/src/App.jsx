@@ -14,12 +14,14 @@ export default function App() {
   const [openId, setOpenIdState] = useState(window.location.hash.slice(1) || null);   // null = list screen
   const [busyId, setBusyId] = useState(null);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetch("/api/samples")
       .then((r) => r.json())
       .then(setSamples)
-      .catch(() => setError("Cannot reach the server. Is the backend running on port 8000?"));
+      .catch(() => setError("Cannot reach the server. Please try again in a moment."))
+      .finally(() => setLoading(false));
     const onHash = () => setOpenIdState(window.location.hash.slice(1) || null);
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
@@ -29,6 +31,7 @@ export default function App() {
     window.location.hash = id || "";
     setOpenIdState(id);
     setError("");
+    window.scrollTo(0, 0);
   }
 
   // Opening #D03 directly (a link or a refresh) opens that sample's saved result.
@@ -67,13 +70,15 @@ export default function App() {
   const isSample = (id) => samples.some((s) => s.id === id && s.live);   // live needs the sample files
 
   return (
-    <div className="page">
-      <header>
-        <h1>Loan Desk Copilot</h1>
-        <p>Drafts a decision note for a personal-loan file. The credit officer makes the final decision.
-          {" "}<b>Use synthetic documents only.</b></p>
+    <>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <a className="brand" href="#" onClick={(e) => { e.preventDefault(); setOpenId(null); }}>Loan Desk Copilot</a>
+          <span className="tag">Synthetic data only</span>
+        </div>
       </header>
-      {error && <p className="error"><b>Error:</b> {error}</p>}
+      <main className="page">
+      {error && <p className="banner error" role="alert"><b>Could not finish:</b> {error}</p>}
 
       {openId && results[openId] ? (
         <ApplicantDetail entry={results[openId]} decision={decisions[openId]} busy={busyId === openId}
@@ -81,8 +86,9 @@ export default function App() {
                          onRunLive={isSample(openId) ? () => runLive(openId) : null} />
       ) : (
         <ApplicantList samples={samples} uploads={uploads} results={results} decisions={decisions} busyId={busyId}
-                       onOpen={openSample} onUpload={analyseUpload} onError={setError} />
+                       loading={loading} onOpen={openSample} onUpload={analyseUpload} onError={setError} />
       )}
-    </div>
+      </main>
+    </>
   );
 }
