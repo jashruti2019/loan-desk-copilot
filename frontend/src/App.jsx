@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ApplicantList from "./ApplicantList.jsx";
 import ApplicantDetail from "./ApplicantDetail.jsx";
 import { loadDecisions } from "./decisions.js";
+import { LogoMark } from "./icons.jsx";
 
 // Two screens: the applicant list, and one applicant's detail (address #D01 or #U-...,
 // so the browser's back button returns to the list).
@@ -73,12 +74,13 @@ export default function App() {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <a className="brand" href="#" onClick={(e) => { e.preventDefault(); setOpenId(null); }}>Loan Desk Copilot</a>
+          <a className="brand" href="#" onClick={(e) => { e.preventDefault(); setOpenId(null); }}>
+            <LogoMark /> Loan Desk Copilot
+          </a>
           <span className="tag">Synthetic data only</span>
         </div>
       </header>
-      <main className="page">
-      {error && <p className="banner error" role="alert"><b>Could not finish:</b> {error}</p>}
+      {error && <div className="banner-wrap"><p className="banner error" role="alert"><b>Could not finish:</b> {error}</p></div>}
 
       {openId && results[openId] ? (
         <ApplicantDetail entry={results[openId]} decision={decisions[openId]} busy={busyId === openId}
@@ -88,7 +90,6 @@ export default function App() {
         <ApplicantList samples={samples} uploads={uploads} results={results} decisions={decisions} busyId={busyId}
                        loading={loading} onOpen={openSample} onUpload={analyseUpload} onError={setError} />
       )}
-      </main>
     </>
   );
 }
