@@ -1,156 +1,279 @@
-import { useState } from "react";
-import { Badge, rupees } from "./ApplicantList.jsx";
+import { useEffect, useRef, useState } from "react";
+import { Badge } from "./ApplicantList.jsx";
 import { checkDecision, isOutdated, MIN_REASON, saveDecision } from "./decisions.js";
+import { display, foirSplit, inr, loanTerms, rupee, splitRules } from "./format.js";
 import { exactPercent, linkParts } from "./numbers.js";
 
-// Screen 2: one applicant. The officer reads the draft, the findings and the facts,
-// then accepts the draft or overrides it with a reason. Every money or % figure can be
-// clicked to show where it was read (document, page, exact line) and how it was worked out.
+const findFact = (result, prefix) => result.facts.find((f) => f.name.startsWith(prefix));
+
+// Screen 2: one applicant. Header and alerts first, then the key numbers and FOIR,
+// then the draft note beside the officer's decision, then the rules and all facts.
+// Any figure can be clicked: a side panel shows its working, document, page and line.
 export default function ApplicantDetail({ entry, decision, busy, onBack, onDecision, onRunLive }) {
   const result = entry.result;
-  const [openFacts, setOpenFacts] = useState([]);
-
-  function toggleFact(name) {
-    setOpenFacts((open) => (open.includes(name) ? open.filter((n) => n !== name) : [...open, name]));
-  }
-
-  function showFact(name) {        // from a number in the note or a rule: open its row and go there
-    setOpenFacts((open) => (open.includes(name) ? open : [...open, name]));
-    setTimeout(() => document.getElementById(factId(name))?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
-  }
-
-  const linked = (text) => <Linked text={text} facts={result.facts} onPick={showFact} />;
+  const [panelFact, setPanelFact] = useState(null);
+  const openFact = (name) => setPanelFact(result.facts.find((f) => f.name === name) ?? null);
+  const linked = (text) => <Linked text={text} facts={result.facts} onPick={openFact} />;
+  const terms = loanTerms(result);
+  const { open, passed } = splitRules(result.rules);
 
   return (
     <>
-      <button onClick={onBack}>&larr; Back to applicants</button>
-      <h2>{result.applicant_name} <span className="muted">({result.applicant_id})</span></h2>
-      <div className={`origin ${entry.origin}`}>
-        {entry.origin === "saved"
-          ? <><b>Saved result</b> from {entry.savedAt}: the real AI result of the version frozen before the
-              final test ({entry.version}). Opening it used no AI quota.</>
-          : <><b>Live result</b>: analysed just now with the AI ({result.tokens} tokens, {result.seconds} s).</>}
-        {onRunLive && (
-          <button onClick={onRunLive} disabled={busy}>
-            {busy ? "Running live... (usually under 15 seconds)" : entry.origin === "saved" ? "Run live" : "Run live again"}
-          </button>
-        )}
-      </div>
+      <a className="back" href="#" onClick={(e) => { e.preventDefault(); onBack(); }}>&larr; All applicants</a>
 
-      <div className="columns">
-        <section>
-          <h3>Copilot draft: <Badge value={result.decision} /></h3>
-          <p className="note">{linked(result.note.text)}</p>
-          <p className="muted small">
-            {result.note.written_by === "ai" ? "Worded by AI; numbers and rule IDs checked by code." : "Fixed template."}
-            {result.note.check_problems.length > 0 && ` AI note not used: ${result.note.check_problems.join("; ")}`}
-            {" "}Time {result.seconds} s, AI tokens {result.tokens}. Click a figure to see its source.
+      <header className="card file-header">
+        <div>
+          <h1>{result.applicant_name}</h1>
+          <p className="meta tabular">
+            {result.applicant_id}{terms && <> · Loan {terms.amount} · {terms.months} months</>}
           </p>
-          {result.suggestion && (
-            <div className="suggestion">
-              <b>Suggestion, not an approval.</b> FOIR is the only failed rule. The largest loan that fits at
-              the same tenure is <b>{rupees(result.suggestion.loan_amount)}</b> over {result.suggestion.tenure_months} months
-              (EMI {rupees(result.suggestion.emi)}, FOIR {exactPercent(result.suggestion.foir)}), rounded down
-              to Rs 1,000 and rechecked against all eight rules. The officer decides whether to offer it.
-            </div>
+          <div className="origin-line">
+            <OriginTag entry={entry} />
+            {onRunLive && (
+              <button onClick={onRunLive} disabled={busy} aria-busy={busy}>
+                {busy ? <><span className="spinner" /> Running live (usually under 15 seconds)</>
+                  : entry.origin === "saved" ? "Run live" : "Run live again"}
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="draft">
+          <span className="muted small">Copilot draft</span>
+          <Badge value={result.decision} large />
+        </div>
+      </header>
+
+      {result.alerts.map((a) => (
+        <section key={a.kind} className="alert" aria-label={a.title}>
+          <h2>{display(a.title)}</h2>
+          <ul>{a.lines.map((line, i) => <li key={i}>{linked(line)}</li>)}</ul>
+          {a.sources.length > 0 && (
+            <details>
+              <summary>Show {a.sources.length} statement line{a.sources.length > 1 ? "s" : ""}</summary>
+              {a.sources.map((s, i) => <SourceLine key={i} source={s} />)}
+            </details>
           )}
         </section>
-        <section>
-          <OfficerDecisionForm result={result} decision={decision} onDecision={onDecision} />
-        </section>
+      ))}
+      {result.warnings.length > 0 && <Notice title="Warnings" items={result.warnings} />}
+      {result.checks.length > 0 && <Notice title="Please check" items={result.checks} />}
+
+      <div className="stats">
+        <Stat result={result} prefix="Net monthly income" label="Monthly income" sub="Median salary credit"
+              onOpen={setPanelFact} />
+        <Stat result={result} prefix="Existing EMIs" label="Existing EMIs" onOpen={setPanelFact}
+              sub={(f) => (f.note ? `${f.note.split("; ").length} loan${f.note.split("; ").length > 1 ? "s" : ""} a month` : "None found")} />
+        <Stat result={result} prefix="New EMI" label="New EMI" sub="16% a year, reducing balance" onOpen={setPanelFact} />
+        <Stat result={result} prefix="Average daily balance" label="Average balance" sub="Daily, over the statement"
+              onOpen={setPanelFact} />
       </div>
 
-      {result.alerts.length > 0 && (
-        <div className="alerts">
-          {result.alerts.map((a) => (
-            <div key={a.kind} className="alert">
-              <h3>{a.title}</h3>
-              <ul>{a.lines.map((line, i) => <li key={i}>{linked(line)}</li>)}</ul>
-              {a.sources.length > 0 && (
-                <details>
-                  <summary>Show {a.sources.length} statement line{a.sources.length > 1 ? "s" : ""}</summary>
-                  {a.sources.map((s, i) => <SourceLine key={i} source={s} />)}
-                </details>
-              )}
-            </div>
-          ))}
+      <FoirBar result={result} onOpen={() => openFact("FOIR")} />
+
+      <div className="main-grid">
+        <div className="main-col">
+          <section className="card" aria-labelledby="note-title">
+            <h2 id="note-title">Draft note</h2>
+            <p className="note-text">{linked(result.note.text)}</p>
+            <p className="provenance muted small">
+              {result.note.written_by === "ai" ? "Worded by the AI; every number and rule in it was checked by code."
+                : "Fixed template (the AI wording did not pass the code checks)."}
+              {" "}Click an underlined figure to see where it comes from.
+            </p>
+            {result.suggestion && (
+              <div className="suggestion">
+                <b>Suggestion, not an approval.</b> FOIR is the only failed check. The largest loan that fits at the
+                same tenure is <b className="tabular">{inr(result.suggestion.loan_amount)}</b> over {result.suggestion.tenure_months} months
+                (EMI {inr(result.suggestion.emi)}, FOIR {exactPercent(result.suggestion.foir)}), rounded down to ₹1,000
+                and rechecked against all eight rules. The officer decides whether to offer it.
+              </div>
+            )}
+          </section>
+
+          <section className="card" aria-labelledby="rules-title">
+            <h2 id="rules-title">Policy checks</h2>
+            {open.length > 0 ? (
+              <ul className="rules">{open.map((r) => <RuleItem key={r.rule_id} rule={r} linked={linked} />)}</ul>
+            ) : <p className="muted">No check failed.</p>}
+            {passed.length > 0 && (
+              <details className="section" style={{ marginTop: 12 }}>
+                <summary>{passed.length} check{passed.length > 1 ? "s" : ""} passed</summary>
+                <ul className="rules">{passed.map((r) => <RuleItem key={r.rule_id} rule={r} linked={linked} />)}</ul>
+              </details>
+            )}
+          </section>
+
+          <section className="card">
+            <details className="section">
+              <summary>All facts and sources</summary>
+              <ul className="facts">
+                {result.facts.map((f) => (
+                  <li key={f.name}>
+                    <span className="fact-name">{f.name}</span>
+                    <span>
+                      {f.value === null ? <i className="muted">{f.status}</i>
+                        : f.sources.length || f.working
+                          ? <button className="fig" onClick={() => setPanelFact(f)}>{display(f.value)}</button>
+                          : display(f.value)}
+                      {f.note && <span className="fact-note">{display(f.note)}</span>}
+                    </span>
+                    <span className="count">{f.sources.length ? `${f.sources.length} line${f.sources.length > 1 ? "s" : ""}` : ""}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </section>
         </div>
-      )}
 
-      {result.warnings.length > 0 && <List title="Warnings" items={result.warnings} className="warning" />}
-      {result.checks.length > 0 && <List title="Please check" items={result.checks} className="check" />}
+        <aside className="card officer" aria-labelledby="officer-title">
+          <OfficerDecisionForm result={result} decision={decision} onDecision={onDecision} />
+        </aside>
+      </div>
 
-      <h3>Policy findings</h3>
-      <table>
-        <thead><tr><th>Rule</th><th>Result</th><th>Detail</th><th>If failed</th></tr></thead>
-        <tbody>
-          {result.rules.map((r) => (
-            <tr key={r.rule_id} className={r.status.toLowerCase()}>
-              <td>{r.rule_id} {r.title}</td><td><b>{r.status}</b></td><td>{linked(r.detail)}</td><td>{r.if_failed}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      <h3>Facts (click a value for its source and working)</h3>
-      <table>
-        <thead><tr><th>Fact</th><th>Value</th><th>Sources</th></tr></thead>
-        <tbody>
-          {result.facts.map((f) => (
-            <FactRow key={f.name} fact={f} open={openFacts.includes(f.name)} onToggle={() => toggleFact(f.name)} />
-          ))}
-        </tbody>
-      </table>
+      {panelFact && <SourcePanel fact={panelFact} onClose={() => setPanelFact(null)} />}
     </>
   );
 }
 
-const factId = (name) => "fact-" + name.replace(/[^A-Za-z0-9]+/g, "-");
+function OriginTag({ entry }) {
+  const r = entry.result;
+  if (entry.origin === "live") {
+    return <span className="tag origin-tag live">Live result · {r.seconds} s · {r.tokens.toLocaleString("en-IN")} AI tokens</span>;
+  }
+  const when = display(entry.savedAt.slice(0, 10)) + entry.savedAt.slice(10);
+  const about = `Real AI result of the version frozen before the final test: ${entry.version}. Opening it used no AI quota.`;
+  return <span className="tag origin-tag" title={about} tabIndex={0} aria-label={`Saved result from ${when}. ${about}`}>
+    Saved result · {when}</span>;
+}
+
+function Stat({ result, prefix, label, sub, onOpen }) {
+  const fact = findFact(result, prefix);
+  if (!fact) return null;
+  const subText = typeof sub === "function" ? sub(fact) : sub;
+  return (
+    <button className="card stat" onClick={() => onOpen(fact)} disabled={fact.value === null}
+            aria-label={`${label}: ${fact.value ? rupee(fact.value) : "not available"}. Show source.`}>
+      <span className="label">{label}</span>
+      <span className="value">{fact.value ? rupee(fact.value) : "Not available"}</span>
+      <span className="sub">{subText}</span>
+      {fact.value && <span className="open">Source and working</span>}
+    </button>
+  );
+}
+
+// FOIR against the 50% limit. With hidden EMIs, the bar shows the part they add in red.
+function FoirBar({ result, onOpen }) {
+  const split = foirSplit(result);
+  if (!split) return null;
+  const scale = Math.max(80, Math.ceil((split.foir + 10) / 10) * 10);   // % shown at the right end
+  const at = (value) => `${Math.min(value, scale) / scale * 100}%`;
+  const over = split.foir > 50;
+  const base = split.without ?? split.foir;
+  return (
+    <section className="card" aria-labelledby="foir-title">
+      <div className="foir-head">
+        <h2 id="foir-title">FOIR: <button className="fig" onClick={onOpen}>{split.foir.toFixed(2)}%</button></h2>
+        <span className={over ? "outdated" : "muted"}>
+          {over ? "Over the 50% limit" : "Within the 50% limit"}
+        </span>
+      </div>
+      <p className="muted small">All EMIs, including the new one, as a share of monthly income.</p>
+      <div className="foir-track" role="img"
+           aria-label={`FOIR ${split.foir.toFixed(2)}%${split.without != null ? `, ${split.without.toFixed(2)}% without the hidden EMI` : ""}; limit 50%`}>
+        {split.without != null && <div className="foir-fill over" style={{ width: at(split.foir) }} />}
+        <div className={`foir-fill ${split.without == null && over ? "over" : "base"}`} style={{ width: at(base) }} />
+        <div className="foir-limit" style={{ left: at(50) }}><span>50% limit</span></div>
+      </div>
+      <div className="foir-scale tabular"><span>0%</span><span>{scale}%</span></div>
+      {split.without != null && (
+        <div className="foir-legend tabular">
+          <span><i className="key base" />Without the hidden EMI: {split.without.toFixed(2)}%</span>
+          <span><i className="key over" />With it: {split.foir.toFixed(2)}%</span>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function RuleItem({ rule, linked }) {
+  return (
+    <li>
+      <span className={`status ${rule.status.toLowerCase()}`}>{rule.status}</span>
+      <div>
+        <div className="rule-title">{rule.rule_id} · {rule.title.replace("Rs 25,000", "₹25,000")}</div>
+        <div className="rule-detail">{linked(rule.detail)}</div>
+        {rule.status !== "PASS" && <div className="leads-to">If this check fails: {rule.if_failed}</div>}
+      </div>
+    </li>
+  );
+}
+
+function Notice({ title, items }) {
+  return (
+    <section className="notice" aria-label={title}>
+      <h2>{title}</h2>
+      <ul>{items.map((item, i) => <li key={i}>{display(item)}</li>)}</ul>
+    </section>
+  );
+}
 
 function Linked({ text, facts, onPick }) {
   return linkParts(text, facts).map((part, i) => (part.fact
-    ? <button key={i} className="num" onClick={() => onPick(part.fact)} title="Show source">{part.text}</button>
-    : <span key={i}>{part.text}</span>));
+    ? <button key={i} className="fig" onClick={() => onPick(part.fact)} title="Show source">{display(part.text)}</button>
+    : <span key={i}>{display(part.text)}</span>));
 }
 
 const SHOWN_SOURCES = 3;   // longer lists stay closed until clicked
 
-function FactRow({ fact, open, onToggle }) {
+// Side panel: how a figure was worked out and the exact lines it was read from.
+function SourcePanel({ fact, onClose }) {
+  const closeRef = useRef(null);
+  useEffect(() => {
+    const opener = document.activeElement;
+    closeRef.current?.focus();
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("keydown", onKey); opener?.focus?.(); };
+  }, [fact]);
   const sources = fact.sources;
-  const hasDetail = sources.length > 0 || fact.working;
   return (
     <>
-      <tr id={factId(fact.name)} className={open ? "open" : ""}>
-        <td>{fact.name}</td>
-        <td>
-          {fact.value === null ? <i>{fact.status}</i>
-            : hasDetail ? <button className="num" onClick={onToggle}>{fact.value}</button> : fact.value}
-          {fact.note && <div className="muted small">{fact.note}</div>}
-        </td>
-        <td className="small muted">{sources.length ? `${sources.length} line${sources.length > 1 ? "s" : ""}` : "-"}</td>
-      </tr>
-      {open && hasDetail && (
-        <tr className="source-row">
-          <td colSpan={3}>
-            {fact.working && <div className="working"><b>Working:</b> {fact.working}</div>}
-            {sources.slice(0, SHOWN_SOURCES).map((s, i) => <SourceLine key={i} source={s} />)}
-            {sources.length > SHOWN_SOURCES && (
-              <details>
-                <summary>Show all {sources.length} source lines</summary>
-                {sources.slice(SHOWN_SOURCES).map((s, i) => <SourceLine key={i} source={s} />)}
-              </details>
-            )}
-          </td>
-        </tr>
-      )}
+      <div className="backdrop" onClick={onClose} />
+      <aside className="source-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <header>
+          <div>
+            <h2 id="panel-title">{fact.name}</h2>
+            <div className="big">{fact.value ? display(fact.value) : fact.status}</div>
+          </div>
+          <button ref={closeRef} onClick={onClose}>Close</button>
+        </header>
+        <div className="body">
+          {fact.note && <p className="small">{display(fact.note)}</p>}
+          {fact.working && <div className="working"><b>Working</b><br />{display(fact.working)}</div>}
+          {sources.length > 0 ? (
+            <div>
+              <h3>Read from</h3>
+              {sources.slice(0, SHOWN_SOURCES).map((s, i) => <SourceLine key={i} source={s} />)}
+              {sources.length > SHOWN_SOURCES && (
+                <details style={{ marginTop: 8 }}>
+                  <summary>Show all {sources.length} lines</summary>
+                  {sources.slice(SHOWN_SOURCES).map((s, i) => <SourceLine key={i} source={s} />)}
+                </details>
+              )}
+            </div>
+          ) : <p className="muted small">Calculated from the figures above; no single document line.</p>}
+        </div>
+      </aside>
     </>
   );
 }
 
 function SourceLine({ source }) {
+  const name = { application: "Application form", salary_slip: "Salary slip", bank_statement: "Bank statement" }[source.document]
+    ?? source.document;
   return (
-    <div className="source">
-      <span className="muted">{source.document.replace("_", " ")}{source.page ? `, page ${source.page}` : ""}:</span>{" "}
+    <div className="source" style={{ marginTop: 8 }}>
+      <span className="muted">{name}{source.page ? `, page ${source.page}` : ""}</span>
       <code>{source.line_text}</code>
     </div>
   );
@@ -175,50 +298,45 @@ function OfficerDecisionForm({ result, decision, onDecision }) {
 
   return (
     <>
-      <h3>Officer decision</h3>
-      <p className="muted small">Saved in this browser only.</p>
-      {decision && (
-        <p>
-          Recorded: <Badge value={decision.final_decision} />{" "}
-          {decision.action === "accept" ? "draft accepted" : `draft overridden: "${decision.reason}"`}
-          <span className="muted small"> ({decision.decided_at})</span>
-        </p>
-      )}
-      {isOutdated(decision, result) && (
-        <p className="outdated">Outdated: this decision was recorded for an earlier draft
-          ({decision.draft_decision}). The file was analysed again and the draft changed. Please decide again.</p>
-      )}
-      {mode !== "override" ? (
-        <p>
-          <button onClick={() => send("accept")}>Accept draft ({result.decision})</button>{" "}
-          <button onClick={() => setMode("override")}>Override</button>
-        </p>
-      ) : (
-        <div className="override">
-          <label>New decision{" "}
-            <select value={finalDecision} onChange={(e) => setFinalDecision(e.target.value)}>
-              <option value="">choose...</option>
-              {others.map((d) => <option key={d}>{d}</option>)}
-            </select>
-          </label>
-          <label>Reason (required, at least {MIN_REASON} characters)
-            <textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)}
-                      placeholder="Why the draft is not right for this file" />
-          </label>
-          <button onClick={() => send("override")}>Save override</button>{" "}
-          <button onClick={() => { setMode(null); setError(""); }}>Cancel</button>
-        </div>
-      )}
-      {error && <p className="error">{error}</p>}
+      <h2 id="officer-title">Officer decision</h2>
+      <p className="muted small" style={{ marginTop: 4 }}>The copilot only drafts. Saved in this browser only.</p>
+      <div style={{ marginTop: 16, display: "flex", flexDirection: "column", gap: 12 }}>
+        {decision && (
+          <div className="recorded" role="status">
+            Recorded: <Badge value={decision.final_decision} />{" "}
+            {decision.action === "accept" ? "draft accepted" : <>draft overridden: “{decision.reason}”</>}
+            <div className="muted small">{decision.decided_at}</div>
+          </div>
+        )}
+        {isOutdated(decision, result) && (
+          <p className="outdated small">Outdated: this decision was for an earlier draft ({decision.draft_decision}).
+            The file was analysed again and the draft changed. Please decide again.</p>
+        )}
+        {mode !== "override" ? (
+          <div className="decision-actions">
+            <button className="primary" onClick={() => send("accept")}>Accept draft ({result.decision})</button>
+            <button onClick={() => { setMode("override"); setError(""); }}>Override</button>
+          </div>
+        ) : (
+          <form onSubmit={(e) => { e.preventDefault(); send("override"); }}>
+            <label>New decision
+              <select value={finalDecision} onChange={(e) => setFinalDecision(e.target.value)}>
+                <option value="">Choose...</option>
+                {others.map((d) => <option key={d}>{d}</option>)}
+              </select>
+            </label>
+            <label>Reason (at least {MIN_REASON} characters)
+              <textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)}
+                        placeholder="Why the draft is not right for this file" />
+            </label>
+            <div className="decision-actions">
+              <button type="submit" className="primary">Save override</button>
+              <button type="button" onClick={() => { setMode(null); setError(""); }}>Cancel</button>
+            </div>
+          </form>
+        )}
+        {error && <p className="form-error" role="alert">{error}</p>}
+      </div>
     </>
-  );
-}
-
-function List({ title, items, className }) {
-  return (
-    <div className={className}>
-      <h3>{title}</h3>
-      <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul>
-    </div>
   );
 }
