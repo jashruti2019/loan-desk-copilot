@@ -74,7 +74,7 @@ export default function ApplicantList({ samples, uploads, results, decisions, bu
                   </a>
                   <span className="id">{r.id}</span>
                 </span>
-                <span className="loan tabular">{r.loan}{r.months ? <span className="sub"> · {r.months} mo</span> : null}</span>
+                <span className="loan tabular">{r.loan}{r.months ? <span className="sub">{r.months} months</span> : null}</span>
                 <span className="draft-cell">
                   {busyId === r.id ? <span className="muted small"><span className="spinner" /> Opening</span>
                     : r.draft ? <Badge value={r.draft.decision} /> : <span className="muted small">Not analysed</span>}

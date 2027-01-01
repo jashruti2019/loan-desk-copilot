@@ -116,7 +116,7 @@ export function axisTicks(min, max, count = 4) {
   const power = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((s) => s * power).find((s) => s >= raw);
   const start = Math.floor(low / step) * step;
-  const ticks = [];
-  for (let v = start; v < max + step; v += step) ticks.push(v);
+  const ticks = [start];
+  while (ticks[ticks.length - 1] < max) ticks.push(ticks[ticks.length - 1] + step);
   return ticks;
 }

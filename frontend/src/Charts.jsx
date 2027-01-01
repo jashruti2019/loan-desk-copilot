@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { axisTicks, balanceChart, eventsOn, eventText, shortInr } from "./chart.js";
-import { foirSplit, inr, limits, readableDates } from "./format.js";
+import { display, foirSplit, inr, limits, readableDates } from "./format.js";
 
 // ---------- FOIR gauge: a half circle from 0% to 100%, with the policy limit marked ----------
 // The exact figures are always written out as text next to it; the gauge only shows the picture.
@@ -9,7 +9,7 @@ export function FoirGauge({ result, onOpen }) {
   if (!split) return null;
   const limit = limits(result.rules).maxFoir;
   const over = split.foir > limit;
-  const cx = 130, cy = 124, r = 100;
+  const cx = 130, cy = 150, r = 100;
   const clamp = (v) => Math.max(0, Math.min(100, v));
   const point = (v, radius) => {
     const a = Math.PI * (1 - clamp(v) / 100);
@@ -26,7 +26,7 @@ export function FoirGauge({ result, onOpen }) {
           {over ? `Over the ${limit}% limit` : `Within the ${limit}% limit`}
         </span>
       </div>
-      <svg className="gauge" viewBox="0 0 260 150" role="img"
+      <svg className="gauge" viewBox="0 0 260 176" role="img"
            aria-label={`FOIR ${split.foir.toFixed(2)}%${split.without != null ? `, ${split.without.toFixed(2)}% without the undeclared EMI` : ""}; limit ${limit}%.`}>
         <path d={arc} className="gauge-track" pathLength="100" />
         <path d={arc} className={`gauge-arc ${split.without == null && over ? "over" : "base"}`} pathLength="100"
@@ -104,6 +104,7 @@ export function BalanceChart({ result }) {
   const marked = [...new Set([...chart.salary, ...chart.hiddenEmis, ...chart.bounces].map((e) => e.date)
     .concat(chart.tamper?.breaks.map((b) => b.date) ?? []))].map((d) => dayIndex.get(d)).filter((i) => i != null).sort((a, b) => a - b);
   const firstLender = chart.hiddenEmis[0];
+  const missing = result.rules.find((rule) => rule.rule_id === "R6" && rule.status === "FAIL");
 
   function pick(clientX) {
     const rect = box.current.getBoundingClientRect();
@@ -190,11 +191,14 @@ export function BalanceChart({ result }) {
               return <rect key={`e${e.date}${i}`} className="mk hidden-emi" x={x(e.date) - 5} y={y(d.balance) - 5} width="10" height="10" />;
             })}
             {firstLender && at(firstLender.date) && (() => {
+              // Kept inside the chart: a shorter label on narrow screens, moved left if it would run off the edge.
+              const label = narrow ? `${firstLender.lender}, ${inr(firstLender.amount)}`
+                : `${firstLender.lender}, ${inr(firstLender.amount)} a month (not declared)`;
+              const textW = label.length * 6.9;
               const px = x(firstLender.date), py = y(at(firstLender.date).balance);
-              const right = px + 230 < width;
+              const lx = Math.max(m.left + 4, Math.min(px + 10, width - m.right - textW));
               return (
-                <text x={right ? px + 10 : px - 10} y={Math.min(py + 22, m.top + innerH - 4)} textAnchor={right ? "start" : "end"}
-                      className="mk-label hidden-emi">{`${firstLender.lender}, ${inr(firstLender.amount)} a month (not declared)`}</text>
+                <text x={lx} y={Math.min(py + 22, m.top + innerH - 4)} className="mk-label hidden-emi">{label}</text>
               );
             })()}
             {chart.bounces.map((b, i) => {
@@ -224,6 +228,7 @@ export function BalanceChart({ result }) {
       <p className="visually-hidden" aria-live="polite">
         {day ? `${readableDates(day.date)}: ${inr(day.balance)}. ${info.events.map(eventText).join(". ")} ${info.breaks.map((b) => b.label).join(". ")}` : ""}
       </p>
+      {missing && <p className="chart-note">Statement months: {display(missing.detail)}</p>}
       <ul className="chart-legend">
         <li><svg width="22" height="10" aria-hidden="true"><path d="M1 5h20" className="balance-line" /></svg>End-of-day balance</li>
         {chart.salary.length > 0 && <li><svg width="14" height="14" aria-hidden="true"><path className="mk salary" d="M7 1 L13 12 L1 12 Z" /></svg>Salary credit</li>}

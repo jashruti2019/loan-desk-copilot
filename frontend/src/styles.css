@@ -149,7 +149,7 @@ button.fig:hover { background: var(--accent-soft); }
 .applicants .name a:hover { text-decoration: underline; }
 .applicants .id { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
 .applicants .loan { font-weight: 700; }
-.applicants .loan .sub { color: var(--muted); font-weight: 500; font-size: 13px; }
+.applicants .loan .sub { display: block; color: var(--muted); font-weight: 500; font-size: 13px; }
 .applicants .reason { font-size: 14px; }
 .waiting-tag { color: var(--muted); font-weight: 600; }
 .empty { padding: 22px; }
@@ -239,7 +239,7 @@ button.fig:hover { background: var(--accent-soft); }
 .gauge-limit { stroke: var(--text); stroke-width: 3; }
 .gauge-limit-label { font-size: 12px; font-weight: 800; fill: var(--text); }
 .gauge-end { font-size: 11px; font-weight: 600; fill: var(--muted); }
-.gauge-value { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; margin-top: -58px; }
+.gauge-value { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; margin-top: -62px; }
 button.big-fig { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; border-bottom-width: 2px; }
 .gauge-value .small { max-width: 240px; margin-top: 10px; }
 .gauge-legend { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--border);
@@ -287,6 +287,8 @@ button.big-fig { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; lin
 .chart-legend { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .chart-legend li { display: inline-flex; align-items: center; gap: 7px; }
 .chart-legend svg { overflow: visible; }
+.chart-note { margin-top: 10px; font-size: 13px; font-weight: 700; color: #7a4403; background: var(--refer-soft);
+  border-radius: 8px; padding: 8px 12px; }
 .key.tamper-key { background: rgba(180, 35, 24, 0.14); border: 1.5px dashed var(--reject); margin-right: 0; }
 
 /* Layout: the officer's panel stays beside everything on wide screens */
@@ -382,6 +384,7 @@ details summary { cursor: pointer; }
   .applicants .name { grid-column: 2; }
   .applicants .draft-cell { grid-column: 3; grid-row: 1; justify-self: end; }
   .applicants .loan { display: block; grid-column: 2 / -1; font-size: 14px; }
+  .applicants .loan .sub { display: inline; margin-left: 6px; }
   .applicants .reason, .applicants .foir-cell, .applicants .officer-cell { grid-column: 2 / -1; }
   .applicants .foir-cell { margin-top: 6px; }
   .mini-foir { flex-direction: row; align-items: center; gap: 10px; }

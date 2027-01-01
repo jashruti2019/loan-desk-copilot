@@ -51,7 +51,9 @@ export default function ApplicantDetail({ entry, decision, busy, onBack, onDecis
               </button>
             )}
             <a className="jump" href="#officer" onClick={(e) => { e.preventDefault();
-              document.getElementById("officer")?.scrollIntoView({ behavior: "smooth" }); }}>Go to officer decision</a>
+              document.getElementById("officer")?.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>
+              Go to officer decision</a>
           </div>
         </div>
       </section>
