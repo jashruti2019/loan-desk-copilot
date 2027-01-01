@@ -50,8 +50,10 @@ a { color: var(--accent); }
 .topbar { background: #fff; color: var(--text); border-bottom: 1px solid var(--border); }
 .topbar-inner, .hero-inner, .page, .banner-wrap { max-width: var(--page); margin: 0 auto; padding-left: 28px; padding-right: 28px; }
 .topbar-inner { display: flex; align-items: center; gap: 14px; height: 64px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; color: var(--text);
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--text);
   text-decoration: none; letter-spacing: -0.01em; }
+.logo-icon { width: 40px; height: 40px; display: block; }
+.brand-accent { color: var(--accent); }
 .tag { display: inline-block; padding: 3px 10px; border: 1px solid var(--border-strong); border-radius: 999px;
   font-size: 12px; font-weight: 600; color: var(--muted); background: var(--card); white-space: nowrap; }
 .banner-wrap { background: var(--tint); padding-top: 12px; max-width: none; }
@@ -59,6 +61,15 @@ a { color: var(--accent); }
 
 .hero { background: var(--tint); color: var(--text); padding: 28px 0 88px; }
 .hero-lead { margin-top: 8px; max-width: 720px; color: var(--muted); font-size: 15px; }
+/* Welcome banner (list screen only) */
+.welcome { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.welcome h1 { font-size: 28px; }
+.how-steps { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.how-steps li { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border);
+  border-radius: 999px; padding: 5px 14px 5px 6px; font-size: 13px; font-weight: 700; color: var(--text); }
+.how-no { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+.mascot { height: 160px; width: auto; flex: none; }
 .hero-meta { margin-top: 12px; color: var(--muted); font-size: 14px; }
 .hero-meta b { color: var(--text); }
 .page { position: relative; margin-top: -60px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 18px; }
@@ -131,8 +142,9 @@ button.fig:hover { background: var(--accent-soft); }
 .split .reject { background: var(--reject); }
 .split .refer { background: var(--refer); }
 
-.applicants { list-style: none; margin: 0; padding: 0; overflow: hidden; }
-.applicants.card { padding: 0; }
+.card.list-card { padding: 0; overflow: hidden; }
+.list-title { padding: 16px 22px 4px; }
+.applicants { list-style: none; margin: 0; padding: 0; }
 .applicants li { display: grid; align-items: center; gap: 16px; padding: 14px 22px; border-top: 1px solid var(--border);
   grid-template-columns: 40px minmax(140px, 1.2fr) 120px 92px minmax(180px, 2fr) 118px 132px; }
 .applicants li.head { border-top: none; padding-top: 12px; padding-bottom: 12px; font-size: 12px; font-weight: 700;
@@ -369,7 +381,10 @@ details summary { cursor: pointer; }
 @media (max-width: 760px) {
   .topbar-inner, .hero-inner, .page { padding-left: 16px; padding-right: 16px; }
   .topbar-inner { height: 56px; }
-  .brand { font-size: 16px; }
+  .brand { font-size: 17px; }
+  .logo-icon { width: 34px; height: 34px; }
+  .mascot { display: none; }
+  .welcome h1 { font-size: 23px; }
   .hero { padding: 20px 0 76px; }
   h1 { font-size: 25px; }
   .page { gap: 14px; margin-top: -56px; }

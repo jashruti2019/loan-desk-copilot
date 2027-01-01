@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import ApplicantList from "./ApplicantList.jsx";
 import ApplicantDetail from "./ApplicantDetail.jsx";
 import { loadDecisions } from "./decisions.js";
-import { LogoMark } from "./icons.jsx";
+import logoIcon from "./assets/logo-icon.png";
 
 // Two screens: the applicant list, and one applicant's detail (address #D01 or #U-...,
 // so the browser's back button returns to the list).
@@ -75,7 +75,8 @@ export default function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <a className="brand" href="#" onClick={(e) => { e.preventDefault(); setOpenId(null); }}>
-            <LogoMark /> Loan Desk Copilot
+            <img className="logo-icon" src={logoIcon} alt="" />
+            <span className="brand-name">Loan Desk <span className="brand-accent">Copilot</span></span>
           </a>
           <span className="tag">Synthetic data only</span>
         </div>

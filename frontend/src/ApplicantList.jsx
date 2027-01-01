@@ -2,6 +2,9 @@ import { useState } from "react";
 import { counts, inr, limits, mainReason } from "./format.js";
 import { UPLOAD_FILES, uploadProblem } from "./upload.js";
 import { CheckIcon, FileIcon } from "./icons.jsx";
+import mascot from "./assets/logo-mascot.png";
+
+const STEPS = ["Reads documents", "Checks policy", "Drafts a note", "You decide"];
 
 const TILES = [["ALL", "Total"], ["APPROVE", "Approve"], ["REJECT", "Reject"], ["REFER", "Refer"]];
 
@@ -29,9 +32,17 @@ export default function ApplicantList({ samples, uploads, results, decisions, bu
     <>
       <section className="hero">
         <div className="hero-inner">
-          <h1>Applicants</h1>
-          <p className="hero-lead">The copilot reads each loan file, checks it against the lending policy and drafts a
-            recommendation. The credit officer reviews the draft and makes the final decision.</p>
+          <div className="welcome">
+            <div className="welcome-text">
+              <h1>Every loan decision, backed by proof</h1>
+              <p className="hero-lead">The copilot reads the documents, checks 8 policy rules and drafts a decision.
+                You make the final call.</p>
+              <ol className="how-steps">
+                {STEPS.map((step, i) => <li key={step}><span className="how-no" aria-hidden="true">{i + 1}</span>{step}</li>)}
+              </ol>
+            </div>
+            <img className="mascot" src={mascot} alt="" />
+          </div>
           <div className="tiles" role="group" aria-label="Show applicants">
             {TILES.map(([key, label]) => (
               <button key={key} className={`tile ${key.toLowerCase()}`} aria-pressed={filter === key}
@@ -55,7 +66,9 @@ export default function ApplicantList({ samples, uploads, results, decisions, bu
       </section>
 
       <main className="page">
-        <ul className="applicants card" aria-label="Applicants">
+        <section className="card list-card" aria-labelledby="list-title">
+        <h2 id="list-title" className="list-title">Applicants</h2>
+        <ul className="applicants" aria-labelledby="list-title">
           <li className="head" aria-hidden="true">
             <span /><span>Applicant</span><span>Loan</span><span>Draft</span><span>Main reason</span>
             <span>FOIR</span><span>Officer</span>
@@ -88,6 +101,7 @@ export default function ApplicantList({ samples, uploads, results, decisions, bu
             );
           })}
         </ul>
+        </section>
 
         <UploadCard busy={busyId === "upload"} disabled={busyId !== null} onUpload={onUpload} onError={onError} />
       </main>

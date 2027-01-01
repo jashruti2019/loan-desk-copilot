@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/logo-full.png" alt="Loan Desk Copilot logo" width="260"></p>
+
 # Loan Desk Copilot
 
 **Live demo:** https://loan-desk-copilot.vercel.app/ (synthetic documents only)

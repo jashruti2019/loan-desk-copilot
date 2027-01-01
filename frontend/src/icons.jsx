@@ -1,17 +1,5 @@
-// Plain SVG icons: the logo mark (a blue document with a white tick) and small line icons.
+// Plain SVG line icons. (The logo is an image: src/assets/logo-icon.png.)
 // All are decorative (aria-hidden): the words next to them carry the meaning.
-
-export function LogoMark({ size = 30 }) {
-  return (
-    <svg className="logo-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M8 3.5h11l6.5 6.5v17a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 27V5A1.5 1.5 0 0 1 8 3.5z"
-            fill="#2457D6" />
-      <path d="M19 3.5V10h6.5" fill="#1B43A8" />
-      <path d="M11 18.5l3.6 3.6 6.9-7.6" fill="none" stroke="#FFFFFF" strokeWidth="2.6"
-            strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 const Line = ({ children, size = 20 }) => (
   <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
