@@ -36,3 +36,6 @@ logs/
 
 # Copy of data/dev made at deploy time (see vercel.json)
 backend/samples/
+
+# Personal notes kept on this laptop only (interview guide, submission checklist)
+private-notes/

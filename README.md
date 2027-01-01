@@ -143,7 +143,7 @@ Then open http://localhost:8000.
 | [`backend/tests/`](backend/tests/) | 172 unit and API tests (no network, no key) |
 | [`frontend/src/`](frontend/src/) | The two screens (React + Vite, plain CSS) |
 | [`data/`](data/) | 10 dev and 5 test applicants, all synthetic, with expected answers ([data/README.md](data/README.md)) |
-| [`docs/`](docs/) | [Problem](docs/problem.md), [policy](docs/policy.md), [evaluation](docs/evaluation.md), [demo script](docs/demo-script.md), [interview guide](docs/interview-guide.md), [submission checklist](docs/submission-checklist.md) |
+| [`docs/`](docs/) | [Problem](docs/problem.md), [policy](docs/policy.md), [evaluation](docs/evaluation.md), [demo script](docs/demo-script.md) |
 | [`scripts/`](scripts/) | Data generator and independent checker; saved-results script |
 | [`AI_USE.md`](AI_USE.md) | How AI tools were used to build this |
 
