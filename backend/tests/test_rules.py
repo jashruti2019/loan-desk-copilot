@@ -146,3 +146,25 @@ def test_identity_problem_makes_r5_unknown_with_reason_and_refers():
     r5 = next(r for r in check_rules(inputs) if r.rule_id == "R5")
     assert r5.status == "UNKNOWN" and "Rahul Verma" in r5.detail
     assert decide(check_rules(inputs)) == "REFER"
+
+
+# ---------- Rule titles follow config.py (one place to change a limit) ----------
+def test_rule_titles_are_unchanged_with_the_current_policy():
+    from app.rules import rule_titles
+    assert rule_titles() == {
+        "R1": "Net income at least Rs 25,000", "R2": "FOIR at most 50%", "R3": "At most 2 bounces in 6 months",
+        "R4": "Average balance at least 1 new EMI", "R5": "Salary slip matches bank salary within 5%",
+        "R6": "6 full months of statements", "R7": "Running balances add up",
+        "R8": "All EMIs in the statement were declared"}
+
+
+def test_rule_titles_follow_a_changed_limit(monkeypatch):
+    from decimal import Decimal
+    from app import config
+    from app.rules import rule_titles
+    monkeypatch.setattr(config, "MAX_FOIR", Decimal("0.45"))
+    monkeypatch.setattr(config, "MIN_NET_INCOME", Decimal("30000"))
+    monkeypatch.setattr(config, "MAX_BOUNCES", 1)
+    titles = rule_titles()
+    assert titles["R2"] == "FOIR at most 45%" and titles["R1"] == "Net income at least Rs 30,000"
+    assert titles["R3"] == "At most 1 bounces in 6 months"

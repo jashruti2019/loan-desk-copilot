@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 
 from app import config
-from app.formatting import inr
+from app.formatting import indian_digits, inr
 from app.models import RuleResult
 
 
@@ -33,81 +33,101 @@ def rs(x: Decimal) -> str:
     return inr(x)
 
 
+def plain(x: Decimal) -> str:
+    """50.00 -> '50', 0.5 -> '0.5' (no trailing zeros)."""
+    return f"{x.normalize():f}"
+
+
+def rule_titles() -> dict[str, str]:
+    """Rule titles, built from the limits in config.py so a limit is changed in one place."""
+    return {
+        "R1": f"Net income at least Rs {indian_digits(config.MIN_NET_INCOME).removesuffix('.00')}",
+        "R2": f"FOIR at most {plain(config.MAX_FOIR * 100)}%",
+        "R3": f"At most {config.MAX_BOUNCES} bounces in {config.REQUIRED_MONTHS} months",
+        "R4": f"Average balance at least {plain(config.MIN_BALANCE_TO_EMI)} new EMI",
+        "R5": f"Salary slip matches bank salary within {plain(config.SLIP_BANK_TOLERANCE * 100)}%",
+        "R6": f"{config.REQUIRED_MONTHS} full months of statements",
+        "R7": "Running balances add up",
+        "R8": "All EMIs in the statement were declared",
+    }
+
+
 def check_rules(f: RuleInputs) -> list[RuleResult]:
     results = []
+    title = rule_titles()
 
     def add(rule_id, title, status, if_failed, detail):
         results.append(RuleResult(rule_id=rule_id, title=title, status=status, if_failed=if_failed, detail=detail))
 
     # R1 income
     if f.income is None:
-        add("R1", "Net income at least Rs 25,000", "UNKNOWN", "REJECT", "Income could not be found in the statement.")
+        add("R1", title["R1"], "UNKNOWN", "REJECT", "Income could not be found in the statement.")
     else:
         ok = f.income >= config.MIN_NET_INCOME
-        add("R1", "Net income at least Rs 25,000", "PASS" if ok else "FAIL", "REJECT",
+        add("R1", title["R1"], "PASS" if ok else "FAIL", "REJECT",
             f"Net monthly income {rs(f.income)} {'>=' if ok else '<'} {rs(config.MIN_NET_INCOME)}.")
 
     # R2 FOIR
     if f.foir is None:
-        add("R2", "FOIR at most 50%", "UNKNOWN", "REJECT", "FOIR cannot be calculated without income.")
+        add("R2", title["R2"], "UNKNOWN", "REJECT", "FOIR cannot be calculated without income.")
     else:
         ok = f.foir <= config.MAX_FOIR
-        add("R2", "FOIR at most 50%", "PASS" if ok else "FAIL", "REJECT",
+        add("R2", title["R2"], "PASS" if ok else "FAIL", "REJECT",
             f"FOIR {f.foir * 100:.2f}% {'<=' if ok else '>'} {config.MAX_FOIR * 100:.0f}%.")
 
     # R3 bounces
     if f.bounce_count is None:
-        add("R3", "At most 2 bounces in 6 months", "UNKNOWN", "REJECT", "Bounces could not be counted.")
+        add("R3", title["R3"], "UNKNOWN", "REJECT", "Bounces could not be counted.")
     else:
         ok = f.bounce_count <= config.MAX_BOUNCES
-        add("R3", "At most 2 bounces in 6 months", "PASS" if ok else "FAIL", "REJECT",
+        add("R3", title["R3"], "PASS" if ok else "FAIL", "REJECT",
             f"{f.bounce_count} bounce(s) found; limit {config.MAX_BOUNCES}.")
 
     # R4 average balance vs new EMI
     needed = f.new_emi * config.MIN_BALANCE_TO_EMI
     if f.average_balance is None:
-        add("R4", "Average balance at least 1 new EMI", "UNKNOWN", "REFER", "Average balance could not be calculated.")
+        add("R4", title["R4"], "UNKNOWN", "REFER", "Average balance could not be calculated.")
     else:
         ok = f.average_balance >= needed
-        add("R4", "Average balance at least 1 new EMI", "PASS" if ok else "FAIL", "REFER",
+        add("R4", title["R4"], "PASS" if ok else "FAIL", "REFER",
             f"Average daily balance {rs(f.average_balance)} {'>=' if ok else '<'} new EMI {rs(needed)}.")
 
     # R5 slip vs bank salary
     if f.identity_problems:
-        add("R5", "Salary slip matches bank salary within 5%", "UNKNOWN", "REFER",
+        add("R5", title["R5"], "UNKNOWN", "REFER",
             "Identity check: " + " ".join(f.identity_problems))
     elif f.slip_net_pay is None or f.income is None:
-        add("R5", "Salary slip matches bank salary within 5%", "UNKNOWN", "REFER",
+        add("R5", title["R5"], "UNKNOWN", "REFER",
             "Slip net pay or bank salary is missing, so they cannot be compared.")
     else:
         gap = abs(f.slip_net_pay - f.income) / f.slip_net_pay
         ok = gap <= config.SLIP_BANK_TOLERANCE
-        add("R5", "Salary slip matches bank salary within 5%", "PASS" if ok else "FAIL", "REFER",
+        add("R5", title["R5"], "PASS" if ok else "FAIL", "REFER",
             f"Slip net pay {rs(f.slip_net_pay)} vs bank salary {rs(f.income)}: {gap * 100:.2f}% apart.")
 
     # R6 six full months
     missing = [m for m in f.months_required if m not in f.months_covered]
     if not f.months_covered:
-        add("R6", "6 full months of statements", "UNKNOWN", "REFER", "The statement period could not be read.")
+        add("R6", title["R6"], "UNKNOWN", "REFER", "The statement period could not be read.")
     else:
-        add("R6", "6 full months of statements", "FAIL" if missing else "PASS", "REFER",
+        add("R6", title["R6"], "FAIL" if missing else "PASS", "REFER",
             f"Needed {', '.join(f.months_required)}." + (f" Missing: {', '.join(missing)}." if missing else " All present."))
 
     # R7 running balances
     if f.balance_break_count is None:
-        add("R7", "Running balances add up", "UNKNOWN", "REFER", "Running balances could not be checked.")
+        add("R7", title["R7"], "UNKNOWN", "REFER", "Running balances could not be checked.")
     else:
         ok = f.balance_break_count == 0
-        add("R7", "Running balances add up", "PASS" if ok else "FAIL", "REFER",
+        add("R7", title["R7"], "PASS" if ok else "FAIL", "REFER",
             "Every line adds up." if ok else
             f"{f.balance_break_count} line(s) do not add up: possible tampering.")
 
     # R8 all EMIs declared
     if f.undeclared_emis is None:
-        add("R8", "All EMIs in the statement were declared", "UNKNOWN", "REFER", "EMIs could not be checked.")
+        add("R8", title["R8"], "UNKNOWN", "REFER", "EMIs could not be checked.")
     else:
         ok = not f.undeclared_emis
-        add("R8", "All EMIs in the statement were declared", "PASS" if ok else "FAIL", "REFER",
+        add("R8", title["R8"], "PASS" if ok else "FAIL", "REFER",
             "All EMIs found were declared." if ok else f"Not declared: {', '.join(f.undeclared_emis)}.")
     return results
 
