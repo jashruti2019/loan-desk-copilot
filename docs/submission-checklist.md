@@ -89,7 +89,10 @@ Checked on 2027-01-01 at commit `a3e51ee` or later.
 | Browser tests and build | 25 passed; build ok. |
 | 10 dev decisions unchanged | Live `/api/samples`: D01 APPROVE, D02 REJECT, D03 REJECT, D04 APPROVE, D05 REJECT, D06 REJECT, D07 REFER, D08 REFER, D09 REFER, D10 REJECT. Offline replay of all 10 from saved AI replies gives results identical to the saved ones (decisions, rule statuses, titles, facts, notes). |
 | Protected items | No change to AI prompts, calculations, policy rules, expected answers, saved results or recorded scores; the test set was not run again. |
-| GitHub Actions, live site, fresh clone, links | See the final report for this round. |
+| GitHub Actions | Every push on 2027-01-01 passed (tests, build, Docker image started and answering), up to `bae0a46`. |
+| Live site | https://loan-desk-copilot.vercel.app/ serves the same build as the latest commit. Checked at 1366×768 and 390 px: no sideways scrolling; the officer's Accept and Override stay on screen while scrolling on a laptop; a "Go to officer decision" link on a phone; upload help text spaced from the file boxes. 12 of 12 click-through checks passed, including a real upload analysed by the AI. |
+| Fresh clone | New folder on D:, new Python environment and empty npm cache, no `.env`: the README's non-Docker steps work as written; the 10 saved results open; a live run without a key returns the clear 503 message; 172 + 25 tests pass. Docker is not installed on this computer, so the Docker command is checked by GitHub Actions only. |
+| Links | All relative links and section anchors in the docs resolve; external links answer 200. |
 
 ## 9. Only Shruti can do or confirm
 
