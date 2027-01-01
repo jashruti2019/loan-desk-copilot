@@ -113,7 +113,7 @@ python -m uvicorn app.main:app --port 8000
 
 Then open http://localhost:8000.
 
-**Tests:** `python -m pytest -q` in `backend/` (169 tests) and `npm test` in `frontend/` (23 tests). GitHub Actions runs both on every push, then builds the Docker image, starts it and checks that it responds, all without an AI key.
+**Tests:** `python -m pytest -q` in `backend/` (172 tests) and `npm test` in `frontend/` (25 tests). GitHub Actions runs both on every push, then builds the Docker image, starts it and checks that it responds, all without an AI key.
 
 **Evaluation:** `python evaluate.py` in `backend/` scores the dev set (needs a key, or reuses saved AI replies). The test set is locked behind `--final-test` and has been run once.
 
@@ -140,7 +140,7 @@ Then open http://localhost:8000.
 | Path | What is in it |
 |---|---|
 | [`backend/app/`](backend/app/) | The pipeline: PDF reading, statement parsing, AI calls, calculations, rules, note checks, API |
-| [`backend/tests/`](backend/tests/) | 169 unit and API tests (no network, no key) |
+| [`backend/tests/`](backend/tests/) | 172 unit and API tests (no network, no key) |
 | [`frontend/src/`](frontend/src/) | The two screens (React + Vite, plain CSS) |
 | [`data/`](data/) | 10 dev and 5 test applicants, all synthetic, with expected answers ([data/README.md](data/README.md)) |
 | [`docs/`](docs/) | [Problem](docs/problem.md), [policy](docs/policy.md), [evaluation](docs/evaluation.md), [demo script](docs/demo-script.md), [interview guide](docs/interview-guide.md), [submission checklist](docs/submission-checklist.md) |
