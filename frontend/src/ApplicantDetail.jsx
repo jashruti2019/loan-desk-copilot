@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "./ApplicantList.jsx";
 import { checkDecision, isOutdated, MIN_REASON, saveDecision } from "./decisions.js";
-import { display, foirSplit, inr, interestRate, limits, loanTerms, rupee, splitRules } from "./format.js";
+import { display, inr, interestRate, loanTerms, mainReason, rupee, splitRules } from "./format.js";
+import { BalanceChart, FoirGauge } from "./Charts.jsx";
+import { ArrowLeft, BalanceIcon, IncomeIcon, LoanIcon, RepeatIcon } from "./icons.jsx";
 import { exactPercent, linkParts } from "./numbers.js";
 
 const findFact = (result, prefix) => result.facts.find((f) => f.name.startsWith(prefix));
 
-// Screen 2: one applicant. Header and alerts first, then the key numbers and FOIR,
-// then the draft note beside the officer's decision, then the rules and all facts.
+// Screen 2: one applicant. A header band with the draft and its main reason, then alerts,
+// the FOIR gauge and key numbers, the balance chart, the draft note (the officer's decision
+// stays beside it), the rules and all facts.
 // Any figure can be clicked: a side panel shows its working, document, page and line.
 export default function ApplicantDetail({ entry, decision, busy, onBack, onDecision, onRunLive }) {
   const result = entry.result;
@@ -16,126 +19,150 @@ export default function ApplicantDetail({ entry, decision, busy, onBack, onDecis
   const linked = (text) => <Linked text={text} facts={result.facts} onPick={openFact} />;
   const terms = loanTerms(result);
   const { open, passed } = splitRules(result.rules);
+  const reason = mainReason(result);
 
   return (
     <>
-      <a className="back" href="#" onClick={(e) => { e.preventDefault(); onBack(); }}>&larr; All applicants</a>
-
-      <header className="card file-header">
-        <div>
-          <h1>{result.applicant_name}</h1>
-          <p className="meta tabular">
-            {result.applicant_id}{terms && <> · Loan {terms.amount} · {terms.months} months</>}
-          </p>
+      <section className="hero detail-hero">
+        <div className="hero-inner">
+          <a className="back" href="#" onClick={(e) => { e.preventDefault(); onBack(); }}><ArrowLeft /> All applicants</a>
+          <div className="file-header">
+            <div className="who">
+              <span className="avatar large" aria-hidden="true">{initials(result.applicant_name)}</span>
+              <div>
+                <h1>{result.applicant_name}</h1>
+                <p className="meta tabular">
+                  {result.applicant_id}{terms && <> · Loan {terms.amount} · {terms.months} months</>}
+                </p>
+              </div>
+            </div>
+            <div className="draft">
+              <span className="draft-label">Copilot draft</span>
+              <Badge value={result.decision} large />
+            </div>
+          </div>
+          {reason && <p className="hero-reason"><span className="draft-label">Main reason</span> {reason}</p>}
           <div className="origin-line">
             <OriginTag entry={entry} />
             {onRunLive && (
-              <button onClick={onRunLive} disabled={busy} aria-busy={busy}>
+              <button className="on-dark" onClick={onRunLive} disabled={busy} aria-busy={busy}>
                 {busy ? <><span className="spinner" /> Running live (usually under 15 seconds)</>
                   : entry.origin === "saved" ? "Run live" : "Run live again"}
               </button>
             )}
+            <a className="jump" href="#officer" onClick={(e) => { e.preventDefault();
+              document.getElementById("officer")?.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>
+              Go to officer decision</a>
           </div>
         </div>
-        <div className="draft">
-          <span className="muted small">Copilot draft</span>
-          <Badge value={result.decision} large />
-          <a className="jump" href="#officer" onClick={(e) => { e.preventDefault();
-            document.getElementById("officer")?.scrollIntoView({ behavior: "smooth" }); }}>Go to officer decision</a>
-        </div>
-      </header>
+      </section>
 
-      <div className="main-grid">
-        <div className="main-col">
-          {result.alerts.map((a) => (
-            <section key={a.kind} className="alert" aria-label={a.title}>
-              <h2>{display(a.title)}</h2>
-              <ul>{a.lines.map((line, i) => <li key={i}>{linked(line)}</li>)}</ul>
-              {a.sources.length > 0 && (
-                <details>
-                  <summary>Show {a.sources.length} statement line{a.sources.length > 1 ? "s" : ""}</summary>
-                  {a.sources.map((s, i) => <SourceLine key={i} source={s} />)}
-                </details>
-              )}
-            </section>
-          ))}
-          {result.warnings.length > 0 && <Notice title="Warnings" items={result.warnings} />}
-          {result.checks.length > 0 && <Notice title="Please check" items={result.checks} />}
+      <main className="page">
+        <div className="main-grid">
+          <div className="main-col">
+            {result.alerts.map((a) => (
+              <section key={a.kind} className="alert" aria-label={a.title}>
+                <h2>{display(a.title)}</h2>
+                <ul>{a.lines.map((line, i) => <li key={i}>{linked(line)}</li>)}</ul>
+                {a.sources.length > 0 && (
+                  <details>
+                    <summary>Show {a.sources.length} statement line{a.sources.length > 1 ? "s" : ""}</summary>
+                    {a.sources.map((s, i) => <SourceLine key={i} source={s} />)}
+                  </details>
+                )}
+              </section>
+            ))}
+            {result.warnings.length > 0 && <Notice title="Warnings" items={result.warnings} />}
+            {result.checks.length > 0 && <Notice title="Please check" items={result.checks} />}
 
-          <div className="stats">
-            <Stat result={result} prefix="Net monthly income" label="Monthly income" sub="Median salary credit"
-                  onOpen={setPanelFact} />
-            <Stat result={result} prefix="Existing EMIs" label="Existing EMIs" onOpen={setPanelFact}
-                  sub={(f) => (f.note ? `${f.note.split("; ").length} loan${f.note.split("; ").length > 1 ? "s" : ""} a month` : "None found")} />
-            <Stat result={result} prefix="New EMI" label="New EMI" sub={interestRate(result) ? `${interestRate(result)} a year, reducing balance` : "Reducing balance"} onOpen={setPanelFact} />
-            <Stat result={result} prefix="Average daily balance" label="Average balance" sub="Daily, over the statement"
-                  onOpen={setPanelFact} />
-          </div>
-
-          <FoirBar result={result} onOpen={() => openFact("FOIR")} />
-
-          <section className="card" aria-labelledby="note-title">
-            <h2 id="note-title">Draft note</h2>
-            <p className="note-text">{linked(result.note.text)}</p>
-            <p className="provenance muted small">
-              {result.note.written_by === "ai" ? "Worded by the AI; every number and rule in it was checked by code."
-                : "Fixed template (the AI wording did not pass the code checks)."}
-              {" "}Click an underlined figure to see where it comes from.
-            </p>
-            {result.suggestion && (
-              <div className="suggestion">
-                <b>Suggestion, not an approval.</b> FOIR is the only failed check. The largest loan that fits at the
-                same tenure is <b className="tabular">{inr(result.suggestion.loan_amount)}</b> over {result.suggestion.tenure_months} months
-                (EMI {inr(result.suggestion.emi)}, FOIR {exactPercent(result.suggestion.foir)}), rounded down to ₹1,000
-                and rechecked against all eight rules. The officer decides whether to offer it.
+            <div className="overview">
+              <FoirGauge result={result} onOpen={() => openFact("FOIR")} />
+              <div className="stats">
+                <Stat result={result} prefix="Net monthly income" label="Monthly income" sub="Median salary credit"
+                      icon={<IncomeIcon />} onOpen={setPanelFact} />
+                <Stat result={result} prefix="Existing EMIs" label="Existing EMIs" icon={<RepeatIcon />} onOpen={setPanelFact}
+                      sub={(f) => (f.note ? `${f.note.split("; ").length} loan${f.note.split("; ").length > 1 ? "s" : ""} a month` : "None found")} />
+                <Stat result={result} prefix="New EMI" label="New EMI" icon={<LoanIcon />} onOpen={setPanelFact}
+                      sub={interestRate(result) ? `${interestRate(result)} a year, reducing balance` : "Reducing balance"} />
+                <Stat result={result} prefix="Average daily balance" label="Average balance" sub="Daily, over the statement"
+                      icon={<BalanceIcon />} onOpen={setPanelFact} />
               </div>
-            )}
-          </section>
+            </div>
 
-          <section className="card" aria-labelledby="rules-title">
-            <h2 id="rules-title">Policy checks</h2>
-            {open.length > 0 ? (
-              <ul className="rules">{open.map((r) => <RuleItem key={r.rule_id} rule={r} linked={linked} />)}</ul>
-            ) : <p className="muted">No check failed.</p>}
-            {passed.length > 0 && (
-              <details className="section" style={{ marginTop: 12 }}>
-                <summary>{passed.length} check{passed.length > 1 ? "s" : ""} passed</summary>
-                <ul className="rules">{passed.map((r) => <RuleItem key={r.rule_id} rule={r} linked={linked} />)}</ul>
-              </details>
-            )}
-          </section>
+            <BalanceChart result={result} />
 
-          <section className="card">
-            <details className="section">
-              <summary>All facts and sources</summary>
-              <ul className="facts">
-                {result.facts.map((f) => (
-                  <li key={f.name}>
-                    <span className="fact-name">{f.name}</span>
-                    <span>
-                      {f.value === null ? <i className="muted">{f.status}</i>
-                        : f.sources.length || f.working
-                          ? <button className="fig" onClick={() => setPanelFact(f)}>{display(f.value)}</button>
-                          : display(f.value)}
-                      {f.note && <span className="fact-note">{display(f.note)}</span>}
-                    </span>
-                    <span className="count">{f.sources.length ? `${f.sources.length} line${f.sources.length > 1 ? "s" : ""}` : ""}</span>
-                  </li>
-                ))}
+            <section className="card memo" aria-labelledby="note-title">
+              <div className="memo-head">
+                <h2 id="note-title">Draft note</h2>
+                <dl className="memo-meta">
+                  <div><dt>File</dt><dd>{result.applicant_id} · {result.applicant_name}</dd></div>
+                  <div><dt>For</dt><dd>Credit officer</dd></div>
+                  <div><dt>Draft</dt><dd><Badge value={result.decision} /></dd></div>
+                </dl>
+              </div>
+              <p className="note-text">{linked(result.note.text)}</p>
+              {result.suggestion && (
+                <div className="suggestion">
+                  <b>Suggestion, not an approval.</b> FOIR is the only failed check. The largest loan that fits at the
+                  same tenure is <b className="tabular">{inr(result.suggestion.loan_amount)}</b> over {result.suggestion.tenure_months} months
+                  (EMI {inr(result.suggestion.emi)}, FOIR {exactPercent(result.suggestion.foir)}), rounded down to ₹1,000
+                  and rechecked against all eight rules. The officer decides whether to offer it.
+                </div>
+              )}
+              <p className="provenance muted small">
+                {result.note.written_by === "ai" ? "Worded by the AI; every number and rule in it was checked by code."
+                  : "Fixed template (the AI wording did not pass the code checks)."}
+                {" "}Click an underlined figure to see where it comes from.
+              </p>
+            </section>
+
+            <section className="card" aria-labelledby="rules-title">
+              <div className="card-head">
+                <h2 id="rules-title">Policy checks</h2>
+                <span className="muted small tabular">
+                  {open.length ? `${open.length} of ${result.rules.length} need attention` : `All ${result.rules.length} passed`}
+                </span>
+              </div>
+              <ul className="rule-tiles">
+                {[...open, ...passed].map((r) => <RuleTile key={r.rule_id} rule={r} linked={linked} />)}
               </ul>
-            </details>
-          </section>
-        </div>
+            </section>
 
-        <aside id="officer" className="card officer" aria-labelledby="officer-title">
-          <OfficerDecisionForm result={result} decision={decision} onDecision={onDecision} />
-        </aside>
-      </div>
+            <section className="card">
+              <details className="section">
+                <summary>All facts and sources</summary>
+                <ul className="facts">
+                  {result.facts.map((f) => (
+                    <li key={f.name}>
+                      <span className="fact-name">{f.name}</span>
+                      <span>
+                        {f.value === null ? <i className="muted">{f.status}</i>
+                          : f.sources.length || f.working
+                            ? <button className="fig" onClick={() => setPanelFact(f)}>{display(f.value)}</button>
+                            : display(f.value)}
+                        {f.note && <span className="fact-note">{display(f.note)}</span>}
+                      </span>
+                      <span className="count">{f.sources.length ? `${f.sources.length} line${f.sources.length > 1 ? "s" : ""}` : ""}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </section>
+          </div>
+
+          <aside id="officer" className="card officer" aria-labelledby="officer-title">
+            <OfficerDecisionForm result={result} decision={decision} onDecision={onDecision} />
+          </aside>
+        </div>
+      </main>
 
       {panelFact && <SourcePanel fact={panelFact} onClose={() => setPanelFact(null)} />}
     </>
   );
 }
+
+const initials = (name = "") => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
 
 function OriginTag({ entry }) {
   const r = entry.result;
@@ -148,14 +175,14 @@ function OriginTag({ entry }) {
     Saved result · {when}</span>;
 }
 
-function Stat({ result, prefix, label, sub, onOpen }) {
+function Stat({ result, prefix, label, sub, icon, onOpen }) {
   const fact = findFact(result, prefix);
   if (!fact) return null;
   const subText = typeof sub === "function" ? sub(fact) : sub;
   return (
     <button className="card stat" onClick={() => onOpen(fact)} disabled={fact.value === null}
             aria-label={`${label}: ${fact.value ? rupee(fact.value) : "not available"}. Show source.`}>
-      <span className="label">{label}</span>
+      <span className="label"><span className="stat-icon">{icon}</span>{label}</span>
       <span className="value">{fact.value ? rupee(fact.value) : "Not available"}</span>
       <span className="sub">{subText}</span>
       {fact.value && <span className="open">Source and working</span>}
@@ -163,50 +190,18 @@ function Stat({ result, prefix, label, sub, onOpen }) {
   );
 }
 
-// FOIR against the limit in config.py (read from the R2 rule title). With hidden EMIs, the bar shows the part they add in red.
-function FoirBar({ result, onOpen }) {
-  const split = foirSplit(result);
-  if (!split) return null;
-  const limit = limits(result.rules).maxFoir;
-  const scale = Math.max(80, Math.ceil((split.foir + 10) / 10) * 10);   // % shown at the right end
-  const at = (value) => `${Math.min(value, scale) / scale * 100}%`;
-  const over = split.foir > limit;
-  const base = split.without ?? split.foir;
+// Failed and unknown checks come first, as larger tiles with what a failure leads to.
+function RuleTile({ rule, linked }) {
+  const open = rule.status !== "PASS";
   return (
-    <section className="card" aria-labelledby="foir-title">
-      <div className="foir-head">
-        <h2 id="foir-title">FOIR: <button className="fig" onClick={onOpen}>{split.foir.toFixed(2)}%</button></h2>
-        <span className={over ? "outdated" : "muted"}>
-          {over ? `Over the ${limit}% limit` : `Within the ${limit}% limit`}
-        </span>
+    <li className={`rule-tile ${rule.status.toLowerCase()}${open ? " open" : ""}`}>
+      <div className="rule-top">
+        <span className={`status ${rule.status.toLowerCase()}`}>{rule.status}</span>
+        <span className="rule-id">{rule.rule_id}</span>
       </div>
-      <p className="muted small">All EMIs, including the new one, as a share of monthly income.</p>
-      <div className="foir-track" role="img"
-           aria-label={`FOIR ${split.foir.toFixed(2)}%${split.without != null ? `, ${split.without.toFixed(2)}% without the hidden EMI` : ""}; limit ${limit}%`}>
-        {split.without != null && <div className="foir-fill over" style={{ width: at(split.foir) }} />}
-        <div className={`foir-fill ${split.without == null && over ? "over" : "base"}`} style={{ width: at(base) }} />
-        <div className="foir-limit" style={{ left: at(limit) }}><span>{limit}% limit</span></div>
-      </div>
-      <div className="foir-scale tabular"><span>0%</span><span>{scale}%</span></div>
-      {split.without != null && (
-        <div className="foir-legend tabular">
-          <span><i className="key base" />Without the hidden EMI: {split.without.toFixed(2)}%</span>
-          <span><i className="key over" />With it: {split.foir.toFixed(2)}%</span>
-        </div>
-      )}
-    </section>
-  );
-}
-
-function RuleItem({ rule, linked }) {
-  return (
-    <li>
-      <span className={`status ${rule.status.toLowerCase()}`}>{rule.status}</span>
-      <div>
-        <div className="rule-title">{rule.rule_id} · {rupee(rule.title)}</div>
-        <div className="rule-detail">{linked(rule.detail)}</div>
-        {rule.status !== "PASS" && <div className="leads-to">If this check fails: {rule.if_failed}</div>}
-      </div>
+      <div className="rule-title">{rupee(rule.title)}</div>
+      <div className="rule-detail">{linked(rule.detail)}</div>
+      {open && <div className="leads-to">If this check fails: {rule.if_failed}</div>}
     </li>
   );
 }
