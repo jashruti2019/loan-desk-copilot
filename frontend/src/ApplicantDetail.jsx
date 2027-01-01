@@ -40,38 +40,40 @@ export default function ApplicantDetail({ entry, decision, busy, onBack, onDecis
         <div className="draft">
           <span className="muted small">Copilot draft</span>
           <Badge value={result.decision} large />
+          <a className="jump" href="#officer" onClick={(e) => { e.preventDefault();
+            document.getElementById("officer")?.scrollIntoView({ behavior: "smooth" }); }}>Go to officer decision</a>
         </div>
       </header>
 
-      {result.alerts.map((a) => (
-        <section key={a.kind} className="alert" aria-label={a.title}>
-          <h2>{display(a.title)}</h2>
-          <ul>{a.lines.map((line, i) => <li key={i}>{linked(line)}</li>)}</ul>
-          {a.sources.length > 0 && (
-            <details>
-              <summary>Show {a.sources.length} statement line{a.sources.length > 1 ? "s" : ""}</summary>
-              {a.sources.map((s, i) => <SourceLine key={i} source={s} />)}
-            </details>
-          )}
-        </section>
-      ))}
-      {result.warnings.length > 0 && <Notice title="Warnings" items={result.warnings} />}
-      {result.checks.length > 0 && <Notice title="Please check" items={result.checks} />}
-
-      <div className="stats">
-        <Stat result={result} prefix="Net monthly income" label="Monthly income" sub="Median salary credit"
-              onOpen={setPanelFact} />
-        <Stat result={result} prefix="Existing EMIs" label="Existing EMIs" onOpen={setPanelFact}
-              sub={(f) => (f.note ? `${f.note.split("; ").length} loan${f.note.split("; ").length > 1 ? "s" : ""} a month` : "None found")} />
-        <Stat result={result} prefix="New EMI" label="New EMI" sub="16% a year, reducing balance" onOpen={setPanelFact} />
-        <Stat result={result} prefix="Average daily balance" label="Average balance" sub="Daily, over the statement"
-              onOpen={setPanelFact} />
-      </div>
-
-      <FoirBar result={result} onOpen={() => openFact("FOIR")} />
-
       <div className="main-grid">
         <div className="main-col">
+          {result.alerts.map((a) => (
+            <section key={a.kind} className="alert" aria-label={a.title}>
+              <h2>{display(a.title)}</h2>
+              <ul>{a.lines.map((line, i) => <li key={i}>{linked(line)}</li>)}</ul>
+              {a.sources.length > 0 && (
+                <details>
+                  <summary>Show {a.sources.length} statement line{a.sources.length > 1 ? "s" : ""}</summary>
+                  {a.sources.map((s, i) => <SourceLine key={i} source={s} />)}
+                </details>
+              )}
+            </section>
+          ))}
+          {result.warnings.length > 0 && <Notice title="Warnings" items={result.warnings} />}
+          {result.checks.length > 0 && <Notice title="Please check" items={result.checks} />}
+
+          <div className="stats">
+            <Stat result={result} prefix="Net monthly income" label="Monthly income" sub="Median salary credit"
+                  onOpen={setPanelFact} />
+            <Stat result={result} prefix="Existing EMIs" label="Existing EMIs" onOpen={setPanelFact}
+                  sub={(f) => (f.note ? `${f.note.split("; ").length} loan${f.note.split("; ").length > 1 ? "s" : ""} a month` : "None found")} />
+            <Stat result={result} prefix="New EMI" label="New EMI" sub="16% a year, reducing balance" onOpen={setPanelFact} />
+            <Stat result={result} prefix="Average daily balance" label="Average balance" sub="Daily, over the statement"
+                  onOpen={setPanelFact} />
+          </div>
+
+          <FoirBar result={result} onOpen={() => openFact("FOIR")} />
+
           <section className="card" aria-labelledby="note-title">
             <h2 id="note-title">Draft note</h2>
             <p className="note-text">{linked(result.note.text)}</p>
@@ -125,7 +127,7 @@ export default function ApplicantDetail({ entry, decision, busy, onBack, onDecis
           </section>
         </div>
 
-        <aside className="card officer" aria-labelledby="officer-title">
+        <aside id="officer" className="card officer" aria-labelledby="officer-title">
           <OfficerDecisionForm result={result} decision={decision} onDecision={onDecision} />
         </aside>
       </div>
