@@ -100,3 +100,27 @@ def test_samples_listed_from_saved_results_when_the_sample_files_are_missing(mon
 
 def test_samples_with_files_can_run_live():
     assert all(s["live"] for s in client.get("/api/samples").json())
+
+
+# ---------- Design pass: list summary and sample downloads ----------
+def test_samples_carry_a_short_summary_of_the_saved_result():
+    samples = {s["id"]: s for s in client.get("/api/samples").json()}
+    d06 = samples["D06"]["summary"]
+    assert d06["decision"] == "REJECT"
+    assert {r["rule_id"]: r["status"] for r in d06["rules"]}["R8"] == "FAIL"
+    assert "QUICKRUPEE FINTECH PVT (Rs 9,500.00 a month)" in next(r["detail"] for r in d06["rules"] if r["rule_id"] == "R8")
+    assert d06["key_facts"]["foir_percent"] == "53.83"
+    assert "facts" not in d06 and "transactions" not in d06          # kept small
+
+
+def test_sample_files_can_be_downloaded():
+    response = client.get("/api/sample-file/D01/salary_slip.pdf")
+    assert response.status_code == 200 and response.content.startswith(b"%PDF")
+    assert "attachment" in response.headers["content-disposition"]
+    assert client.get("/api/sample-file/D01/application.json").json()["name"] == "Meera Joshi"
+
+
+def test_only_the_three_input_files_can_be_downloaded():
+    assert client.get("/api/sample-file/D01/expected.json").status_code == 404
+    assert client.get("/api/sample-file/..%2F..%2F.env/salary_slip.pdf").status_code == 404
+    assert client.get("/api/sample-file/D99/salary_slip.pdf").status_code == 404

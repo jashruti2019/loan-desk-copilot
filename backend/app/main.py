@@ -4,6 +4,7 @@ Endpoints:
   GET  /api/health                  - is the server up, is an AI key set
   GET  /api/samples                 - sample applicants (development set only)
   GET  /api/saved/{id}              - a sample's saved result from the frozen version (no AI call)
+  GET  /api/sample-file/{id}/{name} - download a sample's input file (to try the upload)
   POST /api/analyze/sample/{id}     - analyse a sample applicant's files live
   POST /api/analyze                 - analyse uploaded files (application JSON + 2 PDFs)
 
@@ -19,6 +20,7 @@ import re
 import uuid
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
@@ -73,6 +75,15 @@ def load_saved(sample_id: str) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def summary(saved: dict | None) -> dict | None:
+    """What the applicant list shows straight away: decision, rule results and key numbers."""
+    if not saved:
+        return None
+    result = saved["result"]
+    return {"decision": result["decision"], "key_facts": result["key_facts"],
+            "rules": [{k: r[k] for k in ("rule_id", "status", "detail")} for r in result["rules"]]}
+
+
 def run_analysis(application: Application, slip: bytes, statement: bytes) -> AnalysisResult:
     try:
         return analyse(application, slip, statement)
@@ -96,12 +107,14 @@ def samples():
             saved = load_saved(folder.name)
             result.append({"id": folder.name, "name": app_form.get("name"),
                            "loan_amount": app_form.get("loan_amount"), "tenure_months": app_form.get("tenure_months"),
-                           "saved_at": saved["saved_at"] if saved else None, "live": True})
+                           "saved_at": saved["saved_at"] if saved else None, "summary": summary(saved),
+                           "live": True})
     if not result and config.SAVED_RESULTS_DIR.is_dir():
         for path in sorted(config.SAVED_RESULTS_DIR.glob("*.json")):
             saved = json.loads(path.read_text(encoding="utf-8"))
             result.append({"id": path.stem, "name": saved["result"]["applicant_name"], "loan_amount": None,
-                           "tenure_months": None, "saved_at": saved["saved_at"], "live": False})
+                           "tenure_months": None, "saved_at": saved["saved_at"], "summary": summary(saved),
+                           "live": False})
     return result
 
 
@@ -112,6 +125,17 @@ def saved_result(sample_id: str):
     if saved is None:
         raise HTTPException(404, "No saved result for this applicant.")
     return saved
+
+
+SAMPLE_FILES = {"application.json", "salary_slip.pdf", "bank_statement.pdf"}   # never expected answers
+
+
+@app.get("/api/sample-file/{sample_id}/{name}")
+def sample_file(sample_id: str, name: str):
+    path = config.SAMPLES_DIR / sample_id / name
+    if not valid_id(sample_id) or name not in SAMPLE_FILES or not path.is_file():
+        raise HTTPException(404, "No such sample file.")
+    return FileResponse(path, filename=f"{sample_id}_{name}")
 
 
 @app.post("/api/analyze/sample/{sample_id}", response_model=AnalysisResult)
